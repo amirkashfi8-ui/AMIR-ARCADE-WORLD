@@ -117,35 +117,54 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
 .result-sub{color:#d9c9f5!important;font-size:13px!important}
 @keyframes resultGlow{from{filter:drop-shadow(0 0 4px #00c8ff55)}to{filter:drop-shadow(0 0 16px #ff00a899)}}
 
+
+/* PONG EVOLUTION UPDATE */
+#shopPanel{position:fixed;inset:0;z-index:30;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#35105b,#10051d 65%);padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+.shop-wrap{max-width:760px;margin:auto}.shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.shop-head h2{margin:0;color:#fff;text-shadow:0 0 16px #ff00a8}.shop-close,.shop-tab,.shop-item button,.ability-btn{border:1px solid #8c00ff99;background:#211039;color:#fff;border-radius:12px;padding:9px 12px;font-weight:800}
+.shop-balance{color:#ff9a42;font-weight:900}.shop-tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.shop-tab{white-space:nowrap;font-size:11px}.shop-tab.active{background:linear-gradient(100deg,#8c00ff,#ff00a8);border-color:#fff}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-item{padding:13px;border:1px solid #8c00ff77;border-radius:16px;background:linear-gradient(145deg,#211039,#13091f);min-height:145px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 18px #8c00ff17}
+.shop-item .preview{height:42px;display:flex;align-items:center;justify-content:center;font-size:27px;text-shadow:0 0 15px currentColor}.shop-item strong{font-size:13px}.shop-item small{font-size:10px;color:#c7b5de;line-height:1.6;flex:1}.shop-item button{font-size:10px;padding:8px;background:linear-gradient(100deg,#00c8ff,#8c00ff);border:0}.shop-item button:disabled{opacity:.55;background:#40334e}
+.shop-progress{margin:12px 0;padding:12px;border:1px solid #00c8ff66;border-radius:15px;background:#100b25;font-size:11px;color:#d9c9f5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.difficulty-row{display:flex;gap:6px;margin:12px 0}.difficulty-row select{width:100%;padding:10px;background:#160b2b;color:#fff;border:1px solid #8c00ff;border-radius:12px;font:inherit}
+#abilityBtn{position:absolute;right:13px;bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:3;background:linear-gradient(110deg,#ff7a00,#ff00a8);border:1px solid #ffd1ef;border-radius:14px;padding:10px 13px;font-size:11px;font-weight:900;box-shadow:0 0 20px #ff00a866;display:none}
+#abilityBtn:disabled{opacity:.45;filter:grayscale(.6)}
+#hint{max-width:75%;overflow:hidden;text-overflow:ellipsis}
+#scoreMeta{position:absolute;top:calc(env(safe-area-inset-top) + 65px);left:50%;transform:translateX(-50%);z-index:2;border:1px solid #8c00ff88;background:#160b2bd9;padding:5px 11px;border-radius:18px;font-size:10px;color:#e9d8ff;white-space:nowrap}
+#difficultyPicker{margin:12px 0;text-align:right;font-size:11px;color:#d9c9f5}
+#difficultyPicker select{display:block;width:100%;margin-top:5px;padding:9px;border-radius:10px;border:1px solid #8c00ff;background:#160b2b;color:white;font:inherit}
+@media(min-width:560px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body><div id="app">
 <main id="home">
  <div class="top"><div class="brand">AMIR ARCADE<span>WORLD • ULTRA VIOLET</span></div><div style="display:flex;gap:8px;align-items:center"><button id="soundMenu" class="sound-btn" aria-label="روشن و خاموش کردن صدا">🔊</button><div class="wallet">✦ <span id="coins">0</span></div></div></div>
  <section class="hero"><h1>دنیای بازی‌های آرکید</h1><p>بازی کن، رکورد بزن، سکه جمع کن و دنیای آرکید خودت را بساز. همه آیتم‌ها فقط با سکه داخل بازی باز می‌شوند.</p></section>
- <div class="section-title"><b>انتخاب بازی</b><small>نسخه 1.0 • اولین بازی آماده</small></div>
+ <div class="section-title"><b>انتخاب بازی</b><small>نسخه 2.0 • PONG EVOLUTION</small></div>
  <section class="games">
   <button class="game-card pong" id="playPong"><i class="orb"></i><div class="emoji">▰</div><h3>PONG</h3><p>نبرد نئونی سرعت و دقت</p><span class="tag">PLAY NOW</span></button>
   <button class="game-card hockey" data-coming="ایرهاکی"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>رقابت سریع روی میز یخ</p><span class="tag">به‌زودی</span></button>
   <button class="game-card breakout" data-coming="شکستن آجرها"><i class="orb"></i><div class="emoji">▤</div><h3>BREAKOUT</h3><p>آجرها را نابود کن</p><span class="tag">به‌زودی</span></button>
   <button class="game-card pinball" data-coming="پین‌بال"><i class="orb"></i><div class="emoji">✧</div><h3>PINBALL</h3><p>امتیازهای انفجاری</p><span class="tag">به‌زودی</span></button>
  </section>
- <section class="profile"><div><strong>پروفایل بازیکن</strong><small>سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP</small></div><button id="shop">فروشگاه ظاهری</button></section>
+ <section class="profile"><div><strong>پروفایل بازیکن</strong><small>سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP • امتیاز <span id="totalPoints">0</span></small></div><button id="shop">فروشگاه پیشرفته</button></section>
 </main>
 <section id="game">
  <canvas id="stage"></canvas>
- <div class="hud"><button id="exit">✕ خروج</button><div class="scorebox"><div><small>رقیب</small><b id="cpuScore">0</b></div><div style="color:#37f5ff">:</div><div><small>شما</small><b id="myScore">0</b></div></div><div style="display:flex;gap:7px;pointer-events:auto"><button id="soundGame" class="sound-btn" aria-label="صدا">🔊</button><button id="pause">Ⅱ مکث</button></div></div>
- <div id="hint">برای حرکت، انگشتت را در نیمه پایین صفحه چپ و راست بکش</div>
- <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۷ امتیاز برسد برنده است.<br>با لمس و کشیدن انگشت، راکت پایین را حرکت بده.</p><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
+ <div class="hud"><button id="exit">✕ خروج</button><div class="scorebox"><div><small>رقیب • ۱۰</small><b id="cpuScore">0</b></div><div style="color:#37f5ff">:</div><div><small>شما • ۱۰</small><b id="myScore">0</b></div></div><div style="display:flex;gap:7px;pointer-events:auto"><button id="soundGame" class="sound-btn" aria-label="صدا">🔊</button><button id="pause">Ⅱ مکث</button></div></div>
+ <div id="scoreMeta">هدف مسابقه: ۱۰ امتیاز</div><button id="abilityBtn">⚡ قدرت ویژه</button><div id="hint">برای حرکت، انگشتت را در نیمه پایین صفحه چپ و راست بکش</div>
+ <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>با کشیدن انگشت راکت را حرکت بده و برای فعال‌کردن قدرت ویژه دکمه ⚡ را بزن.</p><div id="difficultyPicker">درجه سختی رقیب<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></div><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
 </section>
-<div id="toast"></div>
+<section id="shopPanel"><div class="shop-wrap"><div class="shop-head"><h2>✦ فروشگاه EVOLUTION</h2><button class="shop-close" id="shopClose">✕ بستن</button></div><div class="shop-balance">✦ موجودی: <span id="shopCoins">0</span> سکه</div><div class="shop-progress"><span>سطح <b id="shopLevel">1</b></span><span>XP <b id="shopXP">0</b></span><span>امتیاز کل <b id="shopPoints">0</b></span></div><div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-tab="all">همه</button><button class="shop-tab" data-tab="ball">توپ‌ها</button><button class="shop-tab" data-tab="paddle">راکت‌ها</button><button class="shop-tab" data-tab="trail">رد نور</button><button class="shop-tab" data-tab="table">میزها</button><button class="shop-tab" data-tab="upgrade">ارتقاها</button></div><div class="shop-grid" id="shopGrid"></div></div></section><div id="toast"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=> {
 const $=id=>document.getElementById(id);
-let save={coins:0,xp:0,level:1,best:0};try{save={...save,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}}catch(e){}
-function persist(){localStorage.setItem('amirArcadeSave',JSON.stringify(save));$('coins').textContent=save.coins;$('xp').textContent=save.xp;$('level').textContent=save.level}
+let save={coins:0,xp:0,level:1,best:0,points:0,matches:0,wins:0,inventory:['ball_default','pad_default','trail_default','table_default'],equipped:{ball:'ball_default',paddle:'pad_default',trail:'trail_default',table:'table_default'},upgrades:{paddle:0,power:0,earning:0}};
+try{save={...save,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')};save.inventory=save.inventory||['ball_default','pad_default','trail_default','table_default'];save.equipped=save.equipped||{ball:'ball_default',paddle:'pad_default',trail:'trail_default',table:'table_default'};save.upgrades=save.upgrades||{paddle:0,power:0,earning:0};save.points=save.points||0;save.matches=save.matches||0;save.wins=save.wins||0}catch(e){}
+function persist(){localStorage.setItem('amirArcadeSave',JSON.stringify(save));$('coins').textContent=save.coins;$('xp').textContent=save.xp;$('level').textContent=save.level;if($('totalPoints'))$('totalPoints').textContent=save.points||0;if($('shopCoins'))$('shopCoins').textContent=save.coins;if($('shopXP'))$('shopXP').textContent=save.xp;if($('shopLevel'))$('shopLevel').textContent=save.level;if($('shopPoints'))$('shopPoints').textContent=save.points||0}
 persist();
 let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
 
@@ -183,10 +202,55 @@ let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opaci
  syncSoundButtons();
  $('soundMenu').onclick=toggleSound;$('soundGame').onclick=toggleSound;
 
-$('shop').onclick=()=>toast('فروشگاه ظاهری در به‌روزرسانی بعدی فعال می‌شود؛ سکه‌ها ذخیره می‌شوند.');
+$('shop').onclick=()=>openShop();$('shopClose').onclick=()=>{$('shopPanel').style.display='none'};
 document.querySelectorAll('[data-coming]').forEach(b=>b.onclick=()=>toast(b.dataset.coming+' به‌زودی به آرکید اضافه می‌شود.'));
-let renderer,scene,camera,player,cpu,ball,table,glow,ballHalo,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[];
+let renderer,scene,camera,player,cpu,ball,table,glow,ballHalo,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[],difficulty='normal',abilityUntil=0,abilityReadyAt=0,cpuAbilityUntil=0,cpuAbilityNext=0,playerBoostNext=false,ballTrail=[],trailClock=0;
+
 const game=$('game'),canvas=$('stage');
+const catalog=[
+{id:'ball_default',cat:'ball',name:'توپ کلاسیک',desc:'توپ پایه آرکید',price:0,icon:'⚪',color:0x00c8ff},
+{id:'ball_flame',cat:'ball',name:'توپ آتشین',desc:'توپ نارنجی با هاله گرم',price:120,icon:'🔥',color:0xff7a00},
+{id:'ball_pink',cat:'ball',name:'توپ سایبر صورتی',desc:'درخشش صورتی پرقدرت',price:160,icon:'💗',color:0xff00a8},
+{id:'ball_void',cat:'ball',name:'توپ بنفش نئونی',desc:'هاله بنفش عمیق',price:200,icon:'🟣',color:0x8c00ff},
+{id:'pad_default',cat:'paddle',name:'راکت استاندارد',desc:'راکت آبی کلاسیک',price:0,icon:'▰',color:0x00c8ff},
+{id:'pad_magenta',cat:'paddle',name:'راکت مگنت',desc:'ظاهر صورتی نئونی',price:140,icon:'▰',color:0xff00a8},
+{id:'pad_gold',cat:'paddle',name:'راکت طلایی',desc:'ظاهر نارنجی طلایی',price:180,icon:'▰',color:0xff7a00},
+{id:'trail_default',cat:'trail',name:'رد نور پایه',desc:'رد نور آبی',price:0,icon:'〰️',color:0x00c8ff},
+{id:'trail_pink',cat:'trail',name:'رد نور صورتی',desc:'رد نور صورتی پررنگ',price:110,icon:'〰️',color:0xff00a8},
+{id:'trail_violet',cat:'trail',name:'رد نور بنفش',desc:'رد نور بنفش الکتریکی',price:130,icon:'〰️',color:0x8c00ff},
+{id:'table_default',cat:'table',name:'میز اولترا وایولت',desc:'میز پیش‌فرض بازی',price:0,icon:'▦',color:0x8c00ff},
+{id:'table_cyan',cat:'table',name:'میز نئون یخی',desc:'تم آبی و فیروزه‌ای',price:220,icon:'▦',color:0x00c8ff},
+{id:'table_fire',cat:'table',name:'میز سایبر فایر',desc:'تم گرم و آتشین',price:250,icon:'▦',color:0xff7a00},
+{id:'up_paddle',cat:'upgrade',name:'افزایش طول راکت',desc:'هر خرید راکت تو را کمی عریض‌تر می‌کند',price:180,icon:'↔️',upgrade:'paddle'},
+{id:'up_power',cat:'upgrade',name:'قدرت ویژه قوی‌تر',desc:'مدت قدرت ویژه بیشتر می‌شود',price:220,icon:'⚡',upgrade:'power'},
+{id:'up_earning',cat:'upgrade',name:'ضریب سکه',desc:'پاداش سکه مسابقه بیشتر می‌شود',price:260,icon:'✦',upgrade:'earning'}
+];
+let shopTab='all';
+function openShop(){renderShop();$('shopPanel').style.display='block';sfx('ui')}
+function renderShop(){
+ persist();$('shopGrid').innerHTML='';
+ catalog.filter(it=>shopTab==='all'||it.cat===shopTab).forEach(it=>{
+ const owned=save.inventory.includes(it.id),lvl=it.upgrade?(save.upgrades[it.upgrade]||0):0,activeItem=it.cat==='ball'?save.equipped.ball===it.id:it.cat==='paddle'?save.equipped.paddle===it.id:it.cat==='trail'?save.equipped.trail===it.id:it.cat==='table'?save.equipped.table===it.id:false;
+ const el=document.createElement('article');el.className='shop-item';
+ el.innerHTML='<div class="preview" style="color:#'+((it.color||0xff00a8).toString(16).padStart(6,'0'))+'">'+it.icon+'</div><strong>'+it.name+'</strong><small>'+it.desc+(it.upgrade?'<br>سطح فعلی: '+lvl+'/5':'')+'</small><button>'+ (it.upgrade?(lvl>=5?'حداکثر ارتقا':'ارتقا • '+it.price+' سکه'):owned?(activeItem?'فعال شده':'استفاده'):it.price+' سکه • خرید')+'</button>';
+ const b=el.querySelector('button');b.disabled=(it.upgrade?lvl>=5:owned&&activeItem)||(!owned&&!it.upgrade&&it.price>save.coins)||(it.upgrade&&it.price>save.coins);
+ b.onclick=()=>{if(it.upgrade){if((save.upgrades[it.upgrade]||0)>=5)return;if(save.coins<it.price)return toast('سکه کافی نیست');save.coins-=it.price;save.upgrades[it.upgrade]=(save.upgrades[it.upgrade]||0)+1;toast('ارتقا انجام شد!')}else if(!owned){if(save.coins<it.price)return toast('سکه کافی نیست');save.coins-=it.price;save.inventory.push(it.id);toast('آیتم خریداری شد!')}else{let slot=it.cat==='ball'?'ball':it.cat==='paddle'?'paddle':it.cat==='trail'?'trail':'table';save.equipped[slot]=it.id;toast('آیتم فعال شد!')}persist();renderShop();applySkins()};
+ $('shopGrid').appendChild(el);
+ });
+}
+document.querySelectorAll('.shop-tab').forEach(b=>b.onclick=()=>{shopTab=b.dataset.tab;document.querySelectorAll('.shop-tab').forEach(x=>x.classList.toggle('active',x===b));renderShop()});
+function findItem(id){return catalog.find(x=>x.id===id)||catalog[0]}
+function applySkins(){
+ if(!renderer)return;
+ const bc=findItem(save.equipped.ball||'ball_default').color,pc=findItem(save.equipped.paddle||'pad_default').color,tc=findItem(save.equipped.trail||'trail_default').color,tableColor=findItem(save.equipped.table||'table_default').color;
+ if(ball){ball.material.color.setHex(bc);ball.material.emissive.setHex(bc);glow.color.setHex(bc);ballHalo.material.color.setHex(bc)}
+ if(player){player.material.color.setHex(pc);player.material.emissive.setHex(pc);player.scale.x=1+(save.upgrades.paddle||0)*.10}
+ if(cpu){cpu.material.color.setHex(0xff00a8);cpu.material.emissive.setHex(0xff00a8)}
+ if(table){table.material.emissive.setHex(tableColor)}
+ trailColor=tc;
+}
+let trailColor=0x00c8ff;
+
 function init3D(){
  if(renderer)return;
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -229,55 +293,63 @@ function init3D(){
  ballHalo=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,36),new THREE.MeshBasicMaterial({color:0xff7a00,transparent:true,opacity:1}));ballHalo.rotation.x=Math.PI/2;group.add(ballHalo);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,36),new THREE.MeshBasicMaterial({color:0x8c00ff,transparent:true,opacity:.85}));ring.rotation.x=Math.PI/2;ring.position.y=.49;group.add(ring);
  const ambientGrid=new THREE.GridHelper(80,50,0x8c00ff,0x25113d);ambientGrid.position.y=-.47;scene.add(ambientGrid);
- resize();
+ resize();applySkins();
 }
 function resize(){if(!renderer)return;let w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,Math.max(9.8, h/w*5.7),13.8);camera.lookAt(0,0,0);camera.updateProjectionMatrix()}
 addEventListener('resize',resize);
-function resetBall(toward){ball.position.set((Math.random()-.5)*.8,.72,0);let dir=toward|| (Math.random()>.5?1:-1);ballVel={x:(Math.random()-.5)*.105,z:dir*.13};}
+function resetBall(toward){ball.position.set((Math.random()-.5)*.8,.72,0);let dir=toward|| (Math.random()>.5?1:-1);let base=difficulty==='easy'?.115:difficulty==='hard'?.155:.135;ballVel={x:(Math.random()-.5)*.11,z:dir*base};playerBoostNext=false;ballTrail.forEach(o=>scene.remove(o));ballTrail=[];}
 function update(dt){
  if(!active||paused)return;
- let s=dt/16.67;
+ let s=dt/16.67; if(performance.now()>abilityUntil)player.scale.x=1+(save.upgrades.paddle||0)*.10;if(performance.now()>abilityReadyAt&&$('abilityBtn').style.display!=='none'){$('abilityBtn').disabled=false;$('abilityBtn').textContent='⚡ قدرت ویژه';}
  ball.position.x+=ballVel.x*s;ball.position.z+=ballVel.z*s;
  if(ball.position.x<-.0+ -3.1||ball.position.x>3.1){ballVel.x*=-1;ball.position.x=Math.max(-3.1,Math.min(3.1,ball.position.x));sfx('wall');}
- // CPU tracking with a little imperfection
- let target=ball.position.x*.83;cpu.position.x+=Math.max(-.075*s,Math.min(.075*s,target-cpu.position.x));
+ // Three AI difficulty levels: reaction speed and prediction accuracy differ.
+ let skill=difficulty==='easy'?{follow:.035,aim:.48,error:.72}:{hard:{follow:.105,aim:.96,error:.10}}[difficulty]||{follow:.065,aim:.76,error:.32};
+ let predicted=ball.position.x+(ballVel.z<0?ballVel.x*Math.min(15,Math.abs((ball.position.z+5)/Math.max(.05,Math.abs(ballVel.z)))):0);
+ let target=(ballVel.z<0?predicted*skill.aim:ball.position.x*.25)+(Math.sin(performance.now()*.0017)*skill.error);
+ cpu.position.x+=Math.max(-skill.follow*s,Math.min(skill.follow*s,target-cpu.position.x));
  cpu.position.x=Math.max(-2.65,Math.min(2.65,cpu.position.x));
- if(ballVel.z<0&&ball.position.z<-4.95&&Math.abs(ball.position.x-cpu.position.x)<1.02){ballVel.z=Math.abs(ballVel.z)*1.035;ballVel.x+=(ball.position.x-cpu.position.x)*.025;ball.position.z=-4.92;hitEffect(0xff00a8);sfx('hit')}
- if(ballVel.z>0&&ball.position.z>4.95&&Math.abs(ball.position.x-player.position.x)<1.02){ballVel.z=-Math.abs(ballVel.z)*1.045;ballVel.x+=(ball.position.x-player.position.x)*.03;ball.position.z=4.92;hitEffect(0x00c8ff);sfx('hit')}
- if(ball.position.z>6.25){scoreCpu++;$('cpuScore').textContent=scoreCpu;$('cpuScore').classList.remove('score-pop');void $('cpuScore').offsetWidth;$('cpuScore').classList.add('score-pop');pointEffect(false);sfx('miss');resetBall(-1)}
+ // CPU's own power-up: a brief enlarged paddle when the ball approaches.
+ if(ballVel.z<0&&ball.position.z<-2.7&&performance.now()>cpuAbilityNext){cpuAbilityUntil=performance.now()+1900+(save.upgrades.power||0)*250;cpuAbilityNext=performance.now()+14000+Math.random()*8000;cpu.scale.x=1.65;}
+ if(performance.now()<cpuAbilityUntil)cpu.scale.x=1.65;else cpu.scale.x=1;
+ if(ballVel.z<0&&ball.position.z<-4.95&&Math.abs(ball.position.x-cpu.position.x)<(.83*cpu.scale.x+.22)){ballVel.z=Math.abs(ballVel.z)*1.035;ballVel.x+=(ball.position.x-cpu.position.x)*.025;ball.position.z=-4.92;hitEffect(0xff00a8);sfx('hit')}
+ if(ballVel.z>0&&ball.position.z>4.95&&Math.abs(ball.position.x-player.position.x)<(.83*player.scale.x+.22)){ballVel.z=-Math.abs(ballVel.z)*(playerBoostNext?1.32:1.045);ballVel.x+=(ball.position.x-player.position.x)*(playerBoostNext?.075:.03);if(playerBoostNext){hitEffect(0xff7a00);playerBoostNext=false;}ball.position.z=4.92;hitEffect(0x00c8ff);sfx('hit')}
+ if(ball.position.z>6.25){scoreCpu++;save.points=save.points||0;$('cpuScore').textContent=scoreCpu;$('cpuScore').classList.remove('score-pop');void $('cpuScore').offsetWidth;$('cpuScore').classList.add('score-pop');pointEffect(false);sfx('miss');resetBall(-1)}
  if(ball.position.z< -6.25){scoreMe++;$('myScore').textContent=scoreMe;$('myScore').classList.remove('score-pop');void $('myScore').offsetWidth;$('myScore').classList.add('score-pop');pointEffect(true);sfx('score');resetBall(1)}
  ballVel.x=Math.max(-.22,Math.min(.22,ballVel.x));ballVel.z=Math.max(-.23,Math.min(.23,ballVel.z));
  ball.rotation.x+=.04*s;ball.rotation.z+=.03*s;glow.position.copy(ball.position);glow.intensity=2.2+Math.sin(performance.now()*.012)*.8;
  if(ballHalo){ballHalo.position.set(ball.position.x,.49,ball.position.z);ballHalo.scale.setScalar(1+Math.sin(performance.now()*.018)*.16);}
+ if(performance.now()-trailClock>45){trailClock=performance.now();let tm=new THREE.Mesh(new THREE.SphereGeometry(.055,6,6),new THREE.MeshBasicMaterial({color:trailColor,transparent:true,opacity:.48}));tm.position.copy(ball.position);scene.add(tm);ballTrail.push(tm);if(ballTrail.length>12){let old=ballTrail.shift();scene.remove(old);old.geometry.dispose();old.material.dispose()}ballTrail.forEach((o,i)=>{o.material.opacity=.5*(i+1)/ballTrail.length})}
  particles=particles.filter(p=>{p.life-=s;p.mesh.position.add(p.v.clone().multiplyScalar(s));p.mesh.material.opacity=Math.max(0,p.life/24);if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}return true});
 }
 function hitEffect(color){for(let i=0;i<8;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}));m.position.copy(ball.position);scene.add(m);particles.push({mesh:m,v:new THREE.Vector3((Math.random()-.5)*.13,.02,(Math.random()-.5)*.13),life:20})}}
 function pointEffect(win){hitEffect(win?0x00c8ff:0xff00a8)}
 function loop(t){raf=requestAnimationFrame(loop);let dt=Math.min(34,t-last||16.67);last=t;update(dt);if(renderer)renderer.render(scene,camera)}
-function startGame(){init3D();const m=document.querySelector('#overlay .modal');m.classList.remove('result-win','result-lose');$('modalTitle').classList.remove('result-title');sfx('start');scoreMe=scoreCpu=0;$('myScore').textContent='0';$('cpuScore').textContent='0';active=true;paused=false;$('pause').textContent='Ⅱ مکث';$('overlay').style.display='none';resetBall(Math.random()>.5?1:-1);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
+function startGame(){difficulty=$('difficulty').value||'normal';init3D();const m=document.querySelector('#overlay .modal');m.classList.remove('result-win','result-lose');$('modalTitle').classList.remove('result-title');sfx('start');scoreMe=scoreCpu=0;$('myScore').textContent='0';$('cpuScore').textContent='0';active=true;paused=false;abilityReadyAt=0;cpuAbilityNext=performance.now()+9000;$('abilityBtn').style.display='block';$('abilityBtn').disabled=false;$('abilityBtn').textContent='⚡ قدرت ویژه';$('pause').textContent='Ⅱ مکث';$('overlay').style.display='none';resetBall(Math.random()>.5?1:-1);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
 function endGame(win){
- active=false;paused=false;
+ active=false;paused=false;$('abilityBtn').style.display='none';
  const modal=document.querySelector('#overlay .modal');
  modal.classList.remove('result-win','result-lose');modal.classList.add(win?'result-win':'result-lose');
  $('modalTitle').classList.add('result-title');
- if(win){
-   let reward=10+scoreMe*2;save.coins+=reward;save.xp+=25;save.best=Math.max(save.best,scoreMe);save.level=1+Math.floor(save.xp/100);persist();
-   $('modalTitle').textContent='✦ پیروزی! ✦';
-   $('modalText').innerHTML='<div class="result-sub">عملکرد فوق‌العاده بود! میدان در اختیار توست.</div><div class="result-reward">پاداش مسابقه<br><strong>+'+reward+' سکه</strong><br><span style="color:#00c8ff;font-size:14px">+۲۵ XP</span></div><div class="result-sub">رکورد بهترین امتیاز: '+save.best+'</div>';
-   sfx('win');
- }else{
-   $('modalTitle').textContent='⚡ مسابقه تمام شد';
-   $('modalText').innerHTML='<div class="result-sub">این دست به رقیب رسید؛ دوباره وارد میدان شو.</div><div class="result-reward" style="border-color:#8c00ff">امتیاز تو <strong>'+scoreMe+'</strong> : '+scoreCpu+' امتیاز رقیب</div><div class="result-sub">با تمرین، رکوردت را ارتقا بده.</div>';
-   sfx('miss');
- }
- $('start').textContent='بازی دوباره';$('overlay').style.display='flex';
+ const matchPoints=scoreMe,baseCoins=scoreMe*2+(win?22:8),mult=1+(save.upgrades.earning||0)*.12,reward=Math.round(baseCoins*mult),earnedXP=scoreMe*5+(win?30:10);
+ save.coins+=reward;save.xp+=earnedXP;save.points=(save.points||0)+matchPoints;save.matches=(save.matches||0)+1;if(win)save.wins=(save.wins||0)+1;
+ save.best=Math.max(save.best,scoreMe);save.level=1+Math.floor(save.xp/100);persist();
+ $('modalTitle').textContent=win?'✦ پیروزی! ✦':'⚡ مسابقه تمام شد';
+ $('modalText').innerHTML='<div class="result-sub">'+(win?'قهرمانی! به ۱۰ امتیاز رسیدی.':'این مسابقه را رقیب برد؛ امتیازهای تو هم ثبت شدند.')+'</div><div class="result-reward">نتیجه مسابقه<br><strong>'+scoreMe+' : '+scoreCpu+'</strong><br><span style="font-size:13px;color:#00c8ff">+'+reward+' سکه • +'+earnedXP+' XP</span></div><div class="result-sub">امتیاز کل: '+save.points+' • بردها: '+save.wins+' • رکورد: '+save.best+'</div>';
+ sfx(win?'win':'miss');$('start').textContent='بازی دوباره';$('overlay').style.display='flex';
 }
-function checkEnd(){if(scoreMe>=7||scoreCpu>=7)endGame(scoreMe>=7)}
-$('playPong').onclick=()=>{sfx('ui');game.style.display='block';$('modalTitle').textContent='PONG NEON';$('modalText').innerHTML='اولین نفر که به ۷ امتیاز برسد برنده است.<br>انگشتت را در نیمه پایین صفحه چپ و راست بکش.';$('start').textContent='شروع بازی';$('overlay').style.display='flex';init3D();};
+function checkEnd(){if(scoreMe>=10||scoreCpu>=10)endGame(scoreMe>=10)}
+$('playPong').onclick=()=>{sfx('ui');game.style.display='block';$('modalTitle').textContent='PONG EVOLUTION';$('modalText').innerHTML='اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>انگشتت را در نیمه پایین صفحه چپ و راست بکش.';$('start').textContent='شروع بازی';$('overlay').style.display='flex';init3D();applySkins();};
 $('start').onclick=()=>{if(paused){paused=false;$('overlay').style.display='none';$('pause').textContent='Ⅱ مکث'}else startGame()};
 $('back').onclick=()=>{sfx('ui');active=false;game.style.display='none';cancelAnimationFrame(raf)};
 $('exit').onclick=()=>{sfx('ui');active=false;game.style.display='none';cancelAnimationFrame(raf)};
 $('pause').onclick=()=>{if(!active)return;sfx('ui');paused=!paused;$('pause').textContent=paused?'▶ ادامه':'Ⅱ مکث';if(paused){$('modalTitle').textContent='بازی متوقف شد';$('modalText').textContent='هر وقت آماده‌ای ادامه بده.';$('start').textContent='ادامه بازی';$('overlay').style.display='flex'}else $('overlay').style.display='none'};
+
+$('abilityBtn').onclick=()=>{
+ if(!active||paused)return;
+ const now=performance.now();if(now<abilityReadyAt){toast('قدرت ویژه هنوز در حال شارژ است');return}
+ let duration=2400+(save.upgrades.power||0)*450;abilityUntil=now+duration;abilityReadyAt=now+12500;player.scale.x=1.65+(save.upgrades.paddle||0)*.10;playerBoostNext=true;$('abilityBtn').disabled=true;$('abilityBtn').textContent='⚡ در حال شارژ';sfx('score');hitEffect(0xff7a00);
+};
 
 function movePad(clientX){if(!active||paused||!renderer)return;let rect=canvas.getBoundingClientRect();let nx=(clientX-rect.left)/rect.width*2-1;player.position.x=Math.max(-2.65,Math.min(2.65,nx*3.1))}
 canvas.addEventListener('pointerdown',e=>{if(e.clientY>innerHeight*.42)movePad(e.clientX)});
