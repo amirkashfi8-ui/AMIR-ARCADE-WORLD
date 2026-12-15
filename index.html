@@ -49,6 +49,26 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .primary{width:100%;padding:13px;border-radius:14px;background:linear-gradient(90deg,#00cddd,#8b5cff);font-weight:900;color:#06101c;box-shadow:0 0 22px #37f5ff44;margin-top:8px}
 .secondary{width:100%;padding:11px;border-radius:14px;background:#252344;border:1px solid #ffffff22;margin-top:9px;font-size:12px}
 #toast{position:fixed;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);background:#151b31;border:1px solid #37f5ff66;padding:10px 16px;border-radius:20px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+/* NEON OVERDRIVE VISUAL UPGRADE */
+body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 20%,#ff2bcb18 26%,transparent 34% 48%,#00eaff18 55%,transparent 66% 82%,#8d4dff20 90%,transparent);filter:blur(55px);animation:aurora 18s linear infinite}
+@keyframes aurora{to{transform:rotate(360deg)}}
+.hero{background:linear-gradient(115deg,#061e36ee,#211044ee 55%,#350d36dd);border-color:#47f8ff99;box-shadow:0 0 18px #00eaff35,0 0 48px #a000ff22,inset 0 0 35px #ff3fbf12}
+.brand{background:linear-gradient(90deg,#fff,#49f7ff 35%,#ff59d2 72%,#bca1ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px #29dfff66}
+.wallet{background:linear-gradient(135deg,#352044,#17152d);border-color:#ffdb6b99;box-shadow:0 0 22px #ffbd3c35,inset 0 0 15px #ffda6b14}
+.game-card{background:linear-gradient(145deg,#101d36 0%,#17102c 55%,#090e20 100%);border:1px solid #ffffff30;box-shadow:0 10px 25px #0008,inset 0 1px #ffffff18;isolation:isolate}
+.game-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 25%,#ffffff0d 48%,transparent 70%);transform:translateX(-120%);transition:transform .65s}
+.game-card:active:before{transform:translateX(120%)}
+.pong{border-color:#40f5ffbb;box-shadow:0 0 22px #00eaff24,inset 0 0 24px #00eaff0b}
+.pong .orb{opacity:.42;filter:blur(3px);box-shadow:0 0 55px 20px #00eaff}
+.hockey .orb{opacity:.4}.breakout .orb{opacity:.42}.pinball .orb{opacity:.45}
+.game-card .tag{background:#070b1dcc;box-shadow:0 0 12px currentColor}
+.profile{background:linear-gradient(100deg,#151b35,#211331);border-color:#9c70ff55;box-shadow:0 0 20px #8b5cff18}
+#game{background:radial-gradient(ellipse at 50% 50%,#111b36,#050713 72%)}
+#stage{filter:saturate(1.25) contrast(1.08)}
+.scorebox{border-color:#52f7ff66;box-shadow:0 0 20px #00eaff24,inset 0 0 16px #00eaff10}
+#hint{border-color:#ff50ce66;box-shadow:0 0 18px #ff36c722}
+.modal{background:linear-gradient(145deg,#102440f5,#251039f5);border-color:#54f6ff99;box-shadow:0 0 25px #00eaff35,0 0 55px #a22cff22}
+.primary{background:linear-gradient(100deg,#00f0ff,#8b5cff 55%,#ff3fbf);color:#fff;text-shadow:0 1px 5px #0008;box-shadow:0 0 22px #00eaff55,0 0 35px #ff3fbf22}
 @media(min-width:600px){#home{padding-top:30px}.games{grid-template-columns:repeat(4,1fr)}.game-card{min-height:190px}}
 </style>
 </head>
@@ -83,7 +103,7 @@ persist();
 let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
 $('shop').onclick=()=>toast('فروشگاه ظاهری در به‌روزرسانی بعدی فعال می‌شود؛ سکه‌ها ذخیره می‌شوند.');
 document.querySelectorAll('[data-coming]').forEach(b=>b.onclick=()=>toast(b.dataset.coming+' به‌زودی به آرکید اضافه می‌شود.'));
-let renderer,scene,camera,player,cpu,ball,table,glow,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[];
+let renderer,scene,camera,player,cpu,ball,table,glow,ballHalo,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[];
 const game=$('game'),canvas=$('stage');
 function init3D(){
  if(renderer)return;
@@ -98,9 +118,18 @@ function init3D(){
  const group=new THREE.Group();scene.add(group);
  const base=new THREE.Mesh(new THREE.BoxGeometry(7.5,.5,12.6),new THREE.MeshStandardMaterial({color:0x10172d,metalness:.65,roughness:.32}));base.position.y=-.05;group.add(base);table=base;
  const top=new THREE.Mesh(new THREE.BoxGeometry(7.1,.12,12.2),new THREE.MeshStandardMaterial({color:0x091b2b,metalness:.25,roughness:.38,emissive:0x031421}));top.position.y=.26;group.add(top);
+ // Layered neon deck: luminous lanes, segmented borders and energy nodes
+ const deckLine=(x,z,w,d,color,op=1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),new THREE.MeshBasicMaterial({color,transparent:op<1,opacity:op}));m.position.set(x,.34,z);group.add(m);return m};
+ for(let x=-2.8;x<=2.81;x+=.7)deckLine(x,0,.018,11.4,x<0?0x123f66:0x4a1b61,.8);
+ for(let z=-5.4;z<=5.41;z+=.9)deckLine(0,z,6.6,.018,0x1d3d67,.7);
+ const centerRing=new THREE.Mesh(new THREE.TorusGeometry(1.05,.035,8,64),new THREE.MeshBasicMaterial({color:0x8c4dff,transparent:true,opacity:.8}));centerRing.rotation.x=Math.PI/2;centerRing.position.y=.37;group.add(centerRing);
+ const centerInner=new THREE.Mesh(new THREE.TorusGeometry(.72,.018,8,64),new THREE.MeshBasicMaterial({color:0xff3fbf,transparent:true,opacity:.9}));centerInner.rotation.x=Math.PI/2;centerInner.position.y=.375;group.add(centerInner);
+ for(let side of [-1,1]){for(let j=0;j<5;j++){const node=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:side<0?0xff3fbf:0x37f5ff}));node.position.set(side*3.47,.58,-4.6+j*2.3);group.add(node)}}
  const edgeMat=new THREE.MeshStandardMaterial({color:0x37f5ff,emissive:0x13ddeb,emissiveIntensity:2,metalness:.3});
  function rail(x,z,w,d,mat=edgeMat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),mat);m.position.set(x,.43,z);group.add(m);return m}
- rail(-3.48,0,.12,12.3);rail(3.48,0,.12,12.3);
+ rail(-3.48,0,.16,12.3);rail(3.48,0,.16,12.3);
+ const outerCyan=new THREE.MeshBasicMaterial({color:0x13dfff});const outerPink=new THREE.MeshBasicMaterial({color:0xff35c8});
+ rail(-3.72,0,.045,12.5,outerCyan);rail(3.72,0,.045,12.5,outerPink);
  const endMat=new THREE.MeshStandardMaterial({color:0xff3fbf,emissive:0xff149b,emissiveIntensity:1.8});
  rail(0,-6.08,7,.16,endMat);rail(0,6.08,7,.16,endMat);
  for(let z=-5.4;z<=5.4;z+=.55){let dot=new THREE.Mesh(new THREE.BoxGeometry(.045,.018,.22),new THREE.MeshBasicMaterial({color:0x24516b}));dot.position.set(0,.34,z);group.add(dot)}
@@ -110,7 +139,8 @@ function init3D(){
  cpu=new THREE.Mesh(new THREE.BoxGeometry(1.65,.22,.28),cpuMat);cpu.position.set(0,.62,-5.25);group.add(cpu);
  const sphere=new THREE.SphereGeometry(.22,24,18);const ballMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x9ffaff,emissiveIntensity:2.5,metalness:.2,roughness:.18});
  ball=new THREE.Mesh(sphere,ballMat);ball.position.set(0,.72,0);group.add(ball);
- glow=new THREE.PointLight(0x37f5ff,1.8,4);glow.position.copy(ball.position);group.add(glow);
+ glow=new THREE.PointLight(0x37f5ff,2.8,5);glow.position.copy(ball.position);group.add(glow);
+ ballHalo=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,36),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));ballHalo.rotation.x=Math.PI/2;group.add(ballHalo);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,36),new THREE.MeshBasicMaterial({color:0x37f5ff,transparent:true,opacity:.65}));ring.rotation.x=Math.PI/2;ring.position.y=.49;group.add(ring);
  const ambientGrid=new THREE.GridHelper(80,50,0x182849,0x0b1630);ambientGrid.position.y=-.47;scene.add(ambientGrid);
  resize();
@@ -131,7 +161,8 @@ function update(dt){
  if(ball.position.z>6.25){scoreCpu++;$('cpuScore').textContent=scoreCpu;pointEffect(false);resetBall(-1)}
  if(ball.position.z< -6.25){scoreMe++;$('myScore').textContent=scoreMe;pointEffect(true);resetBall(1)}
  ballVel.x=Math.max(-.22,Math.min(.22,ballVel.x));ballVel.z=Math.max(-.23,Math.min(.23,ballVel.z));
- ball.rotation.x+=.04*s;ball.rotation.z+=.03*s;glow.position.copy(ball.position);glow.intensity=1.5+Math.sin(performance.now()*.012)*.4;
+ ball.rotation.x+=.04*s;ball.rotation.z+=.03*s;glow.position.copy(ball.position);glow.intensity=2.2+Math.sin(performance.now()*.012)*.8;
+ if(ballHalo){ballHalo.position.set(ball.position.x,.49,ball.position.z);ballHalo.scale.setScalar(1+Math.sin(performance.now()*.018)*.16);}
  particles=particles.filter(p=>{p.life-=s;p.mesh.position.add(p.v.clone().multiplyScalar(s));p.mesh.material.opacity=Math.max(0,p.life/24);if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}return true});
 }
 function hitEffect(color){for(let i=0;i<8;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}));m.position.copy(ball.position);scene.add(m);particles.push({mesh:m,v:new THREE.Vector3((Math.random()-.5)*.13,.02,(Math.random()-.5)*.13),life:20})}}
