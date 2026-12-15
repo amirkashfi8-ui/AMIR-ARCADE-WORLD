@@ -2,103 +2,156 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b16">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070914">
+<meta name="description" content="AMIR ARCADE WORLD - Neon arcade collection">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>AMIR ARCADE WORLD</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b16;--panel:#121a2d;--line:#2c3b5c;--cyan:#54eaff;--pink:#ff62ca;--gold:#ffd16b;--txt:#f5f7ff;--muted:#a0aecb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26365c,#0a1020 48%,#070912);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif}.app{max-width:1100px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#50eaff,#8b70ff 55%,#ff5fc6);display:grid;place-items:center;color:#080b16;font-size:25px;font-weight:900;box-shadow:0 0 25px #5b82ff66}.brand h1{font-size:clamp(14px,3vw,22px);margin:0;direction:ltr}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr}.wallet{border:1px solid #66532c;background:#29251b;border-radius:13px;padding:8px 12px;color:var(--gold);font-weight:900;white-space:nowrap}.hero{border:1px solid #34486e;border-radius:23px;padding:24px;background:linear-gradient(110deg,#17223d,#11182d 60%,#271936);box-shadow:0 22px 60px #0006;overflow:hidden}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:8px 0}.hero p{color:#c0cbe5;max-width:600px;font-size:14px;line-height:1.9}.btn{border:0;border-radius:12px;padding:11px 17px;font:800 13px Vazirmatn;cursor:pointer;background:linear-gradient(100deg,#67eaff,#9c8cff);color:#07101c}.btn.secondary{background:#222e49;color:#eaf1ff;border:1px solid #394b70}.btn.gold{background:linear-gradient(100deg,#ffe18a,#ffae54)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h3{margin:0}.section-head span,.hint{font-size:11px;color:var(--muted)}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.game{min-height:150px;border:1px solid var(--line);border-radius:18px;padding:13px;background:linear-gradient(145deg,#17223b,#101628);cursor:pointer}.game .art{height:78px;display:grid;place-items:center;font-size:49px}.game h4{margin:4px 0;direction:ltr}.game small{color:var(--muted);font-size:11px}.pong{background:linear-gradient(145deg,#10374a,#111b34)}.hockey{background:linear-gradient(145deg,#321b46,#18162e)}.breakout{background:linear-gradient(145deg,#46251d,#1d1930)}.pinball{background:linear-gradient(145deg,#453113,#1c1c2d)}.lock{float:left;font-size:10px;background:#ffffff18;padding:3px 7px;border-radius:20px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.nav button{background:#151d32;border:1px solid #2a3958;border-radius:12px;color:#e4ebff;padding:11px 3px;font:700 12px Vazirmatn}.panel{display:none;margin-top:16px;border:1px solid var(--line);background:#10182a;border-radius:18px;padding:17px}.panel.active{display:block}.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#18223a;border:1px solid #30405f;border-radius:14px;padding:11px;text-align:center}.swatch{height:52px;border-radius:11px;display:grid;place-items:center;font-size:27px;margin-bottom:8px}.item small{display:block;color:var(--muted);margin:3px 0 8px}.item button{border:0;border-radius:8px;padding:7px 10px;background:#354a72;color:white;font:700 11px Vazirmatn}.profilebox{display:flex;align-items:center;gap:14px;background:#18223a;border-radius:14px;padding:13px}.avatar{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#58eaff,#a36bff)}
-.gameview{display:none}.gameview.active{display:flex;flex-direction:column;gap:9px}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.gamebar h3{direction:ltr;font-size:14px;margin:0}.score{direction:ltr;color:var(--cyan);font-size:21px;font-weight:900}.player-label,.opponent-label{font-size:11px;color:var(--muted)}.stage{position:relative;border:1px solid #3c587d;border-radius:18px;overflow:hidden;background:#080e1c;box-shadow:0 20px 55px #0009;min-height:320px;flex:1}#game3d{display:block;width:100%;height:100%;min-height:320px;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#05091499;backdrop-filter:blur(5px);z-index:2}.overlay.hidden{display:none}.overlaybox{text-align:center;background:#111b30ed;border:1px solid #4b638d;border-radius:18px;padding:19px;max-width:85%}.overlaybox p{font-size:12px;color:var(--muted);line-height:1.8}.controls{display:flex;gap:9px}.controls .btn{flex:1}.hint{line-height:1.8;margin:0}.rotate-hint{display:none;text-align:center;color:var(--gold);font-size:12px;padding:5px}.toast{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);background:#202d4b;border:1px solid #52678f;color:white;padding:10px 16px;border-radius:11px;z-index:100;display:none;white-space:nowrap;font-size:12px}footer{text-align:center;color:#71809f;font-size:10px;letter-spacing:2px;margin:22px;direction:ltr}
-@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}.hero{padding:18px}.shopgrid{grid-template-columns:repeat(2,1fr)}}
-body.game-mode{overflow:hidden}body.game-mode .app{max-width:none;width:100%;height:100dvh;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);display:flex;flex-direction:column}body.game-mode header,body.game-mode .hero,body.game-mode .section-head,body.game-mode .games,body.game-mode .nav,body.game-mode .panel,body.game-mode footer{display:none!important}body.game-mode .gameview.active{position:fixed;inset:0;z-index:50;margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 0%,#1b2b4c,#070b16 75%);display:flex;flex-direction:column;gap:7px}.gameview.active .gamebar{margin:0;min-height:34px}.gameview.active .stage{flex:1;min-height:0;border-radius:14px}.gameview.active #game3d{width:100%;height:100%;min-height:0}.gameview.active .controls{margin:0}.gameview.active .hint{font-size:10px}.gameview.active .overlay{z-index:2}
-@media(orientation:portrait){body.game-mode .rotate-hint{display:block}body.game-mode .gameview.active .stage{opacity:.55}}
-@media(max-width:380px){.app{padding:10px}.wallet{font-size:12px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#070914;--panel:#10152a;--cyan:#37f5ff;--pink:#ff3fbf;--violet:#8b5cff;--gold:#ffd166;--muted:#a6aecb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#fff;font-family:Vazirmatn,system-ui,sans-serif;overflow:hidden;touch-action:pan-y}
+body{background:radial-gradient(ellipse at 50% -10%,#22204a 0,#0a0c1d 42%,#050610 100%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{height:100dvh;min-height:100%;position:relative;overflow:hidden}
+#home{height:100%;overflow:auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:760px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(22px,6vw,34px);font-weight:900;letter-spacing:1px;line-height:1.15;text-shadow:0 0 12px #37f5ff,0 0 30px #8b5cff}
+.brand span{display:block;color:var(--cyan);font-size:11px;letter-spacing:4px;margin-top:5px}
+.wallet{border:1px solid #ffd16666;background:#17172a;padding:9px 13px;border-radius:14px;color:var(--gold);font-weight:800;box-shadow:0 0 18px #ffd16622;white-space:nowrap}
+.hero{margin:25px 0 20px;padding:19px;border:1px solid #37f5ff55;border-radius:22px;background:linear-gradient(120deg,#101d36dd,#201337cc);box-shadow:0 0 28px #37f5ff18,inset 0 0 28px #8b5cff13;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #37f5ff33;border-radius:50%;left:-55px;top:-80px;box-shadow:0 0 0 18px #37f5ff0a,0 0 0 38px #37f5ff08}
+.hero h1{font-size:22px;margin:0 0 6px}.hero p{font-size:12px;color:#c3c9e6;margin:0;line-height:1.9;max-width:85%}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px}.section-title b{font-size:16px}.section-title small{color:var(--muted);font-size:11px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{min-height:158px;text-align:right;border-radius:20px;padding:14px;position:relative;overflow:hidden;background:linear-gradient(145deg,#141b34,#0c1022);border:1px solid #ffffff20;box-shadow:0 9px 24px #0005;transition:transform .15s}
+.game-card:active{transform:scale(.97)}.game-card .orb{position:absolute;width:115px;height:115px;border-radius:50%;left:-20px;top:15px;opacity:.25;filter:blur(1px)}
+.game-card .emoji{font-size:34px;position:relative;z-index:1;filter:drop-shadow(0 0 10px currentColor)}
+.game-card h3{margin:12px 0 3px;font-size:17px;position:relative;z-index:1}.game-card p{margin:0;color:#aab3d2;font-size:10px;position:relative;z-index:1}
+.game-card .tag{position:absolute;left:11px;bottom:11px;font-size:9px;border:1px solid currentColor;border-radius:20px;padding:3px 8px;opacity:.9}
+.pong{border-color:#37f5ff88}.pong .orb{background:var(--cyan);box-shadow:0 0 45px var(--cyan)}.pong .emoji{color:var(--cyan)}
+.hockey .orb{background:#ff3fbf;box-shadow:0 0 45px #ff3fbf}.hockey .emoji{color:#ff70ce}
+.breakout .orb{background:#ffd166;box-shadow:0 0 45px #ffd166}.breakout .emoji{color:#ffd166}
+.pinball .orb{background:#8b5cff;box-shadow:0 0 45px #8b5cff}.pinball .emoji{color:#ad91ff}
+.profile{margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #ffffff1a;border-radius:16px;background:#11152a}
+.profile strong{font-size:13px}.profile small{display:block;color:var(--muted);font-size:10px}.profile button{background:#242448;border:1px solid #8b5cff88;border-radius:11px;padding:8px 13px;font-size:11px}
+#game{position:fixed;inset:0;display:none;background:#050713;z-index:5;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
+.hud button{pointer-events:auto;background:#11182bcc;border:1px solid #37f5ff66;border-radius:12px;padding:8px 12px;font-size:12px;box-shadow:0 0 15px #37f5ff22}
+.scorebox{display:flex;gap:15px;align-items:center;background:#10172bcc;border:1px solid #ffffff22;border-radius:14px;padding:7px 15px;backdrop-filter:blur(8px)}
+.scorebox div{text-align:center;min-width:28px}.scorebox small{display:block;font-size:9px;color:#aab4d4}.scorebox b{font-size:22px}
+#hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 15px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#10172bcc;border:1px solid #37f5ff44;border-radius:20px;padding:8px 14px;font-size:10px;color:#d9eaff;pointer-events:none}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#050713aa;backdrop-filter:blur(8px);z-index:4}
+.modal{width:min(360px,100%);text-align:center;padding:25px 20px;border-radius:24px;border:1px solid #37f5ff77;background:linear-gradient(145deg,#151d37f5,#160f2cf5);box-shadow:0 0 35px #37f5ff22}
+.modal h2{margin:0 0 7px;font-size:24px;text-shadow:0 0 15px #37f5ff}.modal p{color:#b9c3e3;font-size:12px;line-height:1.9}
+.primary{width:100%;padding:13px;border-radius:14px;background:linear-gradient(90deg,#00cddd,#8b5cff);font-weight:900;color:#06101c;box-shadow:0 0 22px #37f5ff44;margin-top:8px}
+.secondary{width:100%;padding:11px;border-radius:14px;background:#252344;border:1px solid #ffffff22;margin-top:9px;font-size:12px}
+#toast{position:fixed;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);background:#151b31;border:1px solid #37f5ff66;padding:10px 16px;border-radius:20px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(min-width:600px){#home{padding-top:30px}.games{grid-template-columns:repeat(4,1fr)}.game-card{min-height:190px}}
 </style>
 </head>
-<body>
-<main class="app">
-<header><div class="brand"><div class="logo">A</div><div><h1>AMIR ARCADE WORLD</h1><small>PLAY • COMPETE • COLLECT</small></div></div><div class="wallet">🪙 <span id="coins">120</span></div></header>
-<section class="hero"><div class="eyebrow">YOUR ARCADE UNIVERSE</div><h2>دنیای بازی،<br>با قوانین خودت</h2><p>مجموعه آرکید 2.5D؛ رقابت کن، سکه بگیر و ظاهر اختصاصی خودت را بساز.</p><button class="btn" onclick="openGame()">شروع بازی Pong ←</button></section>
-<div class="section-head"><h3>انتخاب بازی</h3><span>هر بازی، هویت رنگی خودش</span></div>
-<div class="games">
-<div class="game pong" onclick="openGame()"><div class="art">🏓</div><h4>PONG</h4><small>میز سه‌بعدی و رقابت کلاسیک</small></div>
-<div class="game hockey" onclick="coming('AIR HOCKEY')"><span class="lock">به‌زودی</span><div class="art">🏒</div><h4>AIR HOCKEY</h4><small>سرعت و واکنش</small></div>
-<div class="game breakout" onclick="coming('BREAKOUT')"><span class="lock">به‌زودی</span><div class="art">🧱</div><h4>BREAKOUT</h4><small>تخریب بلوک‌ها</small></div>
-<div class="game pinball" onclick="coming('PINBALL')"><span class="lock">به‌زودی</span><div class="art">🎯</div><h4>PINBALL</h4><small>فیزیک و امتیازگیری</small></div>
-</div>
-<div class="nav"><button onclick="showPanel('shop')">🛍️ فروشگاه</button><button onclick="showPanel('profile')">👤 پروفایل</button><button onclick="showPanel('achieve')">🏆 دستاوردها</button></div>
-<section class="panel" id="shop"><h3>🛍️ فروشگاه آرکید</h3><p class="hint">آیتم‌ها فقط ظاهر توپ را تغییر می‌دهند.</p><div class="shopgrid" id="shopgrid"></div></section>
-<section class="panel" id="profile"><h3>👤 پروفایل بازیکن</h3><div class="profilebox"><div class="avatar">👾</div><div><b>ARCADE PLAYER</b><div class="hint">سطح <span id="level">1</span> • <span id="xp">0</span> XP</div><div class="hint">بردها: <span id="wins">0</span></div></div></div></section>
-<section class="panel" id="achieve"><h3>🏆 دستاوردها</h3><p class="hint" id="achievements">🎮 اولین مسابقه را کامل کن تا دستاوردت ثبت شود.</p></section>
-<section class="gameview" id="gameview">
-<div class="gamebar"><button class="btn secondary" onclick="closeGame()">✕ خروج</button><div class="opponent-label">رقیب • بالا</div><h3>PONG</h3><div class="score"><span id="p2">0</span> : <span id="p1">0</span></div><div class="player-label">تو • پایین</div></div>
-<div class="stage"><canvas id="game3d"></canvas><div class="overlay" id="startOverlay"><div class="overlaybox"><h3 id="overlayTitle">آماده‌ای؟</h3><p id="overlayText">گوشی را افقی کن و مسابقه را شروع کن.<br>انگشتت را پایین میز به چپ و راست بکش.</p><button class="btn" onclick="startMatch()">شروع مسابقه</button></div></div></div>
-<div class="controls"><button class="btn secondary" id="modeBtn" onclick="toggleMode()">حالت: مقابل CPU</button><button class="btn gold" onclick="startMatch()">مسابقه جدید</button></div>
-<div class="hint">کنترل تو پایین میز است: انگشت را به چپ و راست بکش. راکت رقیب بالای میز حرکت می‌کند.</div><div class="rotate-hint">برای تجربه بهتر، گوشی را افقی بچرخان ↻</div>
+<body><div id="app">
+<main id="home">
+ <div class="top"><div class="brand">AMIR ARCADE<span>WORLD • NEON EDITION</span></div><div class="wallet">✦ <span id="coins">0</span></div></div>
+ <section class="hero"><h1>دنیای بازی‌های آرکید</h1><p>بازی کن، رکورد بزن، سکه جمع کن و دنیای آرکید خودت را بساز. همه آیتم‌ها فقط با سکه داخل بازی باز می‌شوند.</p></section>
+ <div class="section-title"><b>انتخاب بازی</b><small>نسخه 1.0 • اولین بازی آماده</small></div>
+ <section class="games">
+  <button class="game-card pong" id="playPong"><i class="orb"></i><div class="emoji">▰</div><h3>PONG</h3><p>نبرد نئونی سرعت و دقت</p><span class="tag">PLAY NOW</span></button>
+  <button class="game-card hockey" data-coming="ایرهاکی"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>رقابت سریع روی میز یخ</p><span class="tag">به‌زودی</span></button>
+  <button class="game-card breakout" data-coming="شکستن آجرها"><i class="orb"></i><div class="emoji">▤</div><h3>BREAKOUT</h3><p>آجرها را نابود کن</p><span class="tag">به‌زودی</span></button>
+  <button class="game-card pinball" data-coming="پین‌بال"><i class="orb"></i><div class="emoji">✧</div><h3>PINBALL</h3><p>امتیازهای انفجاری</p><span class="tag">به‌زودی</span></button>
+ </section>
+ <section class="profile"><div><strong>پروفایل بازیکن</strong><small>سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP</small></div><button id="shop">فروشگاه ظاهری</button></section>
+</main>
+<section id="game">
+ <canvas id="stage"></canvas>
+ <div class="hud"><button id="exit">✕ خروج</button><div class="scorebox"><div><small>رقیب</small><b id="cpuScore">0</b></div><div style="color:#37f5ff">:</div><div><small>شما</small><b id="myScore">0</b></div></div><button id="pause">Ⅱ مکث</button></div>
+ <div id="hint">برای حرکت، انگشتت را در نیمه پایین صفحه چپ و راست بکش</div>
+ <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۷ امتیاز برسد برنده است.<br>با لمس و کشیدن انگشت، راکت پایین را حرکت بده.</p><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
 </section>
-<footer>AMIR ARCADE WORLD • PONG 2.5D</footer>
-</main><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<div id="toast"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const defaults={coins:120,xp:0,wins:0,level:1,owned:['classic'],skin:'classic',played:false};
-let data;try{data={...defaults,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}}catch(e){data={...defaults}}
+(()=> {
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem('amirArcadeSave',JSON.stringify(data));refresh()}
-function refresh(){$('coins').textContent=data.coins;$('xp').textContent=data.xp;$('wins').textContent=data.wins;$('level').textContent=data.level}
-function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2100)}
-function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');if(id==='shop')renderShop()}
-const items=[{id:'classic',name:'توپ کلاسیک',price:0,color:0x55eaff,css:'#55eaff',emoji:'⚪',rarity:'معمولی'},{id:'plasma',name:'توپ پلاسما',price:80,color:0xb66bff,css:'#b66bff',emoji:'🟣',rarity:'کمیاب'},{id:'gold',name:'توپ طلایی',price:160,color:0xffd36a,css:'#ffd36a',emoji:'🟡',rarity:'افسانه‌ای'},{id:'mint',name:'توپ نئونی',price:110,color:0x75ffb8,css:'#75ffb8',emoji:'🟢',rarity:'کمیاب'},{id:'rose',name:'توپ رز',price:130,color:0xff69c9,css:'#ff69c9',emoji:'🔴',rarity:'کمیاب'},{id:'ice',name:'توپ یخی',price:190,color:0xb8f5ff,css:'#b8f5ff',emoji:'🔹',rarity:'افسانه‌ای'}];
-function renderShop(){$('shopgrid').innerHTML=items.map(i=>{let own=data.owned.includes(i.id);return `<div class="item"><div class="swatch" style="background:radial-gradient(circle,${i.css}66,#172039 72%)">${i.emoji}</div><b>${i.name}</b><small>${i.rarity} • ${i.price?i.price+' سکه':'رایگان'}</small><button onclick="buyItem('${i.id}')">${own?(data.skin===i.id?'فعال':'انتخاب'):'خرید'}</button></div>`}).join('')}
-function buyItem(id){let i=items.find(x=>x.id===id);if(data.owned.includes(id)){data.skin=id;save();renderShop();toast('ظاهر جدید فعال شد');return}if(data.coins<i.price){toast('سکه کافی نداری؛ مسابقه بده');return}data.coins-=i.price;data.owned.push(id);data.skin=id;save();renderShop();toast('آیتم خریداری و فعال شد')}
-function coming(n){toast(n+' در به‌روزرسانی بعدی اضافه می‌شود')}
-let renderer,scene,camera,ball,leftPaddle,rightPaddle,ballLight,running=false,mode='cpu',score1=0,score2=0,raf=0,last=0;
-let bs={x:0,z:0,vx:1.2,vz:5.1},ps={l:0,r:0,lt:0,rt:0};const canvas=$('game3d');
-function mat(color,metal=.35,rough=.3,em=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:em,emissiveIntensity:.65})}
+let save={coins:0,xp:0,level:1,best:0};try{save={...save,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}}catch(e){}
+function persist(){localStorage.setItem('amirArcadeSave',JSON.stringify(save));$('coins').textContent=save.coins;$('xp').textContent=save.xp;$('level').textContent=save.level}
+persist();
+let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
+$('shop').onclick=()=>toast('فروشگاه ظاهری در به‌روزرسانی بعدی فعال می‌شود؛ سکه‌ها ذخیره می‌شوند.');
+document.querySelectorAll('[data-coming]').forEach(b=>b.onclick=()=>toast(b.dataset.coming+' به‌زودی به آرکید اضافه می‌شود.'));
+let renderer,scene,camera,player,cpu,ball,table,glow,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[];
+const game=$('game'),canvas=$('stage');
 function init3D(){
  if(renderer)return;
- renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
- scene=new THREE.Scene();scene.background=new THREE.Color(0x080d1b);scene.fog=new THREE.Fog(0x080d1b,15,32);
- camera=new THREE.PerspectiveCamera(36,1,.1,80);camera.position.set(0,15.8,.01);camera.lookAt(0,0,0);
- scene.add(new THREE.HemisphereLight(0xa6dfff,0x151126,2.1));let key=new THREE.DirectionalLight(0xffffff,3);key.position.set(-4,10,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
- let c=new THREE.PointLight(0x27dfff,24,14);c.position.set(-5,3,1);scene.add(c);let p=new THREE.PointLight(0xff3bb9,22,14);p.position.set(5,3,-1);scene.add(p);
- let floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x090f20,.3,.8));floor.rotation.x=-Math.PI/2;floor.position.y=-.7;floor.receiveShadow=true;scene.add(floor);
- let table=new THREE.Group();scene.add(table);
- function box(w,h,d,x,y,z,col,metal=.4,em=0){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,metal,.25,em));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;table.add(m);return m}
- box(11.6,.62,7.3,0,-.05,0,0x101b32,.75);box(11.05,.14,6.75,0,.34,0,0x102c42,.4);
- let playing=new THREE.Mesh(new THREE.PlaneGeometry(10.55,6.25),mat(0x0b263b,.25,.3));playing.rotation.x=-Math.PI/2;playing.position.y=.425;table.add(playing);
- for(let x of [-5.55,5.55]){box(.22,.26,6.6,x,.53,0,0x163a58,.7,0x092d4c);box(.05,.05,6.3,x,.69,0,0x48dcff,.3,0x1c9cff)}
- for(let z of [-3.35,3.35])box(11.2,.26,.22,0,.53,z,0x163a58,.7,0x092d4c);
- box(10.2,.025,.035,0,.45,0,0x4c9fca,.2,0x245d9c);
- let ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.025,8,64),mat(0x9c6cff,.3,.2,0x6a2cff));ring.rotation.x=Math.PI/2;ring.position.y=.47;table.add(ring);
- let pg=new THREE.CylinderGeometry(.48,.48,.34,32);leftPaddle=new THREE.Mesh(pg,mat(0x49eaff,.65,.18,0x138dbb));rightPaddle=new THREE.Mesh(pg,mat(0xff58c9,.65,.18,0xa31377));
- for(let q of [leftPaddle,rightPaddle]){q.position.y=.72;q.castShadow=true;table.add(q)}
- ball=new THREE.Mesh(new THREE.SphereGeometry(.22,32,24),mat(0x55eaff,.55,.16,0x2abfff));ball.position.y=.76;ball.castShadow=true;table.add(ball);ballLight=new THREE.PointLight(0x55eaff,3,3);table.add(ballLight);
- let pts=[];for(let i=0;i<350;i++)pts.push((Math.random()-.5)*35,Math.random()*12,(Math.random()-.5)*35);
- let stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pts,3)),new THREE.PointsMaterial({color:0x6c8fff,size:.035,transparent:true,opacity:.5}));scene.add(stars);
- resize3D();window.addEventListener('resize',resize3D);animate();
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setClearColor(0x050713,1);
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0x050713,16,34);
+ camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(0,10.5,13.8);camera.lookAt(0,0,0);
+ scene.add(new THREE.HemisphereLight(0x7deeff,0x15102d,1.15));
+ const key=new THREE.PointLight(0x37f5ff,2.1,24);key.position.set(0,6,5);scene.add(key);
+ const pink=new THREE.PointLight(0xff3fbf,1.5,22);pink.position.set(0,5,-6);scene.add(pink);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x070914,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.48;scene.add(floor);
+ const group=new THREE.Group();scene.add(group);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(7.5,.5,12.6),new THREE.MeshStandardMaterial({color:0x10172d,metalness:.65,roughness:.32}));base.position.y=-.05;group.add(base);table=base;
+ const top=new THREE.Mesh(new THREE.BoxGeometry(7.1,.12,12.2),new THREE.MeshStandardMaterial({color:0x091b2b,metalness:.25,roughness:.38,emissive:0x031421}));top.position.y=.26;group.add(top);
+ const edgeMat=new THREE.MeshStandardMaterial({color:0x37f5ff,emissive:0x13ddeb,emissiveIntensity:2,metalness:.3});
+ function rail(x,z,w,d,mat=edgeMat){let m=new THREE.Mesh(new THREE.BoxGeometry(w,.22,d),mat);m.position.set(x,.43,z);group.add(m);return m}
+ rail(-3.48,0,.12,12.3);rail(3.48,0,.12,12.3);
+ const endMat=new THREE.MeshStandardMaterial({color:0xff3fbf,emissive:0xff149b,emissiveIntensity:1.8});
+ rail(0,-6.08,7,.16,endMat);rail(0,6.08,7,.16,endMat);
+ for(let z=-5.4;z<=5.4;z+=.55){let dot=new THREE.Mesh(new THREE.BoxGeometry(.045,.018,.22),new THREE.MeshBasicMaterial({color:0x24516b}));dot.position.set(0,.34,z);group.add(dot)}
+ const padMat=new THREE.MeshStandardMaterial({color:0x37f5ff,emissive:0x00d9ff,emissiveIntensity:1.8,metalness:.35,roughness:.25});
+ player=new THREE.Mesh(new THREE.BoxGeometry(1.65,.22,.28),padMat);player.position.set(0,.62,5.25);group.add(player);
+ const cpuMat=new THREE.MeshStandardMaterial({color:0xff3fbf,emissive:0xff168e,emissiveIntensity:1.8,metalness:.35,roughness:.25});
+ cpu=new THREE.Mesh(new THREE.BoxGeometry(1.65,.22,.28),cpuMat);cpu.position.set(0,.62,-5.25);group.add(cpu);
+ const sphere=new THREE.SphereGeometry(.22,24,18);const ballMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x9ffaff,emissiveIntensity:2.5,metalness:.2,roughness:.18});
+ ball=new THREE.Mesh(sphere,ballMat);ball.position.set(0,.72,0);group.add(ball);
+ glow=new THREE.PointLight(0x37f5ff,1.8,4);glow.position.copy(ball.position);group.add(glow);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,36),new THREE.MeshBasicMaterial({color:0x37f5ff,transparent:true,opacity:.65}));ring.rotation.x=Math.PI/2;ring.position.y=.49;group.add(ring);
+ const ambientGrid=new THREE.GridHelper(80,50,0x182849,0x0b1630);ambientGrid.position.y=-.47;scene.add(ambientGrid);
+ resize();
 }
-function resize3D(){if(!renderer||!canvas.clientWidth||!canvas.clientHeight)return;renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix()}
-function animate(t=0){raf=requestAnimationFrame(animate);let dt=Math.min(.035,(t-last)/1000||.016);last=t;if(running)step(dt);if(renderer){leftPaddle.position.x=ps.l;leftPaddle.position.z=2.72;rightPaddle.position.x=ps.r;rightPaddle.position.z=-2.72;ball.position.x=bs.x;ball.position.z=bs.z;ball.rotation.x+=dt*2;ball.rotation.z+=dt*3;ballLight.position.set(bs.x,1.05,bs.z);renderer.render(scene,camera)}}
-function step(dt){let s=dt*60;ps.l+=(ps.lt-ps.l)*Math.min(.3,.22*s);if(mode==='cpu'){ps.rt=bs.x+(bs.x-ps.r)*.12;ps.rt=Math.max(-4.65,Math.min(4.65,ps.rt))}ps.r+=(ps.rt-ps.r)*Math.min(.3,.2*s);bs.x+=bs.vx*dt;bs.z+=bs.vz*dt;
- if(bs.x>4.9||bs.x< -4.9)bs.vx*=-1;
- if(bs.z>2.25&&bs.z<2.8&&Math.abs(bs.x-ps.l)<.88&&bs.vz>0){bs.vz=-Math.abs(bs.vz)*1.045;bs.vx+=(bs.x-ps.l)*1.25;bs.z=2.24}
- if(bs.z< -2.25&&bs.z> -2.8&&Math.abs(bs.x-ps.r)<.88&&bs.vz<0){bs.vz=Math.abs(bs.vz)*1.045;bs.vx+=(bs.x-ps.r)*1.25;bs.z=-2.24}
- if(bs.z>3.7){score2++;$('p2').textContent=score2;pointCheck();resetBall(-1)}
- if(bs.z< -3.7){score1++;$('p1').textContent=score1;pointCheck();resetBall(1)}
- bs.vx=Math.max(-8,Math.min(8,bs.vx));bs.vz=Math.max(-9,Math.min(9,bs.vz))
+function resize(){if(!renderer)return;let w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,Math.max(9.8, h/w*5.7),13.8);camera.lookAt(0,0,0);camera.updateProjectionMatrix()}
+addEventListener('resize',resize);
+function resetBall(toward){ball.position.set((Math.random()-.5)*.8,.72,0);let dir=toward|| (Math.random()>.5?1:-1);ballVel={x:(Math.random()-.5)*.105,z:dir*.13};}
+function update(dt){
+ if(!active||paused)return;
+ let s=dt/16.67;
+ ball.position.x+=ballVel.x*s;ball.position.z+=ballVel.z*s;
+ if(ball.position.x<-.0+ -3.1||ball.position.x>3.1){ballVel.x*=-1;ball.position.x=Math.max(-3.1,Math.min(3.1,ball.position.x));}
+ // CPU tracking with a little imperfection
+ let target=ball.position.x*.83;cpu.position.x+=Math.max(-.075*s,Math.min(.075*s,target-cpu.position.x));
+ cpu.position.x=Math.max(-2.65,Math.min(2.65,cpu.position.x));
+ if(ballVel.z<0&&ball.position.z<-4.95&&Math.abs(ball.position.x-cpu.position.x)<1.02){ballVel.z=Math.abs(ballVel.z)*1.035;ballVel.x+=(ball.position.x-cpu.position.x)*.025;ball.position.z=-4.92;hitEffect(0xff3fbf)}
+ if(ballVel.z>0&&ball.position.z>4.95&&Math.abs(ball.position.x-player.position.x)<1.02){ballVel.z=-Math.abs(ballVel.z)*1.045;ballVel.x+=(ball.position.x-player.position.x)*.03;ball.position.z=4.92;hitEffect(0x37f5ff)}
+ if(ball.position.z>6.25){scoreCpu++;$('cpuScore').textContent=scoreCpu;pointEffect(false);resetBall(-1)}
+ if(ball.position.z< -6.25){scoreMe++;$('myScore').textContent=scoreMe;pointEffect(true);resetBall(1)}
+ ballVel.x=Math.max(-.22,Math.min(.22,ballVel.x));ballVel.z=Math.max(-.23,Math.min(.23,ballVel.z));
+ ball.rotation.x+=.04*s;ball.rotation.z+=.03*s;glow.position.copy(ball.position);glow.intensity=1.5+Math.sin(performance.now()*.012)*.4;
+ particles=particles.filter(p=>{p.life-=s;p.mesh.position.add(p.v.clone().multiplyScalar(s));p.mesh.material.opacity=Math.max(0,p.life/24);if(p.life<=0){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();return false}return true});
 }
-function resetBall(dir){bs.x=0;bs.z=0;bs.vx=(Math.random()*3.2-1.6)||1;bs.vz=5.1*dir}
-function skinBall(){let i=items.find(x=>x.id===data.skin)||items[0];ball.material.color.setHex(i.color);ball.material.emissive.setHex(i.color);ballLight.color.setHex(i.color)}
-function pointCheck(){if(score1>=5||score2>=5){running=false;$('startOverlay').classList.remove('hidden');$('overlayTitle').textContent=score1>score2?'پیروز شدی!':'مسابقه تمام شد';$('overlayText').textContent=score1>score2?'۲۵ سکه و ۴۰ تجربه گرفتی.':'۸ سکه و ۱۵ تجربه گرفتی.';if(score1>score2){data.coins+=25;data.xp+=40;data.wins++}else{data.coins+=8;data.xp+=15}data.played=true;data.level=1+Math.floor(data.xp/150);save();$('achievements').textContent='🏅 اولین مسابقه کامل شد • '+data.wins+' برد ثبت‌شده'}}
-async function requestLandscape(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}}
-function openGame(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$('gameview').classList.add('active');document.body.classList.add('game-mode');init3D();$('startOverlay').classList.remove('hidden');setTimeout(resize3D,100);requestLandscape()}
-function closeGame(){running=false;$('gameview').classList.remove('active');document.body.classList.remove('game-mode');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('startOverlay').classList.remove('hidden')}
-function startMatch(){init3D();score1=score2=0;$('p1').textContent=$('p2').textContent='0';ps.l=ps.r=ps.lt=ps.rt=0;resetBall(Math.random()>.5?1:-1);skinBall();$('startOverlay').classList.add('hidden');running=true;resize3D()}
-function toggleMode(){mode=mode==='cpu'?'local':'cpu';$('modeBtn').textContent=mode==='cpu'?'حالت: مقابل CPU':'حالت: دونفره محلی';startMatch()}
-function movePointer(e){let r=canvas.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,x=Math.max(-4.65,Math.min(4.65,(nx-.5)*10.2));if(mode==='cpu')ps.lt=x;else if(e.clientY-r.top>r.height/2)ps.lt=x;else ps.rt=x}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);movePointer(e)});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')movePointer(e)});
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='a')ps.lt=Math.max(-4.65,ps.lt-.35);if(e.key.toLowerCase()==='d')ps.lt=Math.min(4.65,ps.lt+.35);if(e.key==='ArrowLeft')ps.rt=Math.max(-4.65,ps.rt-.35);if(e.key==='ArrowRight')ps.rt=Math.min(4.65,ps.rt+.35)});
-refresh();renderShop();
+function hitEffect(color){for(let i=0;i<8;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}));m.position.copy(ball.position);scene.add(m);particles.push({mesh:m,v:new THREE.Vector3((Math.random()-.5)*.13,.02,(Math.random()-.5)*.13),life:20})}}
+function pointEffect(win){hitEffect(win?0x37f5ff:0xff3fbf)}
+function loop(t){raf=requestAnimationFrame(loop);let dt=Math.min(34,t-last||16.67);last=t;update(dt);if(renderer)renderer.render(scene,camera)}
+function startGame(){init3D();scoreMe=scoreCpu=0;$('myScore').textContent='0';$('cpuScore').textContent='0';active=true;paused=false;$('pause').textContent='Ⅱ مکث';$('overlay').style.display='none';resetBall(Math.random()>.5?1:-1);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
+function endGame(win){active=false;paused=false;if(win){let reward=10+scoreMe*2;save.coins+=reward;save.xp+=25;save.best=Math.max(save.best,scoreMe);save.level=1+Math.floor(save.xp/100);persist();$('modalTitle').textContent='پیروزی!';$('modalText').innerHTML='عالی بود! <b style="color:#ffd166">+'+reward+' سکه</b> و ۲۵ XP گرفتی.'}else{$('modalTitle').textContent='این دست برای رقیب شد';$('modalText').textContent='دوباره تلاش کن؛ با هر بازی می‌توانی سکه جمع کنی.'}$('start').textContent='بازی دوباره';$('overlay').style.display='flex'}
+function checkEnd(){if(scoreMe>=7||scoreCpu>=7)endGame(scoreMe>=7)}
+$('playPong').onclick=()=>{game.style.display='block';$('modalTitle').textContent='PONG NEON';$('modalText').innerHTML='اولین نفر که به ۷ امتیاز برسد برنده است.<br>انگشتت را در نیمه پایین صفحه چپ و راست بکش.';$('start').textContent='شروع بازی';$('overlay').style.display='flex';init3D();};
+$('start').onclick=()=>{if(paused){paused=false;$('overlay').style.display='none';$('pause').textContent='Ⅱ مکث'}else startGame()};
+$('back').onclick=()=>{active=false;game.style.display='none';cancelAnimationFrame(raf)};
+$('exit').onclick=()=>{active=false;game.style.display='none';cancelAnimationFrame(raf)};
+$('pause').onclick=()=>{if(!active)return;paused=!paused;$('pause').textContent=paused?'▶ ادامه':'Ⅱ مکث';if(paused){$('modalTitle').textContent='بازی متوقف شد';$('modalText').textContent='هر وقت آماده‌ای ادامه بده.';$('start').textContent='ادامه بازی';$('overlay').style.display='flex'}else $('overlay').style.display='none'};
+
+function movePad(clientX){if(!active||paused||!renderer)return;let rect=canvas.getBoundingClientRect();let nx=(clientX-rect.left)/rect.width*2-1;player.position.x=Math.max(-2.65,Math.min(2.65,nx*3.1))}
+canvas.addEventListener('pointerdown',e=>{if(e.clientY>innerHeight*.42)movePad(e.clientX)});
+canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')movePad(e.clientX)});
+const oldUpdate=update; // scoring check in animation loop wrapper
+const baseLoop=loop;loop=function(t){baseLoop(t);if(active&&!paused)checkEnd()};
+if('serviceWorker'in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+})();
 </script>
 </body></html>
