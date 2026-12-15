@@ -153,32 +153,69 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
 .character-card:active{transform:scale(.96)}
 @media(min-width:600px){.character-card{flex-basis:104px}.character-card .avatar{height:55px;width:55px;font-size:33px}}
 
+
+/* EVOLUTION 4 — player hub, avatar studio, missions, season and settings */
+.selected-character-row{display:flex;align-items:center;gap:14px;min-height:104px}
+.hero-avatar{width:88px;height:104px;flex:0 0 88px;display:grid;place-items:center;border-radius:20px;background:radial-gradient(circle at 50% 35%,#54227d,#160b2c 72%);border:1px solid #ff00a899;box-shadow:0 0 24px #8c00ff55,inset 0 0 20px #00c8ff18;overflow:hidden}
+.hero-avatar svg{width:100%;height:100%;filter:drop-shadow(0 0 9px #ff00a855)}
+.selected-character-info{min-width:0;flex:1}.selected-character-info strong{font-size:15px}.selected-character-info small{display:block;color:#c7b5de;font-size:10px;margin:4px 0 9px}
+.character-actions,.profile-actions{display:flex;gap:7px;flex-wrap:wrap}
+.character-actions button,.profile-actions button,.hub-actions button{background:linear-gradient(110deg,#301052,#17102e);border:1px solid #8c00ff99;border-radius:11px;padding:8px 10px;font-size:10px;font-weight:800;box-shadow:0 0 12px #8c00ff20}
+.character-actions button:first-child,.profile-actions button:last-child{border-color:#ff00a899}
+.profile-actions{justify-content:flex-end}
+.hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 24px}
+.hub-actions button{padding:12px 8px;font-size:11px;background:linear-gradient(125deg,#241044,#10172e 70%);border-color:#00c8ff66}
+.feature-panel{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#3b0d5c,#10051d 64%,#080311);padding:calc(env(safe-area-inset-top) + 14px) 13px calc(env(safe-area-inset-bottom) + 22px)}
+.feature-shell{max-width:760px;margin:auto}.feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.feature-head small{color:#00c8ff;font-size:9px;letter-spacing:2px}.feature-head h2{margin:3px 0 0;font-size:23px;text-shadow:0 0 18px #ff00a8}
+.feature-head button,.feature-btn{border:1px solid #ff00a899;background:#211039;color:white;border-radius:12px;padding:9px 12px;font:inherit;font-size:11px;font-weight:800}
+.feature-card{border:1px solid #8c00ff88;border-radius:18px;padding:14px;margin:10px 0;background:linear-gradient(135deg,#211039eF,#10152dee);box-shadow:0 0 22px #8c00ff18,inset 0 0 20px #00c8ff0b}
+.feature-card h3{margin:0 0 8px;font-size:15px}.feature-card p,.feature-muted{color:#c7b5de;font-size:11px;line-height:1.9}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat-tile{padding:12px;border-radius:14px;background:#0d1026;border:1px solid #00c8ff55}.stat-tile b{display:block;color:#00c8ff;font-size:21px}.stat-tile small{font-size:10px;color:#c7b5de}
+.progress-track{height:9px;border-radius:20px;background:#080817;overflow:hidden;border:1px solid #ffffff22;margin:9px 0}.progress-track i{height:100%;display:block;background:linear-gradient(90deg,#00c8ff,#8c00ff,#ff00a8);box-shadow:0 0 12px #ff00a8}
+.mission-row,.reward-row,.world-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff16}.mission-row:last-child,.reward-row:last-child,.world-row:last-child{border:0}
+.mission-main{flex:1;min-width:0}.mission-main b{display:block;font-size:12px}.mission-main small{color:#c7b5de;font-size:10px}
+.mission-row button,.reward-row button{padding:8px 10px;border-radius:10px;background:linear-gradient(100deg,#00c8ff,#8c00ff);font-size:10px;font-weight:900}
+.mission-row button:disabled,.reward-row button:disabled{opacity:.45}
+.studio-layout{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}
+.studio-preview{position:sticky;top:10px;height:180px;border:1px solid #ff00a899;border-radius:18px;background:radial-gradient(circle at 50% 30%,#55227a,#10091f 75%);display:grid;place-items:center;box-shadow:0 0 22px #8c00ff44;overflow:hidden}
+.studio-preview svg{width:100%;height:100%}
+.studio-controls{min-width:0}.control-group{padding:11px;margin-bottom:9px;border-radius:14px;background:#100b25;border:1px solid #ffffff1b}.control-group b{display:block;font-size:11px;margin-bottom:8px}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.choice-chip{border:1px solid #8c00ff88;background:#201034;color:white;border-radius:10px;padding:7px 9px;font-size:10px}.choice-chip.active{background:linear-gradient(100deg,#8c00ff,#ff00a8);border-color:#fff}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff77;padding:0;box-shadow:0 0 9px #0008}.swatch.active{outline:2px solid #00c8ff;outline-offset:2px}
+.feature-select{width:100%;padding:10px;border-radius:10px;background:#170b2a;color:#fff;border:1px solid #8c00ff;font:inherit;font-size:11px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;font-size:12px}
+.settings-row select{max-width:150px;padding:8px;background:#170b2a;color:#fff;border:1px solid #8c00ff;border-radius:9px}
+@media(max-width:390px){.studio-layout{grid-template-columns:96px 1fr}.studio-preview{height:150px}.hero-avatar{width:76px;flex-basis:76px}}
+
 </style>
 </head>
 <body><div id="app">
 <main id="home">
  <div class="top"><div class="brand">AMIR ARCADE<span>WORLD • ULTRA VIOLET</span></div><div style="display:flex;gap:8px;align-items:center"><button id="soundMenu" class="sound-btn" aria-label="روشن و خاموش کردن صدا">🔊</button><div class="wallet">✦ <span id="coins">0</span></div></div></div>
  <section class="character-dock">
-  <div class="character-dock-head"><div><b>شخصیت من</b><small>کاراکتر انتخابی فقط در صفحه اصلی و پروفایل نمایش داده می‌شود</small></div><span id="selectedCharacterLabel">پدرخوانده</span></div>
-  <div class="character-strip" id="characterStrip" aria-label="انتخاب کاراکتر"></div>
+  <div class="character-dock-head"><div><b>شخصیت من</b><small>ظاهر اختصاصی تو؛ فقط کاراکتر انتخاب‌شده نمایش داده می‌شود</small></div><span id="selectedCharacterLabel">پدرخوانده</span></div>
+  <div class="selected-character-row"><div id="homeAvatar" class="hero-avatar"></div><div class="selected-character-info"><strong id="homeCharacterName">پدرخوانده</strong><small id="homeCharacterLook">استایل اختصاصی من</small><div class="character-actions"><button id="openCharacterStudio">🎨 شخصی‌سازی</button><button id="changeCharacter">👤 تغییر کاراکتر</button></div></div></div>
  </section>
  <section class="hero"><h1>دنیای بازی‌های آرکید</h1><p>بازی کن، رکورد بزن، سکه جمع کن و دنیای آرکید خودت را بساز. همه آیتم‌ها فقط با سکه داخل بازی باز می‌شوند.</p></section>
- <div class="section-title"><b>انتخاب بازی</b><small>نسخه 2.0 • PONG EVOLUTION</small></div>
+ <div class="section-title"><b>انتخاب بازی</b><small>EVOLUTION 4 • ULTRA VIOLET</small></div>
  <section class="games">
   <button class="game-card pong" id="playPong"><i class="orb"></i><div class="emoji">▰</div><h3>PONG</h3><p>نبرد نئونی سرعت و دقت</p><span class="tag">PLAY NOW</span></button>
   <button class="game-card hockey" data-coming="ایرهاکی"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>رقابت سریع روی میز یخ</p><span class="tag">به‌زودی</span></button>
   <button class="game-card breakout" data-coming="شکستن آجرها"><i class="orb"></i><div class="emoji">▤</div><h3>BREAKOUT</h3><p>آجرها را نابود کن</p><span class="tag">به‌زودی</span></button>
   <button class="game-card pinball" data-coming="پین‌بال"><i class="orb"></i><div class="emoji">✧</div><h3>PINBALL</h3><p>امتیازهای انفجاری</p><span class="tag">به‌زودی</span></button>
  </section>
- <section class="profile"><div><strong>پروفایل بازیکن • <span id="profileCharacter">پدرخوانده</span></strong><small>سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP • امتیاز <span id="totalPoints">0</span></small></div><button id="shop">فروشگاه پیشرفته</button></section>
+ <section class="profile"><div><strong>پروفایل بازیکن • <span id="profileCharacter">پدرخوانده</span></strong><small>سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP • امتیاز <span id="totalPoints">0</span></small></div><div class="profile-actions"><button id="openProfile">پروفایل</button><button id="shop">فروشگاه</button></div></section>
+ <section class="hub-actions"><button id="openMissions">🎯 مأموریت‌ها</button><button id="openSeason">🏆 فصل و جوایز</button><button id="openWorld">🌌 دنیای آرکید</button><button id="openSettings">⚙️ تنظیمات</button></section>
 </main>
 <section id="game">
  <canvas id="stage"></canvas>
  <div class="hud"><button id="exit">✕ خروج</button><div class="scorebox"><div><small>رقیب • ۱۰</small><b id="cpuScore">0</b></div><div style="color:#37f5ff">:</div><div><small>شما • ۱۰</small><b id="myScore">0</b></div></div><div style="display:flex;gap:7px;pointer-events:auto"><button id="soundGame" class="sound-btn" aria-label="صدا">🔊</button><button id="pause">Ⅱ مکث</button></div></div>
  <div id="scoreMeta">هدف مسابقه: ۱۰ امتیاز</div><button id="abilityBtn">⚡ قدرت ویژه</button><div id="hint">برای حرکت، انگشتت را در نیمه پایین صفحه چپ و راست بکش</div>
- <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>با کشیدن انگشت راکت را حرکت بده و برای فعال‌کردن قدرت ویژه دکمه ⚡ را بزن.</p><div id="difficultyPicker">درجه سختی رقیب<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></div><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
+ <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>با کشیدن انگشت راکت را حرکت بده و برای فعال‌کردن قدرت ویژه دکمه ⚡ را بزن.</p><div id="difficultyPicker">درجه سختی رقیب<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select><label class="mode-label">حالت بازی<select id="gameMode"><option value="classic">کلاسیک • تا ۱۰ امتیاز</option><option value="timed">زمان‌دار • ۹۰ ثانیه</option><option value="speed">توپ سریع</option><option value="nopower">بدون قدرت ویژه</option></select></label></div><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
 </section>
-<section id="shopPanel"><div class="shop-wrap"><div class="shop-head"><h2>✦ فروشگاه EVOLUTION</h2><button class="shop-close" id="shopClose">✕ بستن</button></div><div class="shop-balance">✦ موجودی: <span id="shopCoins">0</span> سکه</div><div class="shop-progress"><span>سطح <b id="shopLevel">1</b></span><span>XP <b id="shopXP">0</b></span><span>امتیاز کل <b id="shopPoints">0</b></span></div><div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-tab="all">همه</button><button class="shop-tab" data-tab="ball">توپ‌ها</button><button class="shop-tab" data-tab="paddle">راکت‌ها</button><button class="shop-tab" data-tab="trail">رد نور</button><button class="shop-tab" data-tab="table">میزها</button><button class="shop-tab" data-tab="upgrade">ارتقاها</button><button class="shop-tab" data-tab="character">کاراکترها</button></div><div class="shop-grid" id="shopGrid"></div></div></section><div id="toast"></div>
+<section id="shopPanel"><div class="shop-wrap"><div class="shop-head"><h2>✦ فروشگاه EVOLUTION</h2><button class="shop-close" id="shopClose">✕ بستن</button></div><div class="shop-balance">✦ موجودی: <span id="shopCoins">0</span> سکه</div><div class="shop-progress"><span>سطح <b id="shopLevel">1</b></span><span>XP <b id="shopXP">0</b></span><span>امتیاز کل <b id="shopPoints">0</b></span></div><div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-tab="all">همه</button><button class="shop-tab" data-tab="ball">توپ‌ها</button><button class="shop-tab" data-tab="paddle">راکت‌ها</button><button class="shop-tab" data-tab="trail">رد نور</button><button class="shop-tab" data-tab="table">میزها</button><button class="shop-tab" data-tab="upgrade">ارتقاها</button><button class="shop-tab" data-tab="character">کاراکترها</button></div><div class="shop-grid" id="shopGrid"></div></div></section><section id="featurePanel" class="feature-panel"><div class="feature-shell"><div class="feature-head"><div><small>AMIR ARCADE WORLD</small><h2 id="featureTitle">مرکز بازیکن</h2></div><button id="featureClose">✕ بستن</button></div><div id="featureContent"></div></div></section><div id="toast"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -187,6 +224,9 @@ const $=id=>document.getElementById(id);
 let save={coins:0,xp:0,level:1,best:0,points:0,matches:0,wins:0,inventory:['ball_default','pad_default','trail_default','table_default','char_godfather','char_batman','char_joker'],equipped:{ball:'ball_default',paddle:'pad_default',trail:'trail_default',table:'table_default',character:'char_godfather'},upgrades:{paddle:0,power:0,earning:0}};
 try{save={...save,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')};save.inventory=save.inventory||['ball_default','pad_default','trail_default','table_default'];['char_godfather','char_batman','char_joker'].forEach(id=>{if(!save.inventory.includes(id))save.inventory.push(id)});save.equipped=save.equipped||{ball:'ball_default',paddle:'pad_default',trail:'trail_default',table:'table_default'};save.equipped.character=save.equipped.character||'char_godfather';save.upgrades=save.upgrades||{paddle:0,power:0,earning:0};save.points=save.points||0;save.matches=save.matches||0;save.wins=save.wins||0}catch(e){}
 function persist(){localStorage.setItem('amirArcadeSave',JSON.stringify(save));$('coins').textContent=save.coins;$('xp').textContent=save.xp;$('level').textContent=save.level;if($('totalPoints'))$('totalPoints').textContent=save.points||0;if($('shopCoins'))$('shopCoins').textContent=save.coins;if($('shopXP'))$('shopXP').textContent=save.xp;if($('shopLevel'))$('shopLevel').textContent=save.level;if($('shopPoints'))$('shopPoints').textContent=save.points||0}
+save.avatarLook=save.avatarLook||{skin:'#d99a70',hairColor:'#21152b',hairStyle:'classic',outfit:'jacket',cloth:'#15152c',accessory:'none'};
+save.missionData=save.missionData||{date:new Date().toLocaleDateString('en-CA'),matches:0,wins:0,points:0,claimed:[]};
+save.seasonClaimed=save.seasonClaimed||[];
 persist();
 let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
 
@@ -226,7 +266,7 @@ let toastTimer;function toast(t){$('toast').textContent=t;$('toast').style.opaci
 
 $('shop').onclick=()=>openShop();$('shopClose').onclick=()=>{$('shopPanel').style.display='none'};
 document.querySelectorAll('[data-coming]').forEach(b=>b.onclick=()=>toast(b.dataset.coming+' به‌زودی به آرکید اضافه می‌شود.'));
-let renderer,scene,camera,player,cpu,ball,table,glow,ballHalo,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[],difficulty='normal',abilityUntil=0,abilityReadyAt=0,cpuAbilityUntil=0,cpuAbilityNext=0,playerBoostNext=false,ballTrail=[],trailClock=0;
+let renderer,scene,camera,player,cpu,ball,table,glow,ballHalo,raf,active=false,paused=false,scoreMe=0,scoreCpu=0,ballVel={x:0,z:0},last=0,particles=[],difficulty='normal',abilityUntil=0,abilityReadyAt=0,cpuAbilityUntil=0,cpuAbilityNext=0,playerBoostNext=false,ballTrail=[],trailClock=0,gameMode='classic',modeStartedAt=0,modePauseAt=0,modeTimer=null;
 
 const game=$('game'),canvas=$('stage');
 const catalog=[
@@ -254,25 +294,30 @@ const catalog=[
 {id:'up_earning',cat:'upgrade',name:'ضریب سکه',desc:'پاداش سکه مسابقه بیشتر می‌شود',price:260,icon:'✦',upgrade:'earning'}
 
 ];
+function avatarSVG(characterId, look){
+ const ch=catalog.find(x=>x.id===characterId)||catalog.find(x=>x.id==='char_godfather');
+ const skin=look.skin||'#d99a70',hairColor=look.hairColor||'#21152b',cloth=look.cloth||'#15152c';
+ const hairStyle=look.hairStyle||'classic',outfit=look.outfit||'jacket',acc=look.accessory||'none';
+ let hair='';
+ if(hairStyle==='short')hair='<path d="M29 43 Q28 13 50 13 Q73 13 72 43 L66 35 Q51 28 35 38Z" fill="'+hairColor+'"/>';
+ else if(hairStyle==='long')hair='<path d="M28 42 Q26 12 50 13 Q76 12 73 43 L75 91 Q65 83 65 54 Q50 31 35 53 L35 90 L26 82Z" fill="'+hairColor+'"/>';
+ else if(hairStyle==='spike')hair='<path d="M29 42 L33 19 L43 30 L50 10 L58 30 L69 17 L73 44 Q51 30 29 44Z" fill="'+hairColor+'"/>';
+ else if(hairStyle==='bald')hair='';
+ else hair='<path d="M28 43 Q27 13 50 13 Q75 13 73 43 Q61 29 49 30 Q38 30 28 43Z" fill="'+hairColor+'"/>';
+ let clothes=outfit==='hoodie'?'<path d="M21 112 Q22 82 38 76 L50 86 L62 76 Q78 82 79 112Z" fill="'+cloth+'"/><path d="M37 78 Q50 68 63 78 L69 91 L31 91Z" fill="none" stroke="#ffffff55" stroke-width="2"/>':outfit==='armor'?'<path d="M20 112 L25 82 L39 75 L50 86 L61 75 L75 82 L80 112Z" fill="'+cloth+'" stroke="#00c8ff" stroke-width="2"/><path d="M50 87 L57 101 L50 108 L43 101Z" fill="#ff7a00"/>':'<path d="M20 112 Q22 83 38 76 L50 87 L62 76 Q78 83 80 112Z" fill="'+cloth+'"/><path d="M38 78 L50 91 L62 78 L57 112 L43 112Z" fill="#ffffff22"/>';
+ let accessory=acc==='glasses'?'<rect x="34" y="49" width="13" height="8" rx="3" fill="#101020" stroke="#00c8ff"/><rect x="53" y="49" width="13" height="8" rx="3" fill="#101020" stroke="#00c8ff"/><path d="M47 53 H53" stroke="#00c8ff"/>':acc==='mask'?'<path d="M32 51 Q50 63 68 51 L65 68 Q50 76 35 68Z" fill="#17101f" stroke="#ff00a8"/>':acc==='crown'?'<path d="M34 28 L31 14 L43 22 L50 9 L57 22 L69 14 L66 29Z" fill="#ffbd36" stroke="#fff0a0"/>':'';
+ return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+ch.name+'"><defs><linearGradient id="avbg" x2="1" y2="1"><stop stop-color="#8c00ff"/><stop offset="1" stop-color="#ff00a8"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="url(#avbg)" opacity=".14"/><ellipse cx="50" cy="113" rx="31" ry="5" fill="#00c8ff" opacity=".3"/>'+clothes+'<rect x="43" y="66" width="14" height="17" rx="6" fill="'+skin+'"/><ellipse cx="50" cy="49" rx="22" ry="27" fill="'+skin+'" stroke="#ffffff44" stroke-width="1"/>'+hair+'<path d="M39 51 Q43 47 47 51 M54 51 Q58 47 62 51" fill="none" stroke="#21152b" stroke-width="2.5" stroke-linecap="round"/><path d="M45 63 Q50 67 56 62" fill="none" stroke="#8a3445" stroke-width="2" stroke-linecap="round"/>'+accessory+'<path d="M20 111 Q50 96 80 111" fill="none" stroke="#ffffff33" stroke-width="1.5"/></svg>';
+}
 function renderCharacters(){
- const strip=$('characterStrip');if(!strip)return;
  const selected=save.equipped.character||'char_godfather';
  const chosen=catalog.find(x=>x.id===selected)||catalog.find(x=>x.id==='char_godfather');
- $('selectedCharacterLabel').textContent=chosen.name;if($('profileCharacter'))$('profileCharacter').textContent=chosen.name;
- strip.innerHTML='';
- catalog.filter(x=>x.cat==='character').forEach(ch=>{
-  const owned=save.inventory.includes(ch.id),isSelected=selected===ch.id;
-  const card=document.createElement('button');card.className='character-card'+(isSelected?' selected':'');card.type='button';
-  card.innerHTML='<span class="lock">'+(owned?'':'🔒')+'</span><div class="avatar" style="color:#'+ch.color.toString(16).padStart(6,'0')+'">'+ch.icon+'</div><strong>'+ch.name+'</strong><small>'+(isSelected?'انتخاب‌شده':owned?'انتخاب کن':ch.price+' سکه')+'</small>';
-  card.onclick=()=>{
-   if(!owned){
-    if(save.coins<ch.price){toast('برای خرید '+ch.name+' سکه کافی نداری');return}
-    save.coins-=ch.price;save.inventory.push(ch.id);toast(ch.name+' خریداری شد');
-   }
-   save.equipped.character=ch.id;persist();renderCharacters();
-  };
-  strip.appendChild(card);
- });
+ const look=save.avatarLook||{};
+ $('selectedCharacterLabel').textContent=chosen.name;
+ if($('profileCharacter'))$('profileCharacter').textContent=chosen.name;
+ if($('homeCharacterName'))$('homeCharacterName').textContent=chosen.name;
+ if($('homeCharacterLook'))$('homeCharacterLook').textContent=(look.outfit==='armor'?'زره جنگی':look.outfit==='hoodie'?'هودی شخصی':'استایل اختصاصی')+' • '+(look.hairStyle==='long'?'موی بلند':look.hairStyle==='spike'?'موی تیغی':look.hairStyle==='bald'?'بدون مو':look.hairStyle==='short'?'موی کوتاه':'موی کلاسیک');
+ const svg=avatarSVG(selected,look);
+ if($('homeAvatar'))$('homeAvatar').innerHTML=svg;
 }
 let shopTab='all';
 renderCharacters();
@@ -304,7 +349,7 @@ let trailColor=0x00c8ff;
 function init3D(){
  if(renderer)return;
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setClearColor(0x10051d,1);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,save.settings?.quality==='low'?1:save.settings?.quality==='ultra'?2:1.55));renderer.setClearColor(0x10051d,1);
  scene=new THREE.Scene();scene.fog=new THREE.Fog(0x10051d,16,34);
  camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(0,10.5,13.8);camera.lookAt(0,0,0);
  scene.add(new THREE.HemisphereLight(0x00c8ff,0x1a0b2b,1.35));
@@ -347,9 +392,10 @@ function init3D(){
 }
 function resize(){if(!renderer)return;let w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,Math.max(9.8, h/w*5.7),13.8);camera.lookAt(0,0,0);camera.updateProjectionMatrix()}
 addEventListener('resize',resize);
-function resetBall(toward){ball.position.set((Math.random()-.5)*.8,.72,0);let dir=toward|| (Math.random()>.5?1:-1);let base=difficulty==='easy'?.115:difficulty==='hard'?.155:.135;ballVel={x:(Math.random()-.5)*.11,z:dir*base};playerBoostNext=false;ballTrail.forEach(o=>scene.remove(o));ballTrail=[];}
+function resetBall(toward){ball.position.set((Math.random()-.5)*.8,.72,0);let dir=toward|| (Math.random()>.5?1:-1);let base=difficulty==='easy'?.115:difficulty==='hard'?.155:.135;if(gameMode==='speed')base*=1.32;ballVel={x:(Math.random()-.5)*.11,z:dir*base};playerBoostNext=false;ballTrail.forEach(o=>scene.remove(o));ballTrail=[];}
 function update(dt){
  if(!active||paused)return;
+ if(gameMode==='timed'){const left=Math.max(0,90-(performance.now()-modeStartedAt)/1000);$('scoreMeta').textContent='زمان باقی‌مانده: '+Math.ceil(left)+' ثانیه';if(left<=0){endGame(scoreMe>=scoreCpu);return}}
  let s=dt/16.67; if(performance.now()>abilityUntil)player.scale.x=1+(save.upgrades.paddle||0)*.10;if(performance.now()>abilityReadyAt&&$('abilityBtn').style.display!=='none'){$('abilityBtn').disabled=false;$('abilityBtn').textContent='⚡ قدرت ویژه';}
  ball.position.x+=ballVel.x*s;ball.position.z+=ballVel.z*s;
  if(ball.position.x<-.0+ -3.1||ball.position.x>3.1){ballVel.x*=-1;ball.position.x=Math.max(-3.1,Math.min(3.1,ball.position.x));sfx('wall');}
@@ -375,7 +421,7 @@ function update(dt){
 function hitEffect(color){for(let i=0;i<8;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}));m.position.copy(ball.position);scene.add(m);particles.push({mesh:m,v:new THREE.Vector3((Math.random()-.5)*.13,.02,(Math.random()-.5)*.13),life:20})}}
 function pointEffect(win){hitEffect(win?0x00c8ff:0xff00a8)}
 function loop(t){raf=requestAnimationFrame(loop);let dt=Math.min(34,t-last||16.67);last=t;update(dt);if(renderer)renderer.render(scene,camera)}
-function startGame(){difficulty=$('difficulty').value||'normal';init3D();const m=document.querySelector('#overlay .modal');m.classList.remove('result-win','result-lose');$('modalTitle').classList.remove('result-title');sfx('start');scoreMe=scoreCpu=0;$('myScore').textContent='0';$('cpuScore').textContent='0';active=true;paused=false;abilityReadyAt=0;cpuAbilityNext=performance.now()+9000;$('abilityBtn').style.display='block';$('abilityBtn').disabled=false;$('abilityBtn').textContent='⚡ قدرت ویژه';$('pause').textContent='Ⅱ مکث';$('overlay').style.display='none';resetBall(Math.random()>.5?1:-1);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
+function startGame(){difficulty=$('difficulty').value||'normal';gameMode=$('gameMode')?.value||'classic';modeStartedAt=performance.now();init3D();const m=document.querySelector('#overlay .modal');m.classList.remove('result-win','result-lose');$('modalTitle').classList.remove('result-title');sfx('start');scoreMe=scoreCpu=0;$('myScore').textContent='0';$('cpuScore').textContent='0';active=true;paused=false;abilityReadyAt=0;cpuAbilityNext=performance.now()+9000;$('abilityBtn').style.display='block';$('abilityBtn').disabled=false;$('abilityBtn').textContent='⚡ قدرت ویژه';$('pause').textContent='Ⅱ مکث';$('overlay').style.display='none';resetBall(Math.random()>.5?1:-1);cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}
 function endGame(win){
  active=false;paused=false;$('abilityBtn').style.display='none';
  const modal=document.querySelector('#overlay .modal');
@@ -383,22 +429,25 @@ function endGame(win){
  $('modalTitle').classList.add('result-title');
  const matchPoints=scoreMe,baseCoins=scoreMe*2+(win?22:8),mult=1+(save.upgrades.earning||0)*.12,reward=Math.round(baseCoins*mult),earnedXP=scoreMe*5+(win?30:10);
  save.coins+=reward;save.xp+=earnedXP;save.points=(save.points||0)+matchPoints;save.matches=(save.matches||0)+1;if(win)save.wins=(save.wins||0)+1;
- save.best=Math.max(save.best,scoreMe);save.level=1+Math.floor(save.xp/100);persist();
+ save.best=Math.max(save.best,scoreMe);save.level=1+Math.floor(save.xp/100);
+ const today=new Date().toLocaleDateString('en-CA');if(save.missionData.date!==today)save.missionData={date:today,matches:0,wins:0,points:0,claimed:[]};
+ save.missionData.matches++;save.missionData.points+=scoreMe;if(win)save.missionData.wins++;
+ persist();
  $('modalTitle').textContent=win?'✦ پیروزی! ✦':'⚡ مسابقه تمام شد';
  $('modalText').innerHTML='<div class="result-sub">'+(win?'قهرمانی! به ۱۰ امتیاز رسیدی.':'این مسابقه را رقیب برد؛ امتیازهای تو هم ثبت شدند.')+'</div><div class="result-reward">نتیجه مسابقه<br><strong>'+scoreMe+' : '+scoreCpu+'</strong><br><span style="font-size:13px;color:#00c8ff">+'+reward+' سکه • +'+earnedXP+' XP</span></div><div class="result-sub">امتیاز کل: '+save.points+' • بردها: '+save.wins+' • رکورد: '+save.best+'</div>';
  sfx(win?'win':'miss');$('start').textContent='بازی دوباره';$('overlay').style.display='flex';
 }
-function checkEnd(){if(scoreMe>=10||scoreCpu>=10)endGame(scoreMe>=10)}
+function checkEnd(){if(gameMode!=='timed'&&(scoreMe>=10||scoreCpu>=10))endGame(scoreMe>=10)}
 $('playPong').onclick=()=>{sfx('ui');game.style.display='block';$('modalTitle').textContent='PONG EVOLUTION';$('modalText').innerHTML='اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>انگشتت را در نیمه پایین صفحه چپ و راست بکش.';$('start').textContent='شروع بازی';$('overlay').style.display='flex';init3D();applySkins();};
-$('start').onclick=()=>{if(paused){paused=false;$('overlay').style.display='none';$('pause').textContent='Ⅱ مکث'}else startGame()};
+$('start').onclick=()=>{if(paused){paused=false;if(gameMode==='timed'&&modePauseAt)modeStartedAt+=performance.now()-modePauseAt;modePauseAt=0;$('overlay').style.display='none';$('pause').textContent='Ⅱ مکث'}else startGame()};
 $('back').onclick=()=>{sfx('ui');active=false;game.style.display='none';cancelAnimationFrame(raf)};
 $('exit').onclick=()=>{sfx('ui');active=false;game.style.display='none';cancelAnimationFrame(raf)};
-$('pause').onclick=()=>{if(!active)return;sfx('ui');paused=!paused;$('pause').textContent=paused?'▶ ادامه':'Ⅱ مکث';if(paused){$('modalTitle').textContent='بازی متوقف شد';$('modalText').textContent='هر وقت آماده‌ای ادامه بده.';$('start').textContent='ادامه بازی';$('overlay').style.display='flex'}else $('overlay').style.display='none'};
+$('pause').onclick=()=>{if(!active)return;sfx('ui');paused=!paused;$('pause').textContent=paused?'▶ ادامه':'Ⅱ مکث';if(paused){modePauseAt=performance.now();$('modalTitle').textContent='بازی متوقف شد';$('modalText').textContent='هر وقت آماده‌ای ادامه بده.';$('start').textContent='ادامه بازی';$('overlay').style.display='flex'}else{if(gameMode==='timed'&&modePauseAt)modeStartedAt+=performance.now()-modePauseAt;modePauseAt=0;$('overlay').style.display='none'}};
 
 $('abilityBtn').onclick=()=>{
  if(!active||paused)return;
  const now=performance.now();if(now<abilityReadyAt){toast('قدرت ویژه هنوز در حال شارژ است');return}
- let duration=2400+(save.upgrades.power||0)*450;abilityUntil=now+duration;abilityReadyAt=now+12500;player.scale.x=1.65+(save.upgrades.paddle||0)*.10;playerBoostNext=true;$('abilityBtn').disabled=true;$('abilityBtn').textContent='⚡ در حال شارژ';sfx('score');hitEffect(0xff7a00);
+ if(gameMode==='nopower'){toast('در حالت بدون قدرت ویژه، این قابلیت غیرفعال است');return}let duration=2400+(save.upgrades.power||0)*450;abilityUntil=now+duration;abilityReadyAt=now+12500;player.scale.x=1.65+(save.upgrades.paddle||0)*.10;playerBoostNext=true;$('abilityBtn').disabled=true;$('abilityBtn').textContent='⚡ در حال شارژ';sfx('score');hitEffect(0xff7a00);
 };
 
 function movePad(clientX){if(!active||paused||!renderer)return;let rect=canvas.getBoundingClientRect();let nx=(clientX-rect.left)/rect.width*2-1;player.position.x=Math.max(-2.65,Math.min(2.65,nx*3.1))}
@@ -406,6 +455,48 @@ canvas.addEventListener('pointerdown',e=>{if(e.clientY>innerHeight*.42)movePad(e
 canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')movePad(e.clientX)});
 const oldUpdate=update; // scoring check in animation loop wrapper
 const baseLoop=loop;loop=function(t){baseLoop(t);if(active&&!paused)checkEnd()};
+
+/* PLAYER HUB — profile, avatar studio, missions, season pass, world hub and settings */
+const featurePanel=$('featurePanel'),featureContent=$('featureContent');
+function openFeature(title,html){$('featureTitle').textContent=title;featureContent.innerHTML=html;featurePanel.style.display='block'}
+$('featureClose').onclick=()=>featurePanel.style.display='none';
+function saveAndRefresh(){persist();renderCharacters();if($('shopPanel').style.display==='block')renderShop()}
+function profileView(){
+ const xpIn=save.xp%100,ratio=xpIn;
+ openFeature('پروفایل بازیکن',`<div class="feature-card"><div class="selected-character-row"><div class="hero-avatar">${avatarSVG(save.equipped.character,save.avatarLook)}</div><div><h3>${(catalog.find(c=>c.id===save.equipped.character)||catalog[13]).name}</h3><p>بازیکن آرکید • سطح ${save.level}</p><div class="progress-track"><i style="width:${ratio}%"></i></div><small class="feature-muted">${xpIn}/100 XP تا سطح بعدی</small></div></div></div><div class="stat-grid"><div class="stat-tile"><b>${save.coins}</b><small>سکه</small></div><div class="stat-tile"><b>${save.xp}</b><small>کل XP</small></div><div class="stat-tile"><b>${save.matches||0}</b><small>مسابقه</small></div><div class="stat-tile"><b>${save.wins||0}</b><small>برد</small></div><div class="stat-tile"><b>${save.best||0}</b><small>بهترین امتیاز</small></div><div class="stat-tile"><b>${save.points||0}</b><small>امتیاز کل</small></div></div><div class="feature-card"><h3>پیشرفت بازیکن</h3><p>نرخ برد: ${save.matches?Math.round((save.wins||0)/save.matches*100):0}% • با هر مسابقه XP و سکه دریافت کن.</p><button class="feature-btn" id="profileCustomize">شخصی‌سازی ظاهر</button></div>`);
+ $('profileCustomize').onclick=()=>studioView();
+}
+$('openProfile').onclick=profileView;
+$('openCharacterStudio').onclick=studioView;
+$('changeCharacter').onclick=()=>{openFeature('انتخاب کاراکتر',`<div class="feature-card"><p>یک شخصیت را انتخاب کن. سه شخصیت اول رایگان هستند؛ بقیه با سکه بازی باز می‌شوند.</p><div class="stat-grid" id="characterChoices"></div></div>`);const wrap=$('characterChoices');catalog.filter(x=>x.cat==='character').forEach(ch=>{const owned=save.inventory.includes(ch.id),tile=document.createElement('button');tile.className='feature-btn';tile.style.cssText='min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px';tile.innerHTML='<span style="font-size:25px">'+ch.icon+'</span><b>'+ch.name+'</b><small>'+(owned?'انتخاب':ch.price+' سکه')+'</small>';tile.onclick=()=>{if(!owned){if(save.coins<ch.price)return toast('سکه کافی نیست');save.coins-=ch.price;save.inventory.push(ch.id)}save.equipped.character=ch.id;saveAndRefresh();studioView()};wrap.appendChild(tile)})};
+function studioView(){
+ const look=save.avatarLook,colors=['#21152b','#f4f0e8','#e33a75','#00c8ff','#ff7a00','#8c00ff','#3a9d55'];
+ openFeature('استودیو شخصیت',`<div class="feature-card"><p>ظاهر کاراکترت را بساز. تغییرات ذخیره می‌شوند و فقط شخصیت نهایی در صفحه اصلی نمایش داده می‌شود.</p><div class="studio-layout"><div class="studio-preview" id="studioPreview">${avatarSVG(save.equipped.character,look)}</div><div class="studio-controls"><div class="control-group"><b>مدل مو</b><div class="choice-row" id="hairChoices"><button class="choice-chip" data-v="classic">کلاسیک</button><button class="choice-chip" data-v="short">کوتاه</button><button class="choice-chip" data-v="long">بلند</button><button class="choice-chip" data-v="spike">تیغی</button><button class="choice-chip" data-v="bald">بدون مو</button></div></div><div class="control-group"><b>رنگ مو</b><div class="choice-row" id="hairColors">${colors.map(c=>`<button class="swatch" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div><div class="control-group"><b>رنگ پوست</b><div class="choice-row" id="skinColors">${['#f1c7a5','#d99a70','#a96b48','#75452f','#f4d8c0'].map(c=>`<button class="swatch" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div><div class="control-group"><b>لباس</b><div class="choice-row" id="outfitChoices"><button class="choice-chip" data-v="jacket">کت</button><button class="choice-chip" data-v="hoodie">هودی</button><button class="choice-chip" data-v="armor">زره</button></div></div><div class="control-group"><b>رنگ لباس</b><div class="choice-row" id="clothColors">${colors.map(c=>`<button class="swatch" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div><div class="control-group"><b>اکسسوری</b><div class="choice-row" id="accessoryChoices"><button class="choice-chip" data-v="none">هیچ‌کدام</button><button class="choice-chip" data-v="glasses">عینک</button><button class="choice-chip" data-v="mask">ماسک</button><button class="choice-chip" data-v="crown">تاج</button></div></div></div></div><button class="primary" id="saveAvatar">ذخیره ظاهر</button></div>`);
+ const bind=(id,key)=>{document.querySelectorAll('#'+id+' [data-v]').forEach(b=>{b.classList.toggle(b.classList.contains('swatch')?'active':'active',b.dataset.v===look[key]);b.onclick=()=>{look[key]=b.dataset.v;refreshStudio()}})};
+ function refreshStudio(){ $('studioPreview').innerHTML=avatarSVG(save.equipped.character,look);bind('hairChoices','hairStyle');bind('hairColors','hairColor');bind('skinColors','skin');bind('outfitChoices','outfit');bind('clothColors','cloth');bind('accessoryChoices','accessory')}
+ refreshStudio();
+ $('saveAvatar').onclick=()=>{save.avatarLook=look;saveAndRefresh();toast('ظاهر شخصیت ذخیره شد');featurePanel.style.display='none'};
+}
+function missionView(){
+ const today=new Date().toLocaleDateString('en-CA');if(save.missionData.date!==today)save.missionData={date:today,matches:0,wins:0,points:0,claimed:[]};
+ const ms=[{id:'m1',title:'سه مسابقه کامل کن',desc:'۳ مسابقه به پایان برسان',value:save.missionData.matches,goal:3,reward:70,xp:25},{id:'m2',title:'یک پیروزی به دست بیاور',desc:'حداقل یک مسابقه را ببر',value:save.missionData.wins,goal:1,reward:90,xp:35},{id:'m3',title:'۲۰ امتیاز کسب کن',desc:'در مجموع مسابقات امروز ۲۰ امتیاز بگیر',value:save.missionData.points,goal:20,reward:80,xp:30}];
+ openFeature('مأموریت‌های روزانه',`<div class="feature-card"><h3>🎯 چالش‌های امروز</h3><p>با تکمیل مأموریت‌ها سکه و XP بگیر. مأموریت‌ها هر روز تازه می‌شوند.</p>${ms.map(m=>`<div class="mission-row"><div class="mission-main"><b>${m.title}</b><small>${m.desc} • ${Math.min(m.value,m.goal)}/${m.goal}</small><div class="progress-track"><i style="width:${Math.min(100,m.value/m.goal*100)}%"></i></div><small>جایزه: ${m.reward} سکه + ${m.xp} XP</small></div><button data-claim="${m.id}" ${m.value<m.goal||save.missionData.claimed.includes(m.id)?'disabled':''}>${save.missionData.claimed.includes(m.id)?'دریافت شد':'دریافت'}</button></div>`).join('')}</div>`);
+ featureContent.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{const m=ms.find(x=>x.id===b.dataset.claim);if(!m||m.value<m.goal||save.missionData.claimed.includes(m.id))return;save.missionData.claimed.push(m.id);save.coins+=m.reward;save.xp+=m.xp;save.level=1+Math.floor(save.xp/100);saveAndRefresh();missionView();toast('جایزه مأموریت دریافت شد!')});
+}
+$('openMissions').onclick=missionView;
+function seasonView(){
+ const milestones=[{xp:0,coins:40,label:'شروع فصل'},{xp:100,coins:70,label:'مرحله ۲'},{xp:250,coins:100,label:'مرحله ۳'},{xp:450,coins:140,label:'مرحله ۴'},{xp:700,coins:200,label:'جایزه نهایی'}];
+ openFeature('فصل و جوایز',`<div class="feature-card"><h3>فصل اول • ULTRA VIOLET</h3><p>با بازی‌کردن XP جمع کن و جایزه‌های مسیر فصل را آزاد کن. این سیستم کاملاً رایگان و مبتنی بر پیشرفت بازی است.</p><div class="progress-track"><i style="width:${Math.min(100,save.xp/700*100)}%"></i></div><p>${save.xp} / ۷۰۰ XP</p>${milestones.map((m,i)=>`<div class="reward-row"><div class="mission-main"><b>${m.label}</b><small>نیازمند ${m.xp} XP • جایزه ${m.coins} سکه</small></div><button data-season="${i}" ${save.xp<m.xp||save.seasonClaimed.includes(i)?'disabled':''}>${save.seasonClaimed.includes(i)?'دریافت شد':'دریافت'}</button></div>`).join('')}</div>`);
+ featureContent.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{const i=+b.dataset.season,m=milestones[i];if(save.xp<m.xp||save.seasonClaimed.includes(i))return;save.seasonClaimed.push(i);save.coins+=m.coins;saveAndRefresh();seasonView();toast('جایزه فصل دریافت شد')});
+}
+$('openSeason').onclick=seasonView;
+$('openWorld').onclick=()=>openFeature('دنیای آرکید',`<div class="feature-card"><h3>🌌 جهان‌های AMIR ARCADE</h3><p>هر بازی بخشی از یک جهان مشترک است. با پیشرفت، سکه و XP در حساب بازیکن ذخیره می‌شود.</p><div class="world-row"><span style="font-size:27px">🏓</span><div class="mission-main"><b>PONG EVOLUTION</b><small>جهان فعال • قابل بازی</small></div><span>✦</span></div><div class="world-row"><span style="font-size:27px">🏒</span><div class="mission-main"><b>AIR HOCKEY</b><small>در حال ساخت</small></div><span>🔒</span></div><div class="world-row"><span style="font-size:27px">🧱</span><div class="mission-main"><b>BREAKOUT</b><small>در حال ساخت</small></div><span>🔒</span></div><div class="world-row"><span style="font-size:27px">🎱</span><div class="mission-main"><b>PINBALL WORLD</b><small>در حال ساخت</small></div><span>🔒</span></div></div>`);
+$('openSettings').onclick=()=>{save.settings=save.settings||{quality:'high',haptics:true};openFeature('تنظیمات پیشرفته',`<div class="feature-card"><h3>گرافیک و عملکرد</h3><div class="settings-row"><span>کیفیت گرافیک</span><select id="qualitySetting"><option value="low">اقتصادی</option><option value="high">بالا</option><option value="ultra">فوق‌العاده</option></select></div><div class="settings-row"><span>افکت‌های صوتی</span><button class="feature-btn" id="soundSetting">${soundOn?'روشن':'خاموش'}</button></div><div class="settings-row"><span>لرزش هنگام رویدادها</span><button class="feature-btn" id="hapticSetting">${save.settings.haptics?'روشن':'خاموش'}</button></div><p class="feature-muted">کیفیت فوق‌العاده ممکن است روی بعضی گوشی‌ها مصرف باتری و دمای دستگاه را افزایش دهد.</p><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div><div class="feature-card"><h3>اطلاعات ذخیره‌سازی</h3><p>پیشرفت، خریدها و ظاهر کاراکتر روی همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، باید سیستم پشتیبان‌گیری/حساب آنلاین جداگانه اضافه شود.</p></div>`);$('qualitySetting').value=save.settings.quality||'high';$('soundSetting').onclick=()=>{toggleSound();$('soundSetting').textContent=soundOn?'روشن':'خاموش'};$('hapticSetting').onclick=()=>{save.settings.haptics=!save.settings.haptics;$('hapticSetting').textContent=save.settings.haptics?'روشن':'خاموش'};$('saveSettings').onclick=()=>{save.settings.quality=$('qualitySetting').value;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,save.settings.quality==='low'?1:save.settings.quality==='ultra'?2:1.55));resize()}saveAndRefresh();featurePanel.style.display='none';toast('تنظیمات ذخیره شد')};};
+$('openProfile').onclick=profileView;
+$('openMissions').onclick=missionView;
+$('openSeason').onclick=seasonView;
+
+
 if('serviceWorker'in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
 </script>
