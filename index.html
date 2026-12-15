@@ -189,6 +189,26 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
 .settings-row select{max-width:150px;padding:8px;background:#170b2a;color:#fff;border:1px solid #8c00ff;border-radius:9px}
 @media(max-width:390px){.studio-layout{grid-template-columns:96px 1fr}.studio-preview{height:150px}.hero-avatar{width:76px;flex-basis:76px}}
 
+
+/* NEON AIR HOCKEY — independent game module */
+#hockeyGame{position:fixed;inset:0;display:none;z-index:8;background:radial-gradient(ellipse at 50% 40%,#251044,#070512 78%);overflow:hidden;touch-action:none}
+#hockeyStage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.hockey-hud{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.hockey-hud button{pointer-events:auto;background:#130d26dd;border:1px solid #ff00a899;border-radius:12px;padding:8px 11px;font-size:12px;box-shadow:0 0 15px #8c00ff44}
+.hockey-score{display:flex;align-items:center;gap:18px;padding:7px 16px;border:1px solid #00c8ff99;border-radius:15px;background:#100b24dd;box-shadow:0 0 20px #00c8ff33;text-align:center}
+.hockey-score small{display:block;color:#c7b5de;font-size:9px}.hockey-score b{font-size:23px}
+#hockeyHint{position:absolute;z-index:2;bottom:calc(env(safe-area-inset-bottom) + 13px);left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #ff00a877;background:#100b24dd;padding:8px 13px;border-radius:20px;font-size:10px;color:#f5dcff;pointer-events:none}
+#hockeyOverlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:22px;background:#05030bcc;backdrop-filter:blur(10px)}
+.hockey-modal{width:min(390px,100%);max-height:90%;overflow:auto;text-align:center;padding:22px 18px;border:1px solid #ff00a8aa;border-radius:24px;background:linear-gradient(145deg,#19102fef,#0b1930f5);box-shadow:0 0 34px #8c00ff55,0 0 55px #ff00a822}
+.hockey-modal h2{margin:0;color:#fff;font-size:24px;text-shadow:0 0 18px #00c8ff}.hockey-modal p{font-size:11px;line-height:1.9;color:#cbbce4}
+.hockey-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.hockey-option{padding:11px 8px;border:1px solid #8c00ff88;border-radius:13px;background:#170d2c;color:#fff;font-size:11px}
+.hockey-option.active{border-color:#00c8ff;background:linear-gradient(120deg,#173b56,#38104a);box-shadow:0 0 16px #00c8ff33}
+.hockey-select{width:100%;padding:10px;margin:5px 0 9px;border-radius:10px;background:#170b2a;color:#fff;border:1px solid #8c00ff;font:inherit;font-size:11px}
+.hockey-primary{width:100%;padding:13px;border-radius:14px;background:linear-gradient(100deg,#00c8ff,#8c00ff 55%,#ff00a8);font-weight:900;margin-top:8px}
+.hockey-secondary{width:100%;padding:11px;border-radius:14px;background:#252044;border:1px solid #ffffff22;margin-top:9px;font-size:12px}
+.hockey-card{border-color:#ff00a8bb;box-shadow:0 0 25px #ff00a833,inset 0 0 24px #ff00a811}.hockey-card .emoji{color:#ff00a8}.hockey-card .orb{background:#ff00a8;box-shadow:0 0 55px 20px #ff00a8}
+
 </style>
 </head>
 <body><div id="app">
@@ -202,7 +222,7 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
  <div class="section-title"><b>انتخاب بازی</b><small>EVOLUTION 4 • ULTRA VIOLET</small></div>
  <section class="games">
   <button class="game-card pong" id="playPong"><i class="orb"></i><div class="emoji">▰</div><h3>PONG</h3><p>نبرد نئونی سرعت و دقت</p><span class="tag">PLAY NOW</span></button>
-  <button class="game-card hockey" data-coming="ایرهاکی"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>رقابت سریع روی میز یخ</p><span class="tag">به‌زودی</span></button>
+  <button class="game-card hockey hockey-card" id="playHockey"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>نبرد نئونی روی میز سه‌بعدی</p><span class="tag">PLAY NOW</span></button>
   <button class="game-card breakout" data-coming="شکستن آجرها"><i class="orb"></i><div class="emoji">▤</div><h3>BREAKOUT</h3><p>آجرها را نابود کن</p><span class="tag">به‌زودی</span></button>
   <button class="game-card pinball" data-coming="پین‌بال"><i class="orb"></i><div class="emoji">✧</div><h3>PINBALL</h3><p>امتیازهای انفجاری</p><span class="tag">به‌زودی</span></button>
  </section>
@@ -215,6 +235,14 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
  <div id="scoreMeta">هدف مسابقه: ۱۰ امتیاز</div><button id="abilityBtn">⚡ قدرت ویژه</button><div id="hint">برای حرکت، انگشتت را در نیمه پایین صفحه چپ و راست بکش</div>
  <div id="overlay"><div class="modal"><h2 id="modalTitle">PONG NEON</h2><p id="modalText">اولین نفر که به ۱۰ امتیاز برسد برنده است.<br>با کشیدن انگشت راکت را حرکت بده و برای فعال‌کردن قدرت ویژه دکمه ⚡ را بزن.</p><div id="difficultyPicker">درجه سختی رقیب<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select><label class="mode-label">حالت بازی<select id="gameMode"><option value="classic">کلاسیک • تا ۱۰ امتیاز</option><option value="timed">زمان‌دار • ۹۰ ثانیه</option><option value="speed">توپ سریع</option><option value="nopower">بدون قدرت ویژه</option></select></label></div><button class="primary" id="start">شروع بازی</button><button class="secondary" id="back">بازگشت به منو</button></div></div>
 </section>
+
+<section id="hockeyGame">
+ <canvas id="hockeyStage"></canvas>
+ <div class="hockey-hud"><button id="hockeyExit">✕ خروج</button><div class="hockey-score"><div><small id="hockeyTopName">رقیب</small><b id="hockeyTopScore">0</b></div><div style="color:#00c8ff">:</div><div><small id="hockeyBottomName">شما</small><b id="hockeyBottomScore">0</b></div></div><button id="hockeyPause">Ⅱ مکث</button></div>
+ <div id="hockeyHint">دسته خودت را با انگشت بکش و توپ را به دروازه حریف بفرست</div>
+ <div id="hockeyOverlay"><div class="hockey-modal"><h2 id="hockeyModalTitle">NEON AIR HOCKEY</h2><p id="hockeyModalText">میز نئونی سه‌بعدی • مسابقه تا ۷ گل<br>با کشیدن انگشت، دسته را حرکت بده.</p><div id="hockeySetup"><div style="font-size:11px;color:#d9c8f2;text-align:right">نوع مسابقه</div><div class="hockey-options"><button class="hockey-option active" data-hmode="solo">🤖 تک‌نفره</button><button class="hockey-option" data-hmode="local">👥 دونفره محلی</button></div><div id="hockeyDifficultyWrap" style="text-align:right;font-size:11px;color:#d9c8f2">درجه سختی حریف<select id="hockeyDifficulty" class="hockey-select"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></div></div><button class="hockey-primary" id="hockeyStart">شروع مسابقه</button><button class="hockey-secondary" id="hockeyBack">بازگشت به منو</button></div></div>
+</section>
+
 <section id="shopPanel"><div class="shop-wrap"><div class="shop-head"><h2>✦ فروشگاه EVOLUTION</h2><button class="shop-close" id="shopClose">✕ بستن</button></div><div class="shop-balance">✦ موجودی: <span id="shopCoins">0</span> سکه</div><div class="shop-progress"><span>سطح <b id="shopLevel">1</b></span><span>XP <b id="shopXP">0</b></span><span>امتیاز کل <b id="shopPoints">0</b></span></div><div class="shop-tabs" id="shopTabs"><button class="shop-tab active" data-tab="all">همه</button><button class="shop-tab" data-tab="ball">توپ‌ها</button><button class="shop-tab" data-tab="paddle">راکت‌ها</button><button class="shop-tab" data-tab="trail">رد نور</button><button class="shop-tab" data-tab="table">میزها</button><button class="shop-tab" data-tab="upgrade">ارتقاها</button><button class="shop-tab" data-tab="character">کاراکترها</button></div><div class="shop-grid" id="shopGrid"></div></div></section><section id="featurePanel" class="feature-panel"><div class="feature-shell"><div class="feature-head"><div><small>AMIR ARCADE WORLD</small><h2 id="featureTitle">مرکز بازیکن</h2></div><button id="featureClose">✕ بستن</button></div><div id="featureContent"></div></div></section><div id="toast"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -517,12 +545,89 @@ function seasonView(){
  featureContent.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{const i=+b.dataset.season,m=milestones[i];if(save.xp<m.xp||save.seasonClaimed.includes(i))return;save.seasonClaimed.push(i);save.coins+=m.coins;saveAndRefresh();seasonView();toast('جایزه فصل دریافت شد')});
 }
 $('openSeason').onclick=seasonView;
-$('openWorld').onclick=()=>openFeature('دنیای آرکید',`<div class="feature-card"><h3>🌌 جهان‌های AMIR ARCADE</h3><p>هر بازی بخشی از یک جهان مشترک است. با پیشرفت، سکه و XP در حساب بازیکن ذخیره می‌شود.</p><div class="world-row"><span style="font-size:27px">🏓</span><div class="mission-main"><b>PONG EVOLUTION</b><small>جهان فعال • قابل بازی</small></div><span>✦</span></div><div class="world-row"><span style="font-size:27px">🏒</span><div class="mission-main"><b>AIR HOCKEY</b><small>در حال ساخت</small></div><span>🔒</span></div><div class="world-row"><span style="font-size:27px">🧱</span><div class="mission-main"><b>BREAKOUT</b><small>در حال ساخت</small></div><span>🔒</span></div><div class="world-row"><span style="font-size:27px">🎱</span><div class="mission-main"><b>PINBALL WORLD</b><small>در حال ساخت</small></div><span>🔒</span></div></div>`);
+$('openWorld').onclick=()=>openFeature('دنیای آرکید',`<div class="feature-card"><h3>🌌 جهان‌های AMIR ARCADE</h3><p>هر بازی بخشی از یک جهان مشترک است. با پیشرفت، سکه و XP در حساب بازیکن ذخیره می‌شود.</p><div class="world-row"><span style="font-size:27px">🏓</span><div class="mission-main"><b>PONG EVOLUTION</b><small>جهان فعال • قابل بازی</small></div><span>✦</span></div><div class="world-row"><span style="font-size:27px">🏒</span><div class="mission-main"><b>AIR HOCKEY</b><small>جهان فعال • قابل بازی</small></div><span>✦</span></div><div class="world-row"><span style="font-size:27px">🧱</span><div class="mission-main"><b>BREAKOUT</b><small>در حال ساخت</small></div><span>🔒</span></div><div class="world-row"><span style="font-size:27px">🎱</span><div class="mission-main"><b>PINBALL WORLD</b><small>در حال ساخت</small></div><span>🔒</span></div></div>`);
 $('openSettings').onclick=()=>{save.settings=save.settings||{quality:'high',haptics:true};openFeature('تنظیمات پیشرفته',`<div class="feature-card"><h3>گرافیک و عملکرد</h3><div class="settings-row"><span>کیفیت گرافیک</span><select id="qualitySetting"><option value="low">اقتصادی</option><option value="high">بالا</option><option value="ultra">فوق‌العاده</option></select></div><div class="settings-row"><span>افکت‌های صوتی</span><button class="feature-btn" id="soundSetting">${soundOn?'روشن':'خاموش'}</button></div><div class="settings-row"><span>لرزش هنگام رویدادها</span><button class="feature-btn" id="hapticSetting">${save.settings.haptics?'روشن':'خاموش'}</button></div><p class="feature-muted">کیفیت فوق‌العاده ممکن است روی بعضی گوشی‌ها مصرف باتری و دمای دستگاه را افزایش دهد.</p><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div><div class="feature-card"><h3>اطلاعات ذخیره‌سازی</h3><p>پیشرفت، خریدها و ظاهر کاراکتر روی همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، باید سیستم پشتیبان‌گیری/حساب آنلاین جداگانه اضافه شود.</p></div>`);$('qualitySetting').value=save.settings.quality||'high';$('soundSetting').onclick=()=>{toggleSound();$('soundSetting').textContent=soundOn?'روشن':'خاموش'};$('hapticSetting').onclick=()=>{save.settings.haptics=!save.settings.haptics;$('hapticSetting').textContent=save.settings.haptics?'روشن':'خاموش'};$('saveSettings').onclick=()=>{save.settings.quality=$('qualitySetting').value;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,save.settings.quality==='low'?1:save.settings.quality==='ultra'?2:1.55));resize()}saveAndRefresh();featurePanel.style.display='none';toast('تنظیمات ذخیره شد')};};
 $('openProfile').onclick=profileView;
 $('openMissions').onclick=missionView;
 $('openSeason').onclick=seasonView;
 
+
+
+/* NEON AIR HOCKEY — self-contained physics/gameplay; shares the existing player save */
+const hockeyScreen=$('hockeyGame'),hockeyCanvas=$('hockeyStage'),hctx=hockeyCanvas.getContext('2d');
+let hockeyMode='solo',hockeyActive=false,hockeyPaused=false,hockeyRAF=0,hockeyLast=0,hockeyW=0,hockeyH=0,hockeyDpr=1;
+let hScoreTop=0,hScoreBottom=0,hPuck={x:400,y:600,vx:0,vy:0,r:17},hPlayer={x:400,y:930,r:43,tx:400,ty:930},hOpponent={x:400,y:270,r:43,tx:400,ty:270},hParticles=[],hTrail=[],hServe=1,hGoalFlash=0,hPointers=new Map(),hBounds={left:70,right:730,top:120,bottom:1080};
+function hockeyResize(){hockeyW=innerWidth;hockeyH=innerHeight;hockeyDpr=Math.min(devicePixelRatio||1,save.settings?.quality==='ultra'?2:save.settings?.quality==='low'?1:1.5);hockeyCanvas.width=Math.round(hockeyW*hockeyDpr);hockeyCanvas.height=Math.round(hockeyH*hockeyDpr);hockeyCanvas.style.width=hockeyW+'px';hockeyCanvas.style.height=hockeyH+'px';hctx.setTransform(hockeyDpr,0,0,hockeyDpr,0,0)}
+function hScale(){return Math.min(hockeyW/800,hockeyH/1200)}
+function hPoint(e){const r=hockeyCanvas.getBoundingClientRect(),s=hScale(),ox=(hockeyW-800*s)/2,oy=(hockeyH-1200*s)/2;return{x:(e.clientX-ox)/s,y:(e.clientY-oy)/s}}
+function hClamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function hServeBall(dir){hPuck.x=400+(Math.random()-.5)*90;hPuck.y=600;const speed=470;hPuck.vx=(Math.random()-.5)*250;hPuck.vy=dir*speed;hServe=dir;hTrail=[]}
+function hParticlesAt(x,y,color,n=18){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=70+Math.random()*380;hParticles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:.35+Math.random()*.55,max:.9,color,r:2+Math.random()*4})}}
+function hResetRound(dir){hPlayer.x=400;hPlayer.y=930;hPlayer.tx=400;hPlayer.ty=930;hOpponent.x=400;hOpponent.y=270;hOpponent.tx=400;hOpponent.ty=270;hServeBall(dir)}
+function hResizePoint(x,y){return{x:(hockeyW-800*hScale())/2+x*hScale(),y:(hockeyH-1200*hScale())/2+y*hScale()}}
+function hDraw(){if(!hockeyW||!hockeyH)return;const ctx=hctx,s=hScale(),ox=(hockeyW-800*s)/2,oy=(hockeyH-1200*s)/2;ctx.clearRect(0,0,hockeyW,hockeyH);ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);
+ // arena ambience and shadow
+ const bg=ctx.createRadialGradient(400,580,80,400,580,760);bg.addColorStop(0,'#251044');bg.addColorStop(1,'#070511');ctx.fillStyle=bg;ctx.fillRect(0,0,800,1200);
+ ctx.save();ctx.shadowBlur=42;ctx.shadowColor='#8c00ff';ctx.fillStyle='#130b25';roundRect(ctx,42,72,716,1056,48);ctx.fill();ctx.restore();
+ // table outer bevel
+ const grd=ctx.createLinearGradient(0,75,0,1140);grd.addColorStop(0,'#26395e');grd.addColorStop(.12,'#121b37');grd.addColorStop(.86,'#17102d');grd.addColorStop(1,'#34103d');ctx.fillStyle=grd;roundRect(ctx,58,88,684,1024,40);ctx.fill();ctx.strokeStyle='#ff00a8';ctx.lineWidth=5;ctx.shadowBlur=24;ctx.shadowColor='#ff00a8';ctx.stroke();ctx.shadowBlur=0;
+ // play surface
+ const surf=ctx.createLinearGradient(80,100,720,1100);surf.addColorStop(0,'#0c2940');surf.addColorStop(.48,'#11152f');surf.addColorStop(1,'#210d32');ctx.fillStyle=surf;roundRect(ctx,82,112,636,976,28);ctx.fill();
+ // fine ice grid
+ ctx.save();ctx.beginPath();roundRect(ctx,82,112,636,976,28);ctx.clip();ctx.strokeStyle='#79dfff12';ctx.lineWidth=1;for(let x=100;x<720;x+=32){ctx.beginPath();ctx.moveTo(x,112);ctx.lineTo(x,1088);ctx.stroke()}for(let y=130;y<1090;y+=32){ctx.beginPath();ctx.moveTo(82,y);ctx.lineTo(718,y);ctx.stroke()}
+ const shine=ctx.createLinearGradient(100,120,700,1080);shine.addColorStop(0,'#00c8ff16');shine.addColorStop(.5,'#ffffff00');shine.addColorStop(1,'#ff00a817');ctx.fillStyle=shine;ctx.fillRect(82,112,636,976);ctx.restore();
+ // center line and circles
+ ctx.strokeStyle='#b8f5ff77';ctx.lineWidth=3;ctx.setLineDash([12,12]);ctx.beginPath();ctx.moveTo(90,600);ctx.lineTo(710,600);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(400,600,108,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(400,600,8,0,Math.PI*2);ctx.fillStyle='#ff00a8';ctx.fill();
+ // goal recesses
+ ctx.fillStyle='#05030d';roundRect(ctx,282,92,236,48,18);ctx.fill();roundRect(ctx,282,1060,236,48,18);ctx.fill();ctx.strokeStyle='#00c8ff';ctx.lineWidth=4;ctx.shadowColor='#00c8ff';ctx.shadowBlur=20;ctx.strokeRect(292,98,216,34);ctx.strokeStyle='#ff00a8';ctx.shadowColor='#ff00a8';ctx.strokeRect(292,1068,216,34);ctx.shadowBlur=0;
+ // side rails glow
+ ctx.strokeStyle='#00c8ff';ctx.lineWidth=5;ctx.shadowColor='#00c8ff';ctx.shadowBlur=17;ctx.beginPath();ctx.moveTo(82,165);ctx.lineTo(82,1035);ctx.moveTo(718,165);ctx.lineTo(718,1035);ctx.stroke();ctx.shadowBlur=0;
+ // goal flash
+ if(hGoalFlash>0){ctx.fillStyle=`rgba(255,0,168,${Math.min(.24,hGoalFlash*.18)})`;ctx.fillRect(82,112,636,976)}
+ // puck trail
+ for(let i=0;i<hTrail.length;i++){const t=hTrail[i],a=(i+1)/hTrail.length;ctx.beginPath();ctx.fillStyle=`rgba(0,200,255,${a*.23})`;ctx.arc(t.x,t.y, hPuck.r*a*1.35,0,Math.PI*2);ctx.fill()}
+ // puck shadow and body
+ ctx.save();ctx.shadowBlur=30;ctx.shadowColor='#00c8ff';ctx.beginPath();ctx.fillStyle='#06101b';ctx.ellipse(hPuck.x+3,hPuck.y+9,20,15,0,0,Math.PI*2);ctx.fill();const pg=ctx.createRadialGradient(hPuck.x-7,hPuck.y-8,2,hPuck.x,hPuck.y,22);pg.addColorStop(0,'#ffffff');pg.addColorStop(.25,'#9af7ff');pg.addColorStop(.6,'#00c8ff');pg.addColorStop(1,'#07517c');ctx.beginPath();ctx.fillStyle=pg;ctx.arc(hPuck.x,hPuck.y,hPuck.r,0,Math.PI*2);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#e7ffff';ctx.stroke();ctx.restore();
+ // mallets
+ function mallet(m,color,accent){ctx.save();ctx.shadowBlur=28;ctx.shadowColor=color;ctx.beginPath();ctx.fillStyle='#050812';ctx.ellipse(m.x+4,m.y+11,m.r*1.08,m.r*.82,0,0,Math.PI*2);ctx.fill();const g=ctx.createRadialGradient(m.x-m.r*.35,m.y-m.r*.4,3,m.x,m.y,m.r);g.addColorStop(0,'#ffffff');g.addColorStop(.22,color);g.addColorStop(.75,'#17142c');g.addColorStop(1,'#050611');ctx.beginPath();ctx.fillStyle=g;ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=accent;ctx.stroke();ctx.beginPath();ctx.fillStyle='#ffffffaa';ctx.arc(m.x,m.y,m.r*.27,0,Math.PI*2);ctx.fill();ctx.restore()}
+ mallet(hOpponent,'#8c00ff','#d9a5ff');mallet(hPlayer,'#ff00a8','#ffc3ee');
+ // particles
+ for(const p of hParticles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;
+ // score labels inside table
+ ctx.font='bold 20px Vazirmatn, sans-serif';ctx.textAlign='center';ctx.fillStyle='#d9caff88';ctx.fillText('NEON AIR HOCKEY',400,165);ctx.restore();ctx.restore();
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function hUpdate(dt){if(!hockeyActive||hockeyPaused)return;dt=Math.min(dt,.032);const b=hBounds;
+ // move player, constrained to own half
+ hPlayer.x+=(hPlayer.tx-hPlayer.x)*Math.min(1,dt*22);hPlayer.y+=(hPlayer.ty-hPlayer.y)*Math.min(1,dt*22);hPlayer.x=hClamp(hPlayer.x,b.left+48,b.right-48);hPlayer.y=hClamp(hPlayer.y,625,1030);
+ if(hockeyMode==='solo'){const difficulty=$('hockeyDifficulty').value;let targetX=400,targetY=270;if(hPuck.y<660){targetX=hPuck.x+(hPuck.vx*.12);targetY=hClamp(hPuck.y-120,190,490)}else{targetX=400+Math.sin(performance.now()/950)*55;targetY=290}const speed=difficulty==='hard'?8:difficulty==='easy'?3.2:5.2;hOpponent.x+=(hClamp(targetX,b.left+48,b.right-48)-hOpponent.x)*Math.min(1,dt*speed);hOpponent.y+=(targetY-hOpponent.y)*Math.min(1,dt*speed)}else{hOpponent.x+=(hOpponent.tx-hOpponent.x)*Math.min(1,dt*22);hOpponent.y+=(hOpponent.ty-hOpponent.y)*Math.min(1,dt*22);hOpponent.x=hClamp(hOpponent.x,b.left+48,b.right-48);hOpponent.y=hClamp(hOpponent.y,170,575)}
+ // puck physics
+ hPuck.x+=hPuck.vx*dt;hPuck.y+=hPuck.vy*dt;const speed=Math.hypot(hPuck.vx,hPuck.vy),drag=Math.pow(.999,dt*60);hPuck.vx*=drag;hPuck.vy*=drag;
+ if(hPuck.x-hPuck.r<b.left){hPuck.x=b.left+hPuck.r;hPuck.vx=Math.abs(hPuck.vx)*.96;hParticlesAt(hPuck.x,hPuck.y,'#00c8ff',5)}if(hPuck.x+hPuck.r>b.right){hPuck.x=b.right-hPuck.r;hPuck.vx=-Math.abs(hPuck.vx)*.96;hParticlesAt(hPuck.x,hPuck.y,'#00c8ff',5)}
+ // side boundary is open only at centered goal aperture
+ const inGoal=Math.abs(hPuck.x-400)<112;
+ if(hPuck.y-hPuck.r<b.top&&!inGoal){hPuck.y=b.top+hPuck.r;hPuck.vy=Math.abs(hPuck.vy)*.96}
+ if(hPuck.y+hPuck.r>b.bottom&&!inGoal){hPuck.y=b.bottom-hPuck.r;hPuck.vy=-Math.abs(hPuck.vy)*.96}
+ function collide(m){let dx=hPuck.x-m.x,dy=hPuck.y-m.y,d=Math.hypot(dx,dy),min=hPuck.r+m.r;if(d<min&&d>0){let nx=dx/d,ny=dy/d;hPuck.x=m.x+nx*(min+1);hPuck.y=m.y+ny*(min+1);let rel=(hPuck.vx-m.vx||0)*nx+(hPuck.vy-m.vy||0)*ny;if(rel<0){hPuck.vx-=2*rel*nx;hPuck.vy-=2*rel*ny}hPuck.vx+=nx*85;hPuck.vy+=ny*85;let sp=Math.hypot(hPuck.vx,hPuck.vy);if(sp>920){hPuck.vx*=920/sp;hPuck.vy*=920/sp}hParticlesAt(hPuck.x,hPuck.y, m===hPlayer?'#ff00a8':'#8c00ff',9);if(save.settings?.haptics&&navigator.vibrate)navigator.vibrate(12)}}
+ collide(hPlayer);collide(hOpponent);
+ if(hPuck.y<95&&inGoal){hScoreBottom++;hGoalFlash=.9;hParticlesAt(400,110,'#00c8ff',42);hockeyScoreUI();hResetRound(1);if(hScoreBottom>=7)hockeyEnd(true)}else if(hPuck.y>1105&&inGoal){hScoreTop++;hGoalFlash=.9;hParticlesAt(400,1090,'#ff00a8',42);hockeyScoreUI();hResetRound(-1);if(hScoreTop>=7)hockeyEnd(false)}
+ hTrail.push({x:hPuck.x,y:hPuck.y});if(hTrail.length>12)hTrail.shift();for(const p of hParticles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.life-=dt}hParticles=hParticles.filter(p=>p.life>0);hGoalFlash=Math.max(0,hGoalFlash-dt);
+}
+function hockeyScoreUI(){$('hockeyTopScore').textContent=hScoreTop;$('hockeyBottomScore').textContent=hScoreBottom}
+function hockeyLoop(t){if(!hockeyActive)return;const dt=(t-hockeyLast)/1000||.016;hockeyLast=t;hUpdate(dt);hDraw();hockeyRAF=requestAnimationFrame(hockeyLoop)}
+function hockeyStart(){hockeyMode=document.querySelector('[data-hmode].active')?.dataset.hmode||'solo';$('hockeyDifficultyWrap').style.display=hockeyMode==='solo'?'block':'none';$('hockeyTopName').textContent=hockeyMode==='solo'?'رقیب':'بازیکن ۲';$('hockeyBottomName').textContent=hockeyMode==='solo'?'شما':'بازیکن ۱';hScoreTop=hScoreBottom=0;hockeyScoreUI();hParticles=[];hGoalFlash=0;hockeyPaused=false;hockeyActive=true;hResetRound(Math.random()>.5?1:-1);$('hockeyOverlay').style.display='none';$('hockeyPause').textContent='Ⅱ مکث';hockeyLast=performance.now();cancelAnimationFrame(hockeyRAF);hockeyRAF=requestAnimationFrame(hockeyLoop)}
+function hockeyEnd(win){hockeyActive=false;cancelAnimationFrame(hockeyRAF);const local=hockeyMode==='local',reward=local?25:(win?45:18),xp=local?20:(win?35:18);save.coins=(save.coins||0)+reward;save.xp=(save.xp||0)+xp;save.level=1+Math.floor(save.xp/100);save.matches=(save.matches||0)+1;if(win&&!local)save.wins=(save.wins||0)+1;save.hockeyStats=save.hockeyStats||{matches:0,wins:0,goals:0,localP1Wins:0,localP2Wins:0};save.hockeyStats.matches++;if(win&&!local)save.hockeyStats.wins++;if(local){if(win)save.hockeyStats.localP1Wins=(save.hockeyStats.localP1Wins||0)+1;else save.hockeyStats.localP2Wins=(save.hockeyStats.localP2Wins||0)+1}else save.hockeyStats.goals+=(hScoreBottom||0);const today=new Date().toLocaleDateString('en-CA');if(save.missionData){if(save.missionData.date!==today)save.missionData={date:today,matches:0,wins:0,points:0,claimed:[]};save.missionData.matches++;if(win&&!local)save.missionData.wins++;save.missionData.points+=(hScoreBottom||0)}persist();$('hockeyModalTitle').textContent=local?(win?'پیروزی بازیکن ۱':'پیروزی بازیکن ۲'):(win?'✦ پیروزی! ✦':'مسابقه تمام شد');$('hockeyModalText').innerHTML=`${local?'مسابقه دونفره تمام شد.':(win?'عالی بود! میز را در اختیار گرفتی.':'این مسابقه را واگذار کردی؛ دوباره تلاش کن.')}<br><b style="font-size:25px;color:#00c8ff">${hScoreTop} : ${hScoreBottom}</b><br><span style="color:#ff7a00">+${reward} سکه • +${xp} XP</span>`;$('hockeySetup').style.display='none';$('hockeyStart').textContent='بازی دوباره';$('hockeyOverlay').style.display='flex'}
+function hockeyOpen(){hockeyScreen.style.display='block';hockeyResize();$('hockeySetup').style.display='block';$('hockeyModalTitle').textContent='NEON AIR HOCKEY';$('hockeyModalText').innerHTML='میز نئونی با زاویه سه‌بعدی • مسابقه تا ۷ گل<br>با کشیدن انگشت، دسته را حرکت بده.';$('hockeyStart').textContent='شروع مسابقه';$('hockeyOverlay').style.display='flex';$('hockeyBack').style.display='block';}
+$('playHockey').onclick=()=>{sfx('ui');hockeyOpen()};
+document.querySelectorAll('[data-hmode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-hmode]').forEach(x=>x.classList.toggle('active',x===b));$('hockeyDifficultyWrap').style.display=b.dataset.hmode==='solo'?'block':'none'});
+$('hockeyStart').onclick=()=>{if(hockeyActive&&hockeyPaused){hockeyPaused=false;$('hockeyOverlay').style.display='none';$('hockeyPause').textContent='Ⅱ مکث';hockeyLast=performance.now();return}if($('hockeySetup').style.display==='none'){$('hockeySetup').style.display='block';$('hockeyModalTitle').textContent='NEON AIR HOCKEY';$('hockeyModalText').innerHTML='میز نئونی با زاویه سه‌بعدی • مسابقه تا ۷ گل<br>با کشیدن انگشت، دسته را حرکت بده.';$('hockeyStart').textContent='شروع مسابقه';return}hockeyStart()};
+$('hockeyBack').onclick=()=>{hockeyActive=false;cancelAnimationFrame(hockeyRAF);hockeyScreen.style.display='none';$('hockeySetup').style.display='block'};
+$('hockeyExit').onclick=()=>{$('hockeyBack').click()};
+$('hockeyPause').onclick=()=>{if(!hockeyActive)return;hockeyPaused=!hockeyPaused;$('hockeyPause').textContent=hockeyPaused?'▶ ادامه':'Ⅱ مکث';if(hockeyPaused){$('hockeyModalTitle').textContent='بازی متوقف شد';$('hockeyModalText').textContent='برای ادامه آماده‌ای؟';$('hockeySetup').style.display='none';$('hockeyStart').textContent='ادامه بازی';$('hockeyOverlay').style.display='flex'}else{$('hockeyOverlay').style.display='none';hockeyLast=performance.now()}};
+hockeyCanvas.addEventListener('pointerdown',e=>{if(!hockeyActive||hockeyPaused)return;e.preventDefault();const p=hPoint(e),zone=(hockeyMode==='local'&&p.y<600)?'top':'bottom';hPointers.set(e.pointerId,zone);try{hockeyCanvas.setPointerCapture(e.pointerId)}catch(_){}if(zone==='top'){hOpponent.tx=p.x;hOpponent.ty=hClamp(p.y,170,575)}else{hPlayer.tx=p.x;hPlayer.ty=hClamp(p.y,625,1030)}});
+hockeyCanvas.addEventListener('pointermove',e=>{if(!hockeyActive||hockeyPaused||!hPointers.has(e.pointerId))return;e.preventDefault();const p=hPoint(e),zone=hPointers.get(e.pointerId);if(zone==='top'){hOpponent.tx=p.x;hOpponent.ty=hClamp(p.y,170,575)}else{hPlayer.tx=p.x;hPlayer.ty=hClamp(p.y,625,1030)}});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hockeyCanvas.addEventListener(ev,e=>hPointers.delete(e.pointerId)));
+window.addEventListener('resize',()=>{if(hockeyScreen.style.display==='block')hockeyResize()});
 
 if('serviceWorker'in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
