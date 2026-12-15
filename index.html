@@ -1,132 +1,68 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090b16">
-<title>AMIR ARCADE WORLD</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b16"><title>AMIR ARCADE WORLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#080a14;--panel:#111629;--panel2:#171e35;--line:#293452;--text:#f4f6ff;--muted:#9ba7c7;--gold:#ffc95c;--cyan:#51e7ff;--pink:#ff5bca;--green:#73f0b0}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#20294c 0,#0a0d1b 48%,#070912 100%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
-body{padding:0 0 30px}.app{max-width:1120px;margin:auto;padding:16px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 20px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#4ceaff,#9b64ff 55%,#ff58bf);display:grid;place-items:center;color:#080b17;font-weight:900;font-size:23px;box-shadow:0 0 28px #5b82ff66}
-.brand h1{font-size:clamp(16px,3vw,23px);margin:0;letter-spacing:1px;direction:ltr;text-align:right}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px;direction:ltr;display:block}
-.wallet{border:1px solid #554a2d;background:linear-gradient(135deg,#29251a,#17192a);border-radius:14px;padding:8px 13px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--gold);white-space:nowrap}
-.hero{border:1px solid #33446a;border-radius:24px;padding:24px;overflow:hidden;position:relative;background:linear-gradient(110deg,#161c35eF,#10162beF 55%,#21163aeF);box-shadow:0 20px 60px #0005}
-.hero:before{content:"";position:absolute;width:270px;height:270px;border:1px solid #65eaff44;border-radius:50%;left:-55px;top:-130px;box-shadow:0 0 0 25px #65eaff09,0 0 0 55px #65eaff07}
-.hero:after{content:"";position:absolute;width:190px;height:190px;right:60%;bottom:-140px;background:#a65dff33;filter:blur(35px);border-radius:50%}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;direction:ltr;text-align:right}
-.hero h2{font-size:clamp(25px,5vw,43px);line-height:1.2;margin:9px 0}.hero p{color:#bdc7e4;max-width:620px;margin:0 0 18px;font-size:14px}
-.btn{border:0;border-radius:13px;padding:11px 18px;font-family:inherit;font-weight:800;cursor:pointer;color:#08101c;background:linear-gradient(100deg,#6ceaff,#9f91ff);box-shadow:0 8px 24px #4ccaff33}.btn.secondary{background:#242d49;color:#eaf1ff;border:1px solid #3a496d;box-shadow:none}.btn.gold{background:linear-gradient(100deg,#ffdb79,#ffad54)}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px;gap:10px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:11px;color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.game{min-height:175px;border:1px solid var(--line);border-radius:19px;padding:15px;position:relative;overflow:hidden;background:linear-gradient(145deg,#17203a,#101525);cursor:pointer;transition:.2s}
-.game:active{transform:scale(.98)}.game:hover{border-color:#6577ad;transform:translateY(-2px)}
-.game .art{height:94px;display:grid;place-items:center;font-size:54px;filter:drop-shadow(0 10px 12px #0008)}
-.game h4{margin:6px 0 0;font-size:15px;direction:ltr;text-align:right}.game small{color:var(--muted);font-size:11px}
-.game.pong{background:linear-gradient(145deg,#102d42,#111a31)}.game.hockey{background:linear-gradient(145deg,#321a43,#17152f)}.game.breakout{background:linear-gradient(145deg,#3b211c,#1b172d)}.game.pinball{background:linear-gradient(145deg,#3b2b13,#1d1b2b)}
-.lock{position:absolute;top:10px;left:11px;font-size:11px;color:#c0c9df;background:#ffffff13;padding:4px 8px;border-radius:20px}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}.nav button{background:#141a2d;border:1px solid #283450;border-radius:13px;color:#dfe7ff;padding:12px 5px;font:700 12px Vazirmatn;cursor:pointer}
-.panel{display:none;margin-top:18px;border:1px solid var(--line);background:#101629;border-radius:20px;padding:18px}.panel.active{display:block}.panel h3{margin:0 0 14px}
-.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#171f35;border:1px solid #2c395a;border-radius:15px;padding:12px;text-align:center}.swatch{height:55px;border-radius:12px;margin-bottom:8px;display:grid;place-items:center;font-size:27px}.item b{font-size:13px}.item small{display:block;color:var(--muted);margin:3px 0 9px}.item button{font:700 11px Vazirmatn;padding:7px 10px;border-radius:9px;border:0;background:#34466c;color:white}
-.gameview{display:none;margin-top:18px}.gameview.active{display:block}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.gamebar h3{margin:0;direction:ltr}.scoreline{color:var(--cyan);font-weight:900;direction:ltr;font-size:18px}
-.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid #3a5478;background:#080e1c;box-shadow:0 18px 50px #0009}
-canvas{display:block;width:100%;height:auto;touch-action:none}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.controls .btn{flex:1}
-.hint{color:var(--muted);font-size:11px;line-height:1.9;margin-top:10px}
-.profilebox{display:flex;align-items:center;gap:15px;background:#171f35;border-radius:16px;padding:15px}.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#57eaff,#ad65ff);display:grid;place-items:center;font-size:29px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202b48;border:1px solid #52658f;color:white;padding:10px 17px;border-radius:12px;box-shadow:0 10px 30px #0009;display:none;z-index:5;white-space:nowrap;font-size:13px}
-footer{text-align:center;color:#687493;font-size:10px;margin:24px 0 5px;direction:ltr;letter-spacing:2px}
-@media(max-width:720px){.games{grid-template-columns:repeat(2,1fr)}.game{min-height:150px}.game .art{height:76px}.hero{padding:19px}.shopgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:380px){.app{padding:11px}.brand h1{font-size:14px}.wallet{font-size:12px;padding:7px 9px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header>
- <div class="brand"><div class="logo">A</div><div><h1>AMIR ARCADE WORLD</h1><small>PLAY • COMPETE • COLLECT</small></div></div>
- <div class="wallet">🪙 <span id="coins">0</span></div>
-</header>
-<section class="hero">
- <div class="eyebrow">YOUR ARCADE UNIVERSE</div>
- <h2>دنیای بازی،<br>با قوانین خودت</h2>
- <p>چند بازی آرکید در یک جهان؛ رقابت کن، سکه بگیر و ظاهر اختصاصی خودت را بساز.</p>
- <button class="btn" onclick="openGame()">شروع بازی Pong ←</button>
-</section>
-<div class="section-head"><h3>انتخاب بازی</h3><span>هر بازی، دنیای رنگی خودش</span></div>
+:root{--bg:#080b16;--panel:#121a2d;--line:#2c3b5c;--cyan:#54eaff;--pink:#ff62ca;--gold:#ffd16b;--txt:#f5f7ff;--muted:#a0aecb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26365c,#0a1020 48%,#070912);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif}.app{max-width:1100px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#50eaff,#8b70ff 55%,#ff5fc6);display:grid;place-items:center;color:#080b16;font-size:25px;font-weight:900;box-shadow:0 0 25px #5b82ff66}.brand h1{font-size:clamp(14px,3vw,22px);margin:0;direction:ltr}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr}.wallet{border:1px solid #66532c;background:#29251b;border-radius:13px;padding:8px 12px;color:var(--gold);font-weight:900;white-space:nowrap}.hero{border:1px solid #34486e;border-radius:23px;padding:24px;background:linear-gradient(110deg,#17223d,#11182d 60%,#271936);box-shadow:0 22px 60px #0006;overflow:hidden}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:8px 0}.hero p{color:#c0cbe5;max-width:600px;font-size:14px;line-height:1.9}.btn{border:0;border-radius:12px;padding:11px 17px;font:800 13px Vazirmatn;cursor:pointer;background:linear-gradient(100deg,#67eaff,#9c8cff);color:#07101c}.btn.secondary{background:#222e49;color:#eaf1ff;border:1px solid #394b70}.btn.gold{background:linear-gradient(100deg,#ffe18a,#ffae54)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h3{margin:0}.section-head span,.hint{font-size:11px;color:var(--muted)}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.game{min-height:150px;border:1px solid var(--line);border-radius:18px;padding:13px;background:linear-gradient(145deg,#17223b,#101628);cursor:pointer}.game .art{height:78px;display:grid;place-items:center;font-size:49px}.game h4{margin:4px 0;direction:ltr}.game small{color:var(--muted);font-size:11px}.pong{background:linear-gradient(145deg,#10374a,#111b34)}.hockey{background:linear-gradient(145deg,#321b46,#18162e)}.breakout{background:linear-gradient(145deg,#46251d,#1d1930)}.pinball{background:linear-gradient(145deg,#453113,#1c1c2d)}.lock{float:left;font-size:10px;background:#ffffff18;padding:3px 7px;border-radius:20px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.nav button{background:#151d32;border:1px solid #2a3958;border-radius:12px;color:#e4ebff;padding:11px 3px;font:700 12px Vazirmatn}.panel,.gameview{display:none;margin-top:16px}.panel.active,.gameview.active{display:block}.panel{border:1px solid var(--line);background:#10182a;border-radius:18px;padding:17px}.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{background:#18223a;border:1px solid #30405f;border-radius:14px;padding:11px;text-align:center}.swatch{height:52px;border-radius:11px;display:grid;place-items:center;font-size:27px;margin-bottom:8px}.item small{display:block;color:var(--muted);margin:3px 0 8px}.item button{border:0;border-radius:8px;padding:7px 10px;background:#354a72;color:white;font:700 11px Vazirmatn}.profilebox{display:flex;align-items:center;gap:14px;background:#18223a;border-radius:14px;padding:13px}.avatar{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#58eaff,#a36bff)}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.gamebar h3{direction:ltr;font-size:14px}.score{direction:ltr;color:var(--cyan);font-size:20px;font-weight:900}.stage{position:relative;border:1px solid #3c587d;border-radius:18px;overflow:hidden;background:#080e1c;box-shadow:0 20px 55px #0009}#game3d{display:block;width:100%;height:min(65vh,560px);min-height:310px;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#05091499;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.overlaybox{text-align:center;background:#111b30ed;border:1px solid #4b638d;border-radius:18px;padding:19px;max-width:85%}.overlaybox p{font-size:12px;color:var(--muted);line-height:1.8}.controls{display:flex;gap:9px;margin-top:11px}.controls .btn{flex:1}.hint{line-height:1.9;margin-top:9px}.toast{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);background:#202d4b;border:1px solid #52678f;color:white;padding:10px 16px;border-radius:11px;z-index:10;display:none;white-space:nowrap;font-size:12px}footer{text-align:center;color:#71809f;font-size:10px;letter-spacing:2px;margin:22px;direction:ltr}
+@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}.hero{padding:18px}.shopgrid{grid-template-columns:repeat(2,1fr)}#game3d{height:58vh}}@media(max-width:380px){.app{padding:10px}.wallet{font-size:12px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="logo">A</div><div><h1>AMIR ARCADE WORLD</h1><small>PLAY • COMPETE • COLLECT</small></div></div><div class="wallet">🪙 <span id="coins">0</span></div></header>
+<section class="hero"><div class="eyebrow">YOUR ARCADE UNIVERSE</div><h2>دنیای بازی،<br>با قوانین خودت</h2><p>مجموعه آرکید 2.5D؛ رقابت کن، سکه بگیر و ظاهر اختصاصی خودت را بساز.</p><button class="btn" onclick="openGame()">شروع بازی Pong ←</button></section>
+<div class="section-head"><h3>انتخاب بازی</h3><span>هر بازی، هویت رنگی خودش</span></div>
 <div class="games">
- <div class="game pong" onclick="openGame()"><div class="art">🏓</div><h4>PONG</h4><small>رقابت کلاسیک با پرسپکتیو</small></div>
- <div class="game hockey" onclick="coming('AIR HOCKEY')"><span class="lock">به‌زودی</span><div class="art">🏒</div><h4>AIR HOCKEY</h4><small>سرعت و واکنش</small></div>
- <div class="game breakout" onclick="coming('BREAKOUT')"><span class="lock">به‌زودی</span><div class="art">🧱</div><h4>BREAKOUT</h4><small>تخریب بلوک‌ها</small></div>
- <div class="game pinball" onclick="coming('PINBALL')"><span class="lock">به‌زودی</span><div class="art">🎯</div><h4>PINBALL</h4><small>فیزیک و امتیازگیری</small></div>
-</div>
-<div class="nav">
- <button onclick="showPanel('shop')">🛍️ فروشگاه</button><button onclick="showPanel('custom')">🎨 شخصی‌سازی</button><button onclick="showPanel('profile')">👤 پروفایل</button><button onclick="showPanel('achieve')">🏆 دستاوردها</button>
-</div>
+<div class="game pong" onclick="openGame()"><div class="art">🏓</div><h4>PONG</h4><small>میز سه‌بعدی و رقابت کلاسیک</small></div>
+<div class="game hockey" onclick="coming('AIR HOCKEY')"><span class="lock">به‌زودی</span><div class="art">🏒</div><h4>AIR HOCKEY</h4><small>سرعت و واکنش</small></div>
+<div class="game breakout" onclick="coming('BREAKOUT')"><span class="lock">به‌زودی</span><div class="art">🧱</div><h4>BREAKOUT</h4><small>تخریب بلوک‌ها</small></div>
+<div class="game pinball" onclick="coming('PINBALL')"><span class="lock">به‌زودی</span><div class="art">🎯</div><h4>PINBALL</h4><small>فیزیک و امتیازگیری</small></div></div>
+<div class="nav"><button onclick="showPanel('shop')">🛍️ فروشگاه</button><button onclick="showPanel('custom')">🎨 شخصی‌سازی</button><button onclick="showPanel('profile')">👤 پروفایل</button><button onclick="showPanel('achieve')">🏆 دستاوردها</button></div>
 <section class="panel" id="shop"><h3>🛍️ فروشگاه آرکید</h3><p class="hint">آیتم‌ها فقط ظاهر را تغییر می‌دهند؛ قدرت بازیکن‌ها برابر می‌ماند.</p><div class="shopgrid" id="shopgrid"></div></section>
-<section class="panel" id="custom"><h3>🎨 ظاهر فعال</h3><div id="activeSkin" class="profilebox"></div><p class="hint">برای فعال‌کردن آیتم، ابتدا آن را از فروشگاه تهیه کن.</p></section>
-<section class="panel" id="profile"><h3>👤 پروفایل بازیکن</h3><div class="profilebox"><div class="avatar">👾</div><div><b>ARCADE PLAYER</b><div class="hint">سطح <span id="level">1</span> • تجربه <span id="xp">0</span> XP</div><div class="hint">بردها: <span id="wins">0</span></div></div></div></section>
-<section class="panel" id="achieve"><h3>🏆 دستاوردها</h3><p class="hint" id="achievements">🎮 اولین مسابقه را کامل کن تا اولین دستاوردت ثبت شود.</p></section>
-<section class="gameview" id="gameview">
- <div class="gamebar"><button class="btn secondary" onclick="closeGame()">← بازگشت</button><h3>PONG / CLASSIC TABLE</h3><div class="scoreline"><span id="p1">0</span> : <span id="p2">0</span></div></div>
- <div class="stage"><canvas id="pong" width="900" height="620"></canvas></div>
- <div class="controls"><button class="btn secondary" onclick="toggleMode()" id="modeBtn">حالت: مقابل CPU</button><button class="btn gold" onclick="startMatch()">مسابقه جدید</button></div>
- <div class="hint">موبایل: انگشتت را روی نیمه خودت بالا و پایین ببر. دونفره: بازیکن چپ با لمس نیمه چپ و بازیکن راست با لمس نیمه راست کنترل می‌کند. کامپیوتر: کلیدهای W/S و ↑/↓.</div>
-</section>
-<footer>AMIR ARCADE WORLD • BUILD 0.1</footer>
-</div>
-<div class="toast" id="toast"></div>
+<section class="panel" id="custom"><h3>🎨 ظاهر فعال</h3><div id="activeSkin" class="profilebox"></div></section>
+<section class="panel" id="profile"><h3>👤 پروفایل بازیکن</h3><div class="profilebox"><div class="avatar">👾</div><div><b>ARCADE PLAYER</b><div class="hint">سطح <span id="level">1</span> • <span id="xp">0</span> XP</div><div class="hint">بردها: <span id="wins">0</span></div></div></div></section>
+<section class="panel" id="achieve"><h3>🏆 دستاوردها</h3><p class="hint" id="achievements">🎮 اولین مسابقه را کامل کن تا دستاوردت ثبت شود.</p></section>
+<section class="gameview" id="gameview"><div class="gamebar"><button class="btn secondary" onclick="closeGame()">← بازگشت</button><h3>PONG / 2.5D TABLE</h3><div class="score"><span id="p1">0</span> : <span id="p2">0</span></div></div>
+<div class="stage"><canvas id="game3d"></canvas><div class="overlay" id="startOverlay"><div class="overlaybox"><h3 id="overlayTitle">آماده‌ای؟</h3><p id="overlayText">برای شروع مسابقه دکمه زیر را بزن.<br>با لمس و کشیدن انگشت راکت را حرکت بده.</p><button class="btn" onclick="startMatch()">شروع مسابقه</button></div></div></div>
+<div class="controls"><button class="btn secondary" id="modeBtn" onclick="toggleMode()">حالت: مقابل CPU</button><button class="btn gold" onclick="startMatch()">مسابقه جدید</button></div><div class="hint">موبایل: انگشت را بالا و پایین بکش. دونفره محلی: هر بازیکن نیمه خودش را لمس کند. رایانه: W/S و ↑/↓.</div></section>
+<footer>AMIR ARCADE WORLD • THREE.JS BUILD 0.2</footer></main><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-const defaults={coins:120,xp:0,wins:0,level:1,owned:['classic'],skin:'classic',played:false};
-let data;try{data={...defaults,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}}catch(e){data={...defaults}}
-function save(){localStorage.setItem('amirArcadeSave',JSON.stringify(data));refresh()}
-function refresh(){document.getElementById('coins').textContent=data.coins;document.getElementById('xp').textContent=data.xp;document.getElementById('wins').textContent=data.wins;document.getElementById('level').textContent=data.level}
+const defaults={coins:120,xp:0,wins:0,level:1,owned:['classic'],skin:'classic',played:false};let data;try{data={...defaults,...JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}}catch(e){data={...defaults}}
+function save(){localStorage.setItem('amirArcadeSave',JSON.stringify(data));refresh()}function refresh(){coins.textContent=data.coins;xp.textContent=data.xp;wins.textContent=data.wins;level.textContent=data.level}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2100)}
-function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('gameview').classList.remove('active');if(id==='shop')renderShop();if(id==='custom')renderCustom();if(id==='profile')refresh()}
-const items=[
-{id:'classic',name:'توپ کلاسیک',price:0,color:'#58eaff',emoji:'⚪',rarity:'معمولی'},
-{id:'plasma',name:'توپ پلاسما',price:80,color:'#b66bff',emoji:'🟣',rarity:'کمیاب'},
-{id:'gold',name:'توپ طلایی',price:160,color:'#ffd36a',emoji:'🟡',rarity:'افسانه‌ای'},
-{id:'mint',name:'توپ نئونی',price:110,color:'#75ffb8',emoji:'🟢',rarity:'کمیاب'},
-{id:'rose',name:'توپ رز',price:130,color:'#ff69c9',emoji:'🔴',rarity:'کمیاب'},
-{id:'ice',name:'توپ یخی',price:190,color:'#b8f5ff',emoji:'🔹',rarity:'افسانه‌ای'}];
-function renderShop(){let el=document.getElementById('shopgrid');el.innerHTML=items.map(i=>{let own=data.owned.includes(i.id);return `<div class="item"><div class="swatch" style="background:radial-gradient(circle,${i.color}66,#172039 72%);box-shadow:inset 0 0 18px ${i.color}44">${i.emoji}</div><b>${i.name}</b><small>${i.rarity} • ${i.price?i.price+' سکه':'رایگان'}</small><button onclick="buyItem('${i.id}')">${own?(data.skin===i.id?'فعال':'انتخاب'):'خرید'}</button></div>`}).join('')}
-function buyItem(id){let i=items.find(x=>x.id===id);if(data.owned.includes(id)){data.skin=id;save();renderShop();toast('ظاهر جدید فعال شد');return}if(data.coins<i.price){toast('سکه کافی نداری؛ یک مسابقه انجام بده');return}data.coins-=i.price;data.owned.push(id);data.skin=id;save();renderShop();toast('خرید انجام شد و آیتم فعال شد')}
-function renderCustom(){let i=items.find(x=>x.id===data.skin)||items[0];document.getElementById('activeSkin').innerHTML=`<div class="avatar" style="background:radial-gradient(circle,${i.color},#141a30)">${i.emoji}</div><div><b>${i.name}</b><div class="hint">پوسته فعال توپ در Pong</div></div>`}
-function coming(name){toast(name+' در مرحله بعد ساخته می‌شود')}
-const canvas=document.getElementById('pong'),ctx=canvas.getContext('2d');let running=false,mode='cpu',score1=0,score2=0,raf=0,last=0;
-let ball={x:450,y:310,vx:5,vy:3,r:12},left={y:260,target:260},right={y:260,target:260};
-function draw(){let w=900,h=620;ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#071b2b');bg.addColorStop(.55,'#10142b');bg.addColorStop(1,'#211335');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- // perspective tabletop
- ctx.save();ctx.translate(450,305);ctx.transform(1,0,0.12,0.82,-0,0);ctx.translate(-450,-305);
- let g=ctx.createLinearGradient(100,30,800,590);g.addColorStop(0,'#102f46');g.addColorStop(.5,'#111a35');g.addColorStop(1,'#25143c');ctx.fillStyle=g;ctx.fillRect(105,55,690,500);
- ctx.strokeStyle='#4ceaff55';ctx.lineWidth=3;ctx.strokeRect(105,55,690,500);ctx.setLineDash([12,14]);ctx.beginPath();ctx.moveTo(450,60);ctx.lineTo(450,550);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(450,305,65,0,Math.PI*2);ctx.strokeStyle='#a86cff77';ctx.stroke();ctx.restore();
- // rails
- ctx.shadowBlur=22;ctx.shadowColor='#45dcff';ctx.strokeStyle='#49dfff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(105,80);ctx.lineTo(105,540);ctx.stroke();ctx.shadowColor='#ff5bc8';ctx.strokeStyle='#ff5bc8';ctx.beginPath();ctx.moveTo(795,80);ctx.lineTo(795,540);ctx.stroke();ctx.shadowBlur=0;
- function paddle(x,y,color){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=25;let gr=ctx.createLinearGradient(x,y-65,x+24,y+65);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,color);gr.addColorStop(1,'#263452');ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(x-11,y-58,22,116,11);ctx.fill();ctx.restore()}
- paddle(145,left.y,'#53eaff');paddle(755,right.y,'#ff5bc8');
- let skin=items.find(i=>i.id===data.skin)||items[0];ctx.save();ctx.shadowColor=skin.color;ctx.shadowBlur=30;let gr=ctx.createRadialGradient(ball.x-4,ball.y-5,2,ball.x,ball.y,ball.r*1.6);gr.addColorStop(0,'#fff');gr.addColorStop(.35,skin.color);gr.addColorStop(1,'#29324e');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.restore();
- ctx.fillStyle='#d9eaff99';ctx.font='16px Vazirmatn';ctx.textAlign='center';ctx.fillText('AMIR ARCADE WORLD',450,32);
-}
-function resetBall(dir){ball={x:450,y:310,vx:5.2*dir,vy:(Math.random()*4-2)||1,r:12}}
-function update(dt){let speed=dt/16.67;left.y+=(left.target-left.y)*Math.min(.3,.22*speed);if(mode==='cpu'){right.target=ball.y+(ball.y-right.y)*.15;right.target=Math.max(100,Math.min(520,right.target));}right.y+=(right.target-right.y)*Math.min(.28,.2*speed);
- ball.x+=ball.vx*speed;ball.y+=ball.vy*speed;if(ball.y<88||ball.y>532)ball.vy*=-1;
- if(ball.x<166&&ball.x>132&&Math.abs(ball.y-left.y)<72&&ball.vx<0){ball.vx=Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-left.y)*.055}
- if(ball.x>734&&ball.x<768&&Math.abs(ball.y-right.y)<72&&ball.vx>0){ball.vx=-Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-right.y)*.055}
- if(ball.x<75){score2++;document.getElementById('p2').textContent=score2;pointCheck();resetBall(1)}
- if(ball.x>825){score1++;document.getElementById('p1').textContent=score1;pointCheck();resetBall(-1)}
- ball.vx=Math.max(-10,Math.min(10,ball.vx));ball.vy=Math.max(-8,Math.min(8,ball.vy));
-}
-function pointCheck(){if(score1>=5||score2>=5){running=false;cancelAnimationFrame(raf);if(score1>score2){data.coins+=25;data.xp+=40;data.wins++;toast('بردی! ۲۵ سکه و ۴۰ XP گرفتی');}else{data.coins+=8;data.xp+=15;toast('مسابقه تمام شد؛ ۸ سکه و ۱۵ XP گرفتی');}data.played=true;data.level=1+Math.floor(data.xp/150);save();document.getElementById('achievements').textContent='🏅 اولین مسابقه کامل شد • '+data.wins+' برد ثبت‌شده';draw();}}
-function loop(t){if(!running)return;let dt=Math.min(32,t-last||16);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
-function openGame(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('gameview').classList.add('active');startMatch();document.getElementById('gameview').scrollIntoView({behavior:'smooth',block:'start'})}
-function closeGame(){running=false;cancelAnimationFrame(raf);document.getElementById('gameview').classList.remove('active')}
-function startMatch(){running=false;cancelAnimationFrame(raf);score1=score2=0;document.getElementById('p1').textContent='0';document.getElementById('p2').textContent='0';left.y=left.target=310;right.y=right.target=310;resetBall(Math.random()>.5?1:-1);running=true;last=performance.now();raf=requestAnimationFrame(loop)}
-function toggleMode(){mode=mode==='cpu'?'local':'cpu';document.getElementById('modeBtn').textContent=mode==='cpu'?'حالت: مقابل CPU':'حالت: دونفره محلی';startMatch()}
-function pointer(e){let r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*canvas.height/r.height;if(mode==='cpu'){left.target=Math.max(100,Math.min(520,y));}else if(e.clientX<r.left+r.width/2){left.target=Math.max(100,Math.min(520,y));}else{right.target=Math.max(100,Math.min(520,y));}}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointer(e)});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pointer(e)});
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='w')left.target=Math.max(100,left.target-35);if(e.key.toLowerCase()==='s')left.target=Math.min(520,left.target+35);if(e.key==='ArrowUp')right.target=Math.max(100,right.target-35);if(e.key==='ArrowDown')right.target=Math.min(520,right.target+35)});
-draw();refresh();renderShop();
-</script>
-</body></html>
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');gameview.classList.remove('active');if(id==='shop')renderShop();if(id==='custom')renderCustom()}
+const items=[{id:'classic',name:'توپ کلاسیک',price:0,color:0x55eaff,css:'#55eaff',emoji:'⚪',rarity:'معمولی'},{id:'plasma',name:'توپ پلاسما',price:80,color:0xb66bff,css:'#b66bff',emoji:'🟣',rarity:'کمیاب'},{id:'gold',name:'توپ طلایی',price:160,color:0xffd36a,css:'#ffd36a',emoji:'🟡',rarity:'افسانه‌ای'},{id:'mint',name:'توپ نئونی',price:110,color:0x75ffb8,css:'#75ffb8',emoji:'🟢',rarity:'کمیاب'},{id:'rose',name:'توپ رز',price:130,color:0xff69c9,css:'#ff69c9',emoji:'🔴',rarity:'کمیاب'},{id:'ice',name:'توپ یخی',price:190,color:0xb8f5ff,css:'#b8f5ff',emoji:'🔹',rarity:'افسانه‌ای'}];
+function renderShop(){shopgrid.innerHTML=items.map(i=>{let own=data.owned.includes(i.id);return '<div class="item"><div class="swatch" style="background:radial-gradient(circle,'+i.css+'66,#172039 72%);box-shadow:inset 0 0 18px '+i.css+'44">'+i.emoji+'</div><b>'+i.name+'</b><small>'+i.rarity+' • '+(i.price?i.price+' سکه':'رایگان')+'</small><button onclick="buyItem(\\''+i.id+'\\')">'+(own?(data.skin===i.id?'فعال':'انتخاب'):'خرید')+'</button></div>'}).join('')}
+function buyItem(id){let i=items.find(x=>x.id===id);if(data.owned.includes(id)){data.skin=id;save();renderShop();toast('ظاهر جدید فعال شد');return}if(data.coins<i.price){toast('سکه کافی نداری؛ مسابقه بده');return}data.coins-=i.price;data.owned.push(id);data.skin=id;save();renderShop();toast('آیتم خریداری و فعال شد')}
+function renderCustom(){let i=items.find(x=>x.id===data.skin)||items[0];activeSkin.innerHTML='<div class="avatar" style="background:radial-gradient(circle,'+i.css+',#141a30)">'+i.emoji+'</div><div><b>'+i.name+'</b><div class="hint">پوسته فعال توپ در Pong</div></div>'}
+function coming(n){toast(n+' در به‌روزرسانی بعدی اضافه می‌شود')}
+let renderer,scene,camera,ball,leftPaddle,rightPaddle,ballLight,running=false,mode='cpu',score1=0,score2=0,raf=0,last=0;
+let bs={x:0,z:0,vx:5.1,vz:2.1},ps={l:0,r:0,lt:0,rt:0};const canvas=document.getElementById('game3d');
+function material(color,metal=.35,rough=.3,em=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:em,emissiveIntensity:.65})}
+function init3D(){if(renderer)return;renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;scene=new THREE.Scene();scene.background=new THREE.Color(0x080d1b);scene.fog=new THREE.Fog(0x080d1b,15,32);camera=new THREE.PerspectiveCamera(36,1,.1,80);camera.position.set(0,11.8,13.2);camera.lookAt(0,0,0);scene.add(new THREE.HemisphereLight(0xa6dfff,0x151126,2.1));let key=new THREE.DirectionalLight(0xffffff,3);key.position.set(-4,10,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);let c=new THREE.PointLight(0x27dfff,24,14);c.position.set(-5,3,1);scene.add(c);let p=new THREE.PointLight(0xff3bb9,22,14);p.position.set(5,3,-1);scene.add(p);
+let floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),material(0x090f20,.3,.8));floor.rotation.x=-Math.PI/2;floor.position.y=-.7;floor.receiveShadow=true;scene.add(floor);let table=new THREE.Group();scene.add(table);
+function box(w,h,d,x,y,z,col,metal=.4,em=0){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(col,metal,.25,em));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;table.add(m);return m}
+box(11.6,.62,7.3,0,-.05,0,0x101b32,.75);box(11.05,.14,6.75,0,.34,0,0x102c42,.4);let playing=new THREE.Mesh(new THREE.PlaneGeometry(10.55,6.25),material(0x0b263b,.25,.3));playing.rotation.x=-Math.PI/2;playing.position.y=.425;table.add(playing);
+for(let z of [-3.35,3.35]){box(11.2,.26,.22,0,.53,z,0x163a58,.7,0x092d4c);box(10.9,.05,.035,0,.69,z,0x48dcff,.3,0x1c9cff)}
+for(let x of [-5.55,5.55])box(.22,.26,6.6,x,.53,0,0x163a58,.7,0x092d4c);
+box(.035,.025,6.1,0,.45,0,0x4c9fca,.2,0x245d9c);let ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.025,8,64),material(0x9c6cff,.3,.2,0x6a2cff));ring.rotation.x=Math.PI/2;ring.position.y=.47;table.add(ring);
+let pg=new THREE.CylinderGeometry(.43,.48,.34,32);leftPaddle=new THREE.Mesh(pg,material(0x49eaff,.65,.18,0x138dbb));rightPaddle=new THREE.Mesh(pg,material(0xff58c9,.65,.18,0xa31377));for(let q of [leftPaddle,rightPaddle]){q.position.y=.72;q.castShadow=true;table.add(q)}
+ball=new THREE.Mesh(new THREE.SphereGeometry(.22,32,24),material(0x55eaff,.55,.16,0x2abfff));ball.position.y=.76;ball.castShadow=true;table.add(ball);ballLight=new THREE.PointLight(0x55eaff,3,3);table.add(ballLight);
+let pts=[];for(let i=0;i<350;i++)pts.push((Math.random()-.5)*35,Math.random()*12,(Math.random()-.5)*35);let stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pts,3)),new THREE.PointsMaterial({color:0x6c8fff,size:.035,transparent:true,opacity:.5}));scene.add(stars);resize3D();window.addEventListener('resize',resize3D);animate()}
+function resize3D(){if(!renderer||!canvas.clientWidth)return;renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix()}
+function animate(t=0){raf=requestAnimationFrame(animate);let dt=Math.min(.035,(t-last)/1000||.016);last=t;if(running)step(dt);if(renderer){leftPaddle.position.z=ps.l;rightPaddle.position.z=ps.r;ball.position.x=bs.x;ball.position.z=bs.z;ball.rotation.x+=dt*2;ball.rotation.z+=dt*3;ballLight.position.set(bs.x,1.05,bs.z);renderer.render(scene,camera)}}
+function step(dt){let s=dt*60;ps.l+=(ps.lt-ps.l)*Math.min(.3,.22*s);if(mode==='cpu'){ps.rt=bs.z+(bs.z-ps.r)*.12;ps.rt=Math.max(-2.55,Math.min(2.55,ps.rt))}ps.r+=(ps.rt-ps.r)*Math.min(.3,.2*s);bs.x+=bs.vx*dt;bs.z+=bs.vz*dt;if(bs.z>2.83||bs.z< -2.83)bs.vz*=-1;if(bs.x< -4.55&&bs.x> -5.05&&Math.abs(bs.z-ps.l)<.76&&bs.vx<0){bs.vx=Math.abs(bs.vx)*1.045;bs.vz+=(bs.z-ps.l)*1.25;bs.x=-4.53}if(bs.x>4.55&&bs.x<5.05&&Math.abs(bs.z-ps.r)<.76&&bs.vx>0){bs.vx=-Math.abs(bs.vx)*1.045;bs.vz+=(bs.z-ps.r)*1.25;bs.x=4.53}if(bs.x< -5.7){score2++;p2.textContent=score2;pointCheck();resetBall(1)}if(bs.x>5.7){score1++;p1.textContent=score1;pointCheck();resetBall(-1)}bs.vx=Math.max(-9,Math.min(9,bs.vx));bs.vz=Math.max(-7,Math.min(7,bs.vz))}
+function resetBall(dir){bs.x=0;bs.z=0;bs.vx=5.1*dir;bs.vz=(Math.random()*3.2-1.6)||1}
+function skinBall(){let i=items.find(x=>x.id===data.skin)||items[0];ball.material.color.setHex(i.color);ball.material.emissive.setHex(i.color);ballLight.color.setHex(i.color)}
+function pointCheck(){if(score1>=5||score2>=5){running=false;startOverlay.classList.remove('hidden');overlayTitle.textContent=score1>score2?'پیروز شدی!':'مسابقه تمام شد';overlayText.textContent=score1>score2?'۲۵ سکه و ۴۰ تجربه گرفتی.':'۸ سکه و ۱۵ تجربه گرفتی.';if(score1>score2){data.coins+=25;data.xp+=40;data.wins++}else{data.coins+=8;data.xp+=15}data.played=true;data.level=1+Math.floor(data.xp/150);save();achievements.textContent='🏅 اولین مسابقه کامل شد • '+data.wins+' برد ثبت‌شده'}}
+function startMatch(){init3D();score1=score2=0;p1.textContent=p2.textContent='0';ps.l=ps.r=ps.lt=ps.rt=0;resetBall(Math.random()>.5?1:-1);skinBall();startOverlay.classList.add('hidden');running=true}
+function openGame(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));gameview.classList.add('active');init3D();startOverlay.classList.remove('hidden');gameview.scrollIntoView({behavior:'smooth',block:'start'})}
+function closeGame(){running=false;gameview.classList.remove('active')}
+function toggleMode(){mode=mode==='cpu'?'local':'cpu';modeBtn.textContent=mode==='cpu'?'حالت: مقابل CPU':'حالت: دونفره محلی';startMatch()}
+function movePointer(e){let r=canvas.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height,z=Math.max(-2.7,Math.min(2.7,(ny-.5)*6.1));if(mode==='cpu')ps.lt=z;else if(nx<.5)ps.lt=z;else ps.rt=z}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);movePointer(e)});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')movePointer(e)});
+window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='w')ps.lt=Math.max(-2.7,ps.lt-.35);if(e.key.toLowerCase()==='s')ps.lt=Math.min(2.7,ps.lt+.35);if(e.key==='ArrowUp')ps.rt=Math.max(-2.7,ps.rt-.35);if(e.key==='ArrowDown')ps.rt=Math.min(2.7,ps.rt+.35)});
+refresh();renderShop();
+</script></body></html>
