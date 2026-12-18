@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .pong{border-color:#37f5ff88}.pong .orb{background:var(--cyan);box-shadow:0 0 45px var(--cyan)}.pong .emoji{color:var(--cyan)}
 .hockey .orb{background:#ff3fbf;box-shadow:0 0 45px #ff3fbf}.hockey .emoji{color:#ff70ce}
 .breakout .orb{background:#ffd166;box-shadow:0 0 45px #ffd166}.breakout .emoji{color:#ffd166}
-.pinball .orb{background:#8b5cff;box-shadow:0 0 45px #8b5cff}.pinball .emoji{color:#ad91ff}
+
 .profile{margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #ffffff1a;border-radius:16px;background:#11152a}
 .profile strong{font-size:13px}.profile small{display:block;color:var(--muted);font-size:10px}.profile button{background:#242448;border:1px solid #8b5cff88;border-radius:11px;padding:8px 13px;font-size:11px}
 #game{position:fixed;inset:0;display:none;background:#050713;z-index:5;overflow:hidden}
@@ -60,7 +60,7 @@ body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;
 .game-card:active:before{transform:translateX(120%)}
 .pong{border-color:#40f5ffbb;box-shadow:0 0 22px #00eaff24,inset 0 0 24px #00eaff0b}
 .pong .orb{opacity:.42;filter:blur(3px);box-shadow:0 0 55px 20px #00eaff}
-.hockey .orb{opacity:.4}.breakout .orb{opacity:.42}.pinball .orb{opacity:.45}
+.hockey .orb{opacity:.4}.breakout .orb{opacity:.42}
 .game-card .tag{background:#070b1dcc;box-shadow:0 0 12px currentColor}
 .profile{background:linear-gradient(100deg,#151b35,#211331);border-color:#9c70ff55;box-shadow:0 0 20px #8b5cff18}
 #game{background:radial-gradient(ellipse at 50% 50%,#111b36,#050713 72%)}
@@ -92,7 +92,7 @@ body:before{background:conic-gradient(from 0deg,transparent 0 12%,#ff00a82c 18%,
 .pong .orb{background:#00c8ff;box-shadow:0 0 55px 20px #00c8ff}
 .hockey{border-color:#ff00a899}.hockey .orb{background:#ff00a8;box-shadow:0 0 55px #ff00a8}
 .breakout{border-color:#ff7a00aa}.breakout .orb{background:#ff7a00;box-shadow:0 0 55px #ff7a00}
-.pinball{border-color:#8c00ffbb}.pinball .orb{background:#8c00ff;box-shadow:0 0 55px #8c00ff}
+
 .profile{background:linear-gradient(100deg,#160b30,#250b32 58%,#10152c);border-color:#8c00ff88;box-shadow:0 0 24px #8c00ff24,inset 0 0 18px #ff00a80c}
 .profile button{background:linear-gradient(110deg,#8c00ff,#ff00a8);border:1px solid #ffffff55;box-shadow:0 0 18px #ff00a844;font-weight:800}
 #game{background:radial-gradient(ellipse at 50% 45%,#211044,#10051d 70%,#05030b)}
@@ -288,42 +288,7 @@ body.theme-noir-blue .hero,body.theme-noir-blue .game-card,body.theme-noir-blue 
 
 .wordle-keyboard{grid-template-columns:repeat(8,minmax(0,1fr))}.wordle-key.wordle-special{background:linear-gradient(130deg,#5b2384,#8c00ff);font-size:11px}
 </style>
-<style id="pinball-world-styles">
-#newArcade.pinball-mode{background:radial-gradient(ellipse at 50% 0%,#28104a,#090716 55%,#03040b)}
-.pw-wrap{width:min(100%,760px);margin:auto;padding:10px 12px 24px;color:#fff}.pw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.pw-kicker{font-size:10px;letter-spacing:2px;color:#00c8ff;font-weight:900}.pw-title{font-size:clamp(22px,6vw,32px);font-weight:900;margin:2px 0;text-shadow:0 0 16px #ff00a899,0 0 28px #8c00ff88}
-.pw-wallet{border:1px solid #ff7a0088;border-radius:12px;padding:8px 10px;color:#ffbd68;background:#190f25;font-weight:800;font-size:12px}.pw-sub{color:#cbbce1;font-size:11px;line-height:1.8;margin:5px 0 14px}
-.pw-table-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.pw-table-card{position:relative;min-height:180px;border-radius:18px;padding:12px;text-align:right;overflow:hidden;border:1px solid var(--glow);background:linear-gradient(145deg,#1d1235,#090a19);box-shadow:0 10px 28px #0008}
-.pw-table-card h3{position:relative;font-size:14px;margin:6px 0 2px}.pw-table-card p{position:relative;color:#c5b7d9;font-size:10px;margin:0 0 9px}
-.pw-preview{height:94px;border:1px solid #ffffff25;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(160deg,#120c24,#060713)}.pw-preview:before{content:"";position:absolute;inset:7px 26%;border:2px solid var(--glow);border-radius:40% 40% 13px 13px;box-shadow:0 0 18px var(--glow),inset 0 0 15px var(--glow)}.pw-preview:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff,0 0 20px var(--glow);left:48%;top:43%}
-.pw-table-card button{position:relative;width:100%;border:1px solid var(--glow);border-radius:10px;background:linear-gradient(90deg,#4c1474,#17142e);padding:8px;font-size:11px;font-weight:900}
-.pw-game{width:100%;max-width:560px;margin:auto}.pw-hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0}.pw-stat{background:#100b20;border:1px solid #8c00ff77;border-radius:11px;padding:7px 5px;text-align:center}.pw-stat small{display:block;color:#a99abb;font-size:9px}.pw-stat b{font-size:16px;text-shadow:0 0 10px #00c8ff}
-.pw-board-frame{position:relative;border-radius:28px;padding:8px;background:linear-gradient(135deg,#ff00a8,#8c00ff 45%,#00c8ff);box-shadow:0 0 18px #8c00ff66,0 0 45px #ff00a822}
-#pwCanvas{display:block;width:100%;height:auto;aspect-ratio:420/760;min-height:420px;border-radius:21px;background:#070713;touch-action:none}
-.pw-controls-3d{direction:ltr;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;margin:11px 0}
-.pw-control{min-height:58px;border-radius:14px;border:1px solid #8c00ff;background:linear-gradient(145deg,#281044,#100b21);font-weight:900;font-size:clamp(10px,2.8vw,13px);box-shadow:inset 0 0 18px #8c00ff22;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.pw-control.active{background:linear-gradient(145deg,#ff00a8,#6513a9);box-shadow:0 0 20px #ff00a8aa;transform:translateY(2px)}
-.pw-control.launch{border-color:#00c8ff;color:#7ceaff;background:linear-gradient(145deg,#10334b,#101027)}
-.pw-note{text-align:center;color:#a99abb;font-size:10px;line-height:1.8}.pw-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.pw-actions button{border:1px solid #ffffff33;background:#17112b;border-radius:11px;padding:9px 14px;font-size:11px;font-weight:800}
-.pw-overlay{position:absolute;inset:8px;border-radius:21px;background:#050611d9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;backdrop-filter:blur(7px)}.pw-overlay[hidden]{display:none}.pw-overlay-card{max-width:290px}.pw-overlay-card h3{font-size:24px;margin:0 0 8px;text-shadow:0 0 16px #ff00a8}.pw-overlay-card p{font-size:12px;line-height:1.9;color:#ddd0ed}.pw-overlay-card button{background:linear-gradient(90deg,#8c00ff,#ff00a8);border:0;border-radius:12px;padding:12px 20px;font-weight:900}
-@media(min-width:560px){.pw-table-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pw-table-card{min-height:205px}}
-@media(max-width:390px){.pw-wrap{padding-left:8px;padding-right:8px}.pw-control{padding:7px 3px}.pw-hud{gap:4px}.pw-stat b{font-size:14px}}
-
-/* SPACE CADET INSPIRED TOP-DOWN PINBALL */
-.pw-board-frame{background:linear-gradient(135deg,#09090d,#17131f 48%,#07080c);border:2px solid #282431;border-radius:20px;padding:7px;box-shadow:0 12px 35px #000,inset 0 0 0 1px #ffffff18}
-#pwCanvas{background:#020204;aspect-ratio:420/760;min-height:0;height:auto;max-height:72vh;object-fit:contain;touch-action:none}
-.pw-mission{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border:1px solid #ffb00088;border-radius:10px;background:linear-gradient(90deg,#16120a,#08090d);color:#ffd36a;font-size:11px;box-shadow:0 0 12px #ffb00022}
-.pw-mission span{font-variant-numeric:tabular-nums;color:#fff;font-weight:900}
-.pw-stat{background:#050609;border-color:#35313c}.pw-control{background:linear-gradient(145deg,#19151f,#050609);border-color:#5b5266}.pw-control.launch{background:linear-gradient(145deg,#30200b,#090807);border-color:#ffb000;color:#ffd36a}
-.pw-overlay{background:#030306e8}
-
-/* PINBALL WORLD PHASE 1 - top-down cabinet */
-.pw-board-frame{background:linear-gradient(145deg,#09090d,#22202a,#050507)!important;border:2px solid #45424d!important;border-radius:16px!important;padding:7px!important;box-shadow:0 16px 38px #000!important}
-#pwCanvas{display:block;width:100%;aspect-ratio:420/760;height:auto;min-height:0;max-height:none;background:#020205!important;touch-action:none}
-.pw-controls-3d{direction:ltr!important;grid-template-columns:1fr 1.08fr 1fr!important}
-.pw-control{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important}
-.pw-mission{display:flex;justify-content:space-between;padding:9px 12px;border:1px solid #ffbd4a88;border-radius:9px;background:#09090d;color:#ffcf6a;font-size:11px}
-</style></head>
+</head>
 <body><div id="app">
 <main id="home">
  <div class="top"><div class="brand">AMIR ARCADE<span>WORLD • ULTRA VIOLET</span></div><div style="display:flex;gap:8px;align-items:center"><button id="soundMenu" class="sound-btn" aria-label="روشن و خاموش کردن صدا">🔊</button><div class="wallet">✦ <span id="coins">0</span></div></div></div>
@@ -337,7 +302,7 @@ body.theme-noir-blue .hero,body.theme-noir-blue .game-card,body.theme-noir-blue 
   <button class="game-card pong" id="playPong"><i class="orb"></i><div class="emoji">▰</div><h3>PONG EVOLUTION</h3><p>نبرد نئونی با فیزیک و قدرت‌های ویژه</p><span class="tag">PLAY NOW</span></button>
   <button class="game-card hockey hockey-card" id="playHockey"><i class="orb"></i><div class="emoji">◉</div><h3>AIR HOCKEY</h3><p>نبرد نئونی روی میز سه‌بعدی</p><span class="tag">PLAY NOW</span></button>
   <button class="game-card breakout" data-coming="شکستن آجرها"><i class="orb"></i><div class="emoji">▤</div><h3>BREAKOUT</h3><p>آجرها را نابود کن</p><span class="tag">به‌زودی</span></button>
-  <button class="game-card pinball" data-coming="پین‌بال"><i class="orb"></i><div class="emoji">✧</div><h3>PINBALL</h3><p>امتیازهای انفجاری</p><span class="tag">به‌زودی</span></button>
+  
 <button class="game-card" id="playXO" style="border-color:#00c8ff"><i class="orb" style="background:#00c8ff"></i><div class="emoji" style="color:#00c8ff">❎</div><h3>دوز X O</h3><p>تک‌نفره با هوش مصنوعی و دونفره</p><span class="tag">PLAY NOW</span></button>
 <button class="game-card" id="playWords" style="border-color:#ff00a8"><i class="orb" style="background:#ff00a8"></i><div class="emoji" style="color:#ff00a8">🔤</div><h3>شکارچی کلمات</h3><p>حدس واژه‌های فارسی و چالش روزانه</p><span class="tag">PLAY NOW</span></button>
 <button class="game-card" id="playSnake" style="border-color:#00ffb7"><i class="orb" style="background:#00ffb7"></i><div class="emoji" style="color:#00ffb7">🐍</div><h3>مار</h3><p>رکورد بزن و سرعت را بالا ببر</p><span class="tag">PLAY NOW</span></button>
@@ -884,102 +849,4 @@ naMaybeInstall();
 
 })();
 </script>
-<script id="PINBALL-WORLD-V4"> 
-(()=>{'use strict';
-const $=id=>document.getElementById(id),root=$('newArcade'),KEY='amirPinballWorldV1';
-const tables=[
-{id:'ultra',name:'ULTRA VIOLET',price:0,glow:0xff00a8,accent:0x00c8ff,bumpers:[[-1.2,-2.8],[1.2,-2.8],[0,-1.55],[-1.45,.15],[1.45,.15]],targets:6},
-{id:'classic',name:'CLASSIC ARCADE',price:0,glow:0x00c8ff,accent:0xffd166,bumpers:[[-1.3,-2.7],[1.3,-2.7],[0,-1.3],[-1.45,.2],[1.45,.2]],targets:5},
-{id:'cyber',name:'CYBER CITY',price:850,glow:0xff7a00,accent:0xff00a8,bumpers:[[-1.5,-3],[1.25,-2.3],[0,-.8],[-1.6,.8],[1.55,1],[0,2]],targets:6},
-{id:'galaxy',name:'GALAXY',price:1300,glow:0x8c00ff,accent:0x00c8ff,bumpers:[[0,-3.1],[-1.5,-1.8],[1.5,-1.8],[-1.5,.8],[1.5,.8],[0,2]],targets:6}];
-let progress={unlocked:['ultra','classic'],best:{},plays:0};try{progress={...progress,...JSON.parse(localStorage.getItem(KEY)||'{}')};progress.unlocked=[...new Set(['ultra','classic',...(progress.unlocked||[])])];progress.best=progress.best||{}}catch(_){}
-let active=null,renderer=null,scene=null,camera=null,world=null,ballMesh=null,flipperMeshes=[],bumperMeshes=[],targetMeshes=[],particles=[],ball=null,raf=0,last=0,acc=0,live=false,ended=false,score=0,balls=3,fl={l:false,r:false},targets=[],launchStart=0,launching=false,missionHits=0,missionIndex=0,combo=0,lastHit=0,spinnerAngle=0,plungerPower=0,keysBound=false;
-const fixed=1/120,substeps=8,rails=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(_){}};
-function wallet(){try{return Number(JSON.parse(localStorage.getItem('amirArcadeSave')||'{}').coins||0)}catch(_){return 0}}
-function setWallet(n){let s={};try{s=JSON.parse(localStorage.getItem('amirArcadeSave')||'{}')}catch(_){}s.coins=Math.max(0,Math.floor(n));try{localStorage.setItem('amirArcadeSave',JSON.stringify(s))}catch(_){};if($('naCoins'))$('naCoins').textContent=s.coins;if($('coins'))$('coins').textContent=s.coins}
-function stop(){if(raf)cancelAnimationFrame(raf);raf=0;live=false;last=0;acc=0;fl.l=fl.r=false;releaseControls();if(keysBound){window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);keysBound=false}}
-function menu(){stop();destroy3D();root.classList.add('pinball-mode');$('naHeading').textContent='PINBALL WORLD';$('naContent').innerHTML='<div class="pw-wrap"><div class="pw-top"><div><div class="pw-kicker">ULTRA VIOLET • 3D PINBALL</div><div class="pw-title">PINBALL WORLD</div></div><div class="pw-wallet">✦ <span>'+wallet()+'</span></div></div><p class="pw-sub">میزهای پین‌بال سه‌بعدی • فیزیک و کنترل لمسی</p><div class="pw-table-grid">'+tables.map(t=>'<article class="pw-table-card" style="--glow:#'+t.glow.toString(16).padStart(6,'0')+'"><div class="pw-preview"></div><h3>'+t.name+'</h3><p>'+(progress.unlocked.includes(t.id)?'میز آماده بازی':'بازکردن با '+t.price+' سکه')+'</p><button data-table="'+t.id+'">'+(progress.unlocked.includes(t.id)?'ورود به میز':'🔒 '+t.price+' سکه')+'</button></article>').join('')+'</div></div>';$('naContent').querySelectorAll('[data-table]').forEach(b=>b.onclick=()=>choose(b.dataset.table))}
-function choose(id){const t=tables.find(x=>x.id===id);if(!t)return;if(!progress.unlocked.includes(id)){if(wallet()<t.price){alert('سکه کافی نداری.');return}setWallet(wallet()-t.price);progress.unlocked.push(id);save()}active=t;setup()}
-function setup(){stop();destroy3D();score=0;balls=3;ended=false;launching=false;missionHits=0;missionIndex=0;combo=0;lastHit=0;fl={l:false,r:false};particles=[];rails.length=0;targets=Array.from({length:active.targets},(_,i)=>({hit:false,x:(i-(active.targets-1)/2)*.7,z:-.15+(i%2)*.38}));ball={x:2.58,z:4.85,vx:0,vz:0,r:.115,ready:true,layer:0,stuck:0};$('naHeading').textContent='PINBALL • '+active.name;
-$('naContent').innerHTML='<div class="pw-wrap pw-game"><div class="pw-top"><div><div class="pw-kicker">TOP-DOWN 3D ARCADE TABLE</div><div class="pw-title">'+active.name+'</div></div><div class="pw-wallet">✦ <span id="pwCoins">'+wallet()+'</span></div></div><div class="pw-hud"><div class="pw-stat"><small>امتیاز</small><b id="pwScore">0</b></div><div class="pw-stat"><small>توپ باقی‌مانده</small><b id="pwBalls">3</b></div><div class="pw-stat"><small>رکورد میز</small><b id="pwBest">'+(progress.best[active.id]||0)+'</b></div></div><div class="pw-mission" id="pwMission"><b>ماموریت: شکار اهداف</b><span id="pwMissionProgress">۰ / ۴</span></div><div class="pw-board-frame pw-3d-frame"><canvas id="pwCanvas"></canvas><div class="pw-overlay" id="pwOverlay"><div class="pw-overlay-card"><h3 id="pwOverlayTitle">آماده‌ای؟</h3><p id="pwOverlayText">دکمه شوت را نگه دار و رها کن. اهرم‌ها را برای برگرداندن توپ نگه دار.</p><button id="pwStart">شروع بازی</button></div></div></div><div class="pw-controls pw-controls-3d"><button class="pw-control" id="pwLeft">◀ اهرم چپ</button><button class="pw-control launch" id="pwLaunch">⤴ شوت توپ <small id="pwPower">۰٪</small></button><button class="pw-control" id="pwRight">اهرم راست ▶</button></div><div class="pw-actions"><button id="pwTablesBack">انتخاب میز</button><button id="pwRestart">شروع دوباره</button></div><p class="pw-note">چپ: اهرم چپ • وسط: شوت • راست: اهرم راست</p></div>';
-init3D();$('pwStart').onclick=()=>{if(ball.ready)launch(.72)};$('pwTablesBack').onclick=menu;$('pwRestart').onclick=setup;bindFlipper('pwLeft','l');bindFlipper('pwRight','r');bindLaunch();window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);keysBound=true;window.addEventListener('blur',releaseControls);document.addEventListener('visibilitychange',visibility);resize3D();draw3D()}
-function addRail(x1,z1,x2,z2,r=.13,kind='wall'){rails.push({x1,z1,x2,z2,r,kind})}
-function bindFlipper(id,side){const el=$(id);let pid=null;const down=e=>{e.preventDefault();pid=e.pointerId;fl[side]=true;el.classList.add('active');try{el.setPointerCapture(pid)}catch(_){}};const up=e=>{if(pid===null||e&&e.pointerId!==pid)return;if(e)e.preventDefault();pid=null;fl[side]=false;el.classList.remove('active')};el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',()=>up())}
-function bindLaunch(){const el=$('pwLaunch');let pid=null;const down=e=>{e.preventDefault();if(!ball||!ball.ready||ended||live)return;pid=e.pointerId;launchStart=performance.now();el.classList.add('active');try{el.setPointerCapture(pid)}catch(_){}};const up=e=>{if(pid===null||e&&e.pointerId!==pid)return;if(e)e.preventDefault();let p=Math.max(.18,Math.min(1,(performance.now()-launchStart)/950));pid=null;el.classList.remove('active');if(ball&&ball.ready)launch(p)};el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',()=>up());}
-function releaseControls(){fl.l=fl.r=false;document.querySelectorAll('.pw-control').forEach(x=>x.classList.remove('active'))}
-function visibility(){if(document.hidden)releaseControls()}
-function keyDown(e){if(e.code==='ArrowLeft'||e.code==='KeyA'){fl.l=true;e.preventDefault()}if(e.code==='ArrowRight'||e.code==='KeyD'){fl.r=true;e.preventDefault()}if((e.code==='Space'||e.code==='ArrowDown')&&ball&&ball.ready&&!launching){launchStart=performance.now();e.preventDefault()}}
-function keyUp(e){if(e.code==='ArrowLeft'||e.code==='KeyA')fl.l=false;if(e.code==='ArrowRight'||e.code==='KeyD')fl.r=false;if((e.code==='Space'||e.code==='ArrowDown')&&ball&&ball.ready){launch(Math.max(.2,Math.min(1,(performance.now()-launchStart)/900)));e.preventDefault()}}
-function mat(color,metal=.35,rough=.3,emissive=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive,emissiveIntensity:emissive?1.2:0})}
-function box(parent,w,h,d,x,y,z,material){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);m.castShadow=true;m.receiveShadow=true;return m}
-function rail3(x1,z1,x2,z2,material,height=.42){let dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),m=box(world,len,height,.13,(x1+x2)/2,.48,(z1+z2)/2,material);m.rotation.y=-Math.atan2(dz,dx)}
-function tube(points,r,material){let c=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),m=new THREE.Mesh(new THREE.TubeGeometry(c,64,r,10,false),material);world.add(m);return c}
-function init3D(){if(!window.THREE){$('pwOverlayTitle').textContent='موتور سه‌بعدی بارگذاری نشد';$('pwOverlayText').textContent='اتصال اینترنت یا بارگذاری Three.js را بررسی کن.';return}
-const canvas=$('pwCanvas');renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;scene=new THREE.Scene();scene.background=new THREE.Color(0x020205);camera=new THREE.OrthographicCamera(-3.65,3.65,6.35,-6.35,.1,40);camera.position.set(0,18,0);camera.lookAt(0,0,0);camera.up.set(0,0,-1);
-scene.add(new THREE.HemisphereLight(0xb9d8ff,0x100617,1.45));let key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-4,10,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);let pink=new THREE.PointLight(active.glow,42,18);pink.position.set(-2,3,-2);scene.add(pink);let cyan=new THREE.PointLight(active.accent,36,16);cyan.position.set(2,3,2);scene.add(cyan);
-world=new THREE.Group();scene.add(world);let chrome=mat(0xc9d8e8,.95,.16),dark=mat(0x080910,.7,.25),glow=mat(active.glow,.5,.18,active.glow),cyanM=mat(active.accent,.55,.16,active.accent),gold=mat(0xffbd4a,.65,.22,0xff8a00);
-box(world,7.15,.62,12.05,0,-.05,0,chrome);box(world,6.88,.18,11.78,0,.32,0,mat(0x03040b,.32,.3,0x070b22));
-const trim=box(world,6.65,.018,11.48,0,.425,0,mat(0x101b35,.2,.4,0x101b35));
-rail3(-3.15,-5.7,-3.15,5.25,chrome,.58);rail3(3.15,-5.7,3.15,5.25,chrome,.58);rail3(-3.15,-5.7,2.0,-5.7,chrome,.58);rail3(2.98,-5.7,3.15,-5.7,chrome,.58);
-rail3(-3.12,5.3,-.62,5.3,chrome,.55);rail3(.62,5.3,3.12,5.3,chrome,.55);
-rail3(2.13,-5.2,2.13,4.9,glow,.42);rail3(-3.0,3.7,-2.0,5.1,cyanM,.36);rail3(3.0,3.7,2.0,5.1,cyanM,.36);
-addRail(-3.03,-5.48,-3.03,5.12,.13);addRail(3.03,-5.48,3.03,5.12,.13);addRail(-3.03,-5.48,1.96,-5.48,.13);addRail(2.98,-5.48,3.03,-5.48,.13);addRail(2.13,-5.1,2.13,4.8,.12);
-addRail(-3.0,3.75,-2.0,5.0,.13);addRail(3.0,3.75,2.0,5.0,.13);addRail(-3.0,-5.35,-2.55,-4.1,.12);addRail(3.0,-5.35,2.55,-4.1,.12);
-for(let i=-2;i<=2;i++){let l=box(world,.018,.02,10.8,i*1.05,.44,0,i%2?glow:cyanM)}
-// upper rollover lanes and target bank
-for(let i=0;i<5;i++){let x=-1.55+i*.78;box(world,.28,.16,.12,x,.58,-4.35,chrome);box(world,.12,.08,.08,x,.68,-4.35,i%2?glow:gold)}
-targets.forEach((t,i)=>{let g=new THREE.Group();g.position.set(t.x,.55,t.z);world.add(g);let plate=box(g,.48,.42,.16,0,.12,0,i%2?cyanM:glow);let cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.1,20),chrome);cap.position.y=.38;g.add(cap);targetMeshes.push(g)});
-bumperMeshes=[];active.bumpers.forEach((p,i)=>{let g=new THREE.Group();g.position.set(p[0],.48,p[1]);world.add(g);let base=new THREE.Mesh(new THREE.CylinderGeometry(.42,.49,.28,32),dark);base.position.y=.12;g.add(base);let ring=new THREE.Mesh(new THREE.TorusGeometry(.35,.07,12,40),i%2?cyanM:glow);ring.rotation.x=Math.PI/2;ring.position.y=.29;g.add(ring);let dome=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),mat(0xe5f2ff,.8,.1,i%2?active.accent:active.glow));dome.scale.y=.48;dome.position.y=.34;g.add(dome);bumperMeshes.push(g)});
-for(let side of [-1,1]){let geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute([side*2.85,.56,1.8,side*1.05,.56,3.35,side*2.42,.56,3.75],3));geom.setIndex([0,1,2]);geom.computeVertexNormals();world.add(new THREE.Mesh(geom,new THREE.MeshStandardMaterial({color:active.glow,metalness:.5,roughness:.2,emissive:active.glow,emissiveIntensity:.7,side:THREE.DoubleSide})));addRail(side*2.85,1.8,side*1.05,3.35,.18,'sling')}
-let rampMat=mat(active.accent,.65,.18,active.accent);let rampL=tube([[-2.65,.62,1.6],[-2.85,.85,.2],[-2.55,1.05,-1.4],[-1.55,1.12,-3.6],[-.65,.65,-4.45]],.095,rampMat);let rampR=tube([[2.65,.62,1.6],[2.85,.85,.2],[2.55,1.05,-1.4],[1.55,1.12,-3.6],[.65,.65,-4.45]],.095,glow);
-for(let z=-2.7;z<1.6;z+=1.35){let post= new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.5,12),chrome);post.position.set(-2.2,.72,z);world.add(post);let post2=post.clone();post2.position.x=2.2;world.add(post2)}
-// central mission/bonus ring and spinner
-let ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.12,14,64),gold);ring.rotation.x=Math.PI/2;ring.position.set(0,.62,.65);world.add(ring);
-for(let i=0;i<16;i++){let a=i*Math.PI/8,led=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),i%2?cyanM:gold);led.position.set(Math.cos(a)*.95,.58,.65+Math.sin(a)*.95);world.add(led)}
-let spin=new THREE.Group();spin.position.set(0,.62,-.25);world.add(spin);box(spin,.9,.09,.08,0,0,0,glow);let spCap=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),chrome);spin.add(spCap);world.userData.spinner=spin;
-flipperMeshes=[];for(let side of [-1,1]){let pivot=new THREE.Group();pivot.position.set(side*1.05,.62,4.38);world.add(pivot);let paddle=box(pivot,1.55,.22,.28,side*.67,0,0,chrome);paddle.material=mat(side<0?0xff00a8:0x00c8ff,.8,.18,side<0?0x550022:0x003344);let rubber=box(pivot,1.36,.1,.32,side*.67,.13,0,glow);flipperMeshes.push({pivot,side})}
-let plunger=box(world,.22,.2,.8,2.55,.62,4.75,gold);world.userData.plunger=plunger;
-ballMesh=new THREE.Mesh(new THREE.SphereGeometry(.14,32,24),new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.045,emissive:0x173b6b,emissiveIntensity:.35}));ballMesh.castShadow=true;world.add(ballMesh);
-resize3D();syncBall()}
-function destroy3D(){if(raf)cancelAnimationFrame(raf);raf=0;if(renderer){renderer.dispose();renderer=null}if(scene){scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})}scene=null;camera=null;world=null;ballMesh=null;flipperMeshes=[];bumperMeshes=[];targetMeshes=[]}
-function resize3D(){if(!renderer||!camera)return;let c=$('pwCanvas'),w=Math.max(260,c.clientWidth||360),h=Math.round(w*760/420);renderer.setSize(w,h,false);c.style.height=h+'px'}
-function syncBall(){if(ballMesh&&ball)ballMesh.position.set(ball.x,ball.layer?1.2:.66,ball.z)}
-function draw3D(){if(!renderer||!scene)return;flipperMeshes.forEach(f=>{let a=f.side<0?(fl.l?-.68:.02):(fl.r?.68:-.02);f.pivot.rotation.y=a});if(world.userData.spinner)world.userData.spinner.rotation.y=spinnerAngle;if(world.userData.plunger)world.userData.plunger.position.z=4.75+plungerPower*.34;renderer.render(scene,camera)}
-function launch(power){if(!ball||!ball.ready||ended||live)return;ball.ready=false;launching=true;plungerPower=power;ball.x=2.55;ball.z=4.95;ball.vx=0;ball.vz=-(9+power*9);live=true;last=0;acc=0;if($('pwOverlay'))$('pwOverlay').hidden=true;if(!raf)raf=requestAnimationFrame(frame)}
-function hitSegment(a,b){let dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=Math.max(0,Math.min(1,((ball.x-a.x)*dx+(ball.z-a.z)*dz)/l)),px=a.x+t*dx,pz=a.z+t*dz,nx=ball.x-px,nz=ball.z-pz,d=Math.hypot(nx,nz),min=ball.r+a.r;if(d>=min||d<1e-8)return false;nx/=d;nz/=d;ball.x=px+nx*min;ball.z=pz+nz*min;let vn=ball.vx*nx+ball.vz*nz;if(vn<0){ball.vx-=(1+a.e)*vn*nx;ball.vz-=(1+a.e)*vn*nz}if(a.kind==='sling'){ball.vx+=nx*3.4;ball.vz+=nz*3.4;addScore(80)}return true}
-function seg(x1,z1,x2,z2,r=.12,e=.88,kind='wall'){return hitSegment({x:x1,z:z1,r,e,kind},{x:x2,z:z2,r,e,kind})}
-function circle(x,z,r,kick=1.22){let dx=ball.x-x,dz=ball.z-z,d=Math.hypot(dx,dz),min=r+ball.r;if(d>=min||d<1e-8)return false;let nx=dx/d,nz=dz/d;ball.x=x+nx*min;ball.z=z+nz*min;let v=ball.vx*nx+ball.vz*nz;if(v<0){ball.vx-=2*v*nx;ball.vz-=2*v*nz}ball.vx*=kick;ball.vz*=kick;return true}
-function flipper(side,pressed){let px=side<0?-1.05:1.05,pz=4.38,len=1.5,ang=side<0?(pressed?-.68:.02):(pressed?.68:-.02),dx=Math.cos(ang)*len*(side<0?1:-1),dz=Math.sin(ang)*len*(side<0?1:-1);let before={x:ball.x,z:ball.z,vx:ball.vx,vz:ball.vz};let ok=seg(px,pz,px+dx,pz+dz,.17,1.04);if(ok&&pressed&&ball.vz>0){let tip=Math.min(1,Math.hypot(ball.x-(px+dx),ball.z-(pz+dz))/len);ball.vz=-Math.max(7,Math.abs(ball.vz)*(1.35+(.5-tip)*.45));ball.vx+=(side<0?1:-1)*(2.0+(1-tip)*2.1);addScore(40)}}
-function frame(ts){if(!live)return;let dt=Math.min(.05,Math.max(0,(ts-(last||ts))/1000));last=ts;acc+=dt;let max=8;while(acc>=fixed&&max-->0){for(let i=0;i<substeps;i++)physicsStep(fixed/substeps);acc-=fixed}if(max<=0)acc=0;syncBall();draw3D();if($('pwScore'))$('pwScore').textContent=score;if(live)raf=requestAnimationFrame(frame)}
-function physicsStep(dt){if(!ball||ball.ready)return;
-if(launching){ball.x=2.55;ball.z+=ball.vz*dt;if(ball.z<=-4.9){launching=false;ball.x=1.82;ball.z=-4.72;ball.vx=-2.2;ball.vz=3.0;addScore(500)}return}
-ball.vz+=5.2*dt;ball.x+=ball.vx*dt;ball.z+=ball.vz*dt;ball.vx*=.9994;ball.vz*=.9996;
-if(ball.x< -2.94){ball.x=-2.94;ball.vx=Math.abs(ball.vx)*.86}if(ball.x>2.94){ball.x=2.94;ball.vx=-Math.abs(ball.vx)*.86}if(ball.z< -5.38){ball.z=-5.38;ball.vz=Math.abs(ball.vz)*.82}
-if(ball.x>2.02&&ball.z<4.8&&ball.z> -4.95){ball.x=2.02;ball.vx=-Math.abs(ball.vx)*.84}
-for(const r of rails)hitSegment({x:r.x1,z:r.z1,r:r.r,e:.9,kind:r.kind},{x:r.x2,z:r.z2,r:r.r,e:.9,kind:r.kind});
-active.bumpers.forEach((p,i)=>{if(circle(p[0],p[1],.43,1.2)){registerMissionHit('bumper');addScore(180);if(bumperMeshes[i])bumperMeshes[i].scale.setScalar(1.12)}});
-targets.forEach((t,i)=>{if(!t.hit&&seg(t.x-.22,t.z,t.x+.22,t.z,.17,1.05)){t.hit=true;registerMissionHit('target');addScore(300);if(targetMeshes[i])targetMeshes[i].visible=false;if(targets.every(x=>x.hit)){addScore(1800);targets.forEach((x,j)=>{x.hit=false;if(targetMeshes[j])targetMeshes[j].visible=true})}}});
-if(ball.z>1.3&&ball.z<3.8){if(seg(-2.82,1.8,-1.05,3.35,.18,1.2,'sling')||seg(2.82,1.8,1.05,3.35,.18,1.2,'sling'))addScore(60)}
-// physical lane guides and flipper cradle
-seg(-2.95,3.7,-2.0,5.0,.13,.92);seg(2.95,3.7,2.0,5.0,.13,.92);
-seg(-2.02,4.9,-1.58,3.95,.12,.9);seg(2.02,4.9,1.58,3.95,.12,.9);
-flipper(-1,fl.l);flipper(1,fl.r);
-// spinner lane, scoring on crossing
-if(Math.abs(ball.x)<.22&&ball.z>-.8&&ball.z<.35&&Math.abs(ball.vz)>1){spinnerAngle+=ball.vx*.12;addScore(12)}
-// ramp entrance capture: controlled raised ride, then clean return
-if(!ball.layer&&ball.x< -2.25&&ball.z<1.3&&ball.z>-.2){ball.layer=1;ball.rampT=0;ball.rampSide=-1}
-if(!ball.layer&&ball.x>2.25&&ball.z<1.3&&ball.z>-.2){ball.layer=1;ball.rampT=0;ball.rampSide=1}
-if(ball.layer){ball.rampT+=dt*1.15;let t=Math.min(1,ball.rampT),side=ball.rampSide;ball.x=side*(-2.55+1.85*t);ball.z=1.1-5.3*t;if(t>=1){ball.layer=0;ball.x=side*-.72;ball.z=-4.1;ball.vx=side*.8;ball.vz=3.6;registerMissionHit('ramp');addScore(1200)}}
-if(!ball.layer&&ball.z>5.28&&Math.abs(ball.x)<.57){loseBall();return}
-if(ball.z>5.28&&Math.abs(ball.x)>=.57){ball.z=5.28;ball.vz=-Math.max(2,Math.abs(ball.vz)*.72)}
-if(ball.x>2.95||ball.x< -2.95){ball.x=Math.max(-2.95,Math.min(2.95,ball.x))}
-ball.stuck= Math.hypot(ball.vx,ball.vz)<.25?ball.stuck+dt:0;if(ball.stuck>2){ball.vz=-3.2;ball.vx+=(ball.x<0?.8:-.8);ball.stuck=0}
-}
-function registerMissionHit(kind){let now=performance.now();combo=now-lastHit<2200?combo+1:1;lastHit=now;let goals=[{kind:'target',need:4,name:'شکار چهار هدف'},{kind:'bumper',need:7,name:'زنجیره ضربه‌گیرها'},{kind:'ramp',need:2,name:'دو عبور از رمپ'}],m=goals[missionIndex%goals.length];if(kind!==m.kind)return;missionHits++;let el=$('pwMissionProgress');if(el)el.textContent=missionHits+' / '+m.need;if(missionHits>=m.need){missionHits=0;missionIndex++;addScore(3500);balls=Math.min(5,balls+1);if($('pwBalls'))$('pwBalls').textContent=balls;let title=$('pwMission')?.querySelector('b');if(title)title.textContent='ماموریت تکمیل شد • توپ اضافه و جایزه';let reward=12;setWallet(wallet()+reward);if($('pwCoins'))$('pwCoins').textContent=wallet();setTimeout(()=>{let t=$('pwMission')?.querySelector('b');if(t)t.textContent='ماموریت: '+goals[missionIndex%goals.length].name},1800)}}
-function addScore(n){let mult=combo>=5?3:combo>=3?2:1;score+=Math.round(n*mult);if($('pwScore'))$('pwScore').textContent=score}
-function loseBall(){balls--;if($('pwBalls'))$('pwBalls').textContent=balls;live=false;if(raf)cancelAnimationFrame(raf);raf=0;if(balls<=0){finish();return}ball={x:2.58,z:4.85,vx:0,vz:0,r:.115,ready:true,layer:0,stuck:0};syncBall();$('pwOverlayTitle').textContent='توپ بعدی آماده است';$('pwOverlayText').textContent='توپ باقی‌مانده: '+balls+' • دکمه شوت را نگه دار و رها کن.';$('pwStart').textContent='شروع توپ بعدی';$('pwStart').onclick=()=>{if(ball.ready)launch(.72)};$('pwOverlay').hidden=false}
-function finish(){ended=true;stop();progress.best[active.id]=Math.max(score,progress.best[active.id]||0);progress.plays++;save();let reward=Math.max(5,Math.floor(score/350));setWallet(wallet()+reward);$('pwCoins').textContent=wallet();$('pwBest').textContent=progress.best[active.id];$('pwOverlayTitle').textContent='پایان بازی';$('pwOverlayText').textContent='امتیاز '+score+' • رکورد '+progress.best[active.id]+' • جایزه '+reward+' سکه';$('pwStart').textContent='بازی دوباره';$('pwStart').onclick=setup;$('pwOverlay').hidden=false}
-let card=Array.from(document.querySelectorAll('.game-card')).find(x=>x.querySelector('h3')?.textContent?.trim()==='PINBALL');if(card){card.removeAttribute('data-coming');let tag=card.querySelector('.tag');if(tag)tag.textContent='PLAY NOW';card.onclick=e=>{e.preventDefault();e.stopPropagation();let h=$('home');if(h)h.style.display='none';root.style.display='block';if($('naPanel'))$('naPanel').style.display='block';menu()}}
-window.addEventListener('beforeunload',stop);
-})();</script></body></html>
+</body></html>
