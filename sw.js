@@ -1,4 +1,4 @@
-const CACHE_NAME='amir-arcade-v22';
+const CACHE_NAME='amir-arcade-v23';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
