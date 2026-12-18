@@ -840,7 +840,8 @@ document.addEventListener('click',function(event){
   }catch(error){
     console.error('Backgammon start failed:',error);
     const panel=$('naContent');
-    if(panel)panel.innerHTML='<div class="bg-setup"><h3>خطا در شروع بازی</h3><p>لطفاً صفحه را یک‌بار تازه‌سازی کن و دوباره امتحان کن.</p><button class="na-btn primary" onclick="location.reload()">تازه‌سازی</button></div>';
+    const detail=error&&error.stack?String(error.stack):String(error);
+    if(panel)panel.innerHTML='<div class="bg-setup"><h3>خطای فنی در شروع بازی</h3><p style="direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#ffb4c7">'+detail.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</p><button class="na-btn primary" onclick="location.reload()">تازه‌سازی</button></div>';
   }
 },{capture:true});
 
