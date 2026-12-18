@@ -826,6 +826,23 @@ function bgFinish(side){let s=naState,won=side===1;let r=bgStats();if(won){r.win
 function bgDraw(msg){let s=naState;if(!s||!s.started)return;let points=[];for(let i=12;i<24;i++)points.push(i);for(let i=11;i>=0;i--)points.push(i);let html=naHead('BACKGAMMON CLUB',msg)+'<div class="bg-wrap"><div class="bg-info"><span>'+(s.turn===1?'🔵 نوبت شما':'🔴 نوبت حریف')+'</span><span>خارج‌شده شما: '+s.off[0]+' / حریف: '+s.off[1]+'</span></div><div class="bg-board">'+points.map((p,k)=>{let top=k<12, n=Math.abs(s.board[p]),side=Math.sign(s.board[p]),sel=s.selected===p;return '<button class="bg-point '+(top?'':'bottom')+(sel?' selected':'')+'" data-bgpoint="'+p+'"><span class="bg-num">'+(p+1)+'</span>'+Array.from({length:Math.min(n,5)},()=>'<i class="bg-checker '+(side<0?'cpu':'')+'"></i>').join('')+(n>5?'<b style="font-size:9px;color:white">'+n+'</b>':'')+'</button>'}).join('')+'<div class="bg-middle"><button class="bg-bar" data-bgbar="1">میله: شما '+s.bar[0]+' | حریف '+s.bar[1]+'</button><span>جمع‌شده: '+s.off[0]+' - '+s.off[1]+'</span></div></div><div class="bg-dice">'+s.dice.map((d,i)=>'<span class="bg-die '+(s.used.includes(i)?'used':'')+'">'+d+'</span>').join('')+'</div><div class="bg-info"><span>'+msg+'</span><span>مهره انتخابی: '+(s.selected===null?'—':s.selected+1)+'</span></div><div class="bg-actions">'+(s.over?'<button class="primary" id="bgAgain">بازی دوباره</button>':'<button class="primary" id="bgRoll" '+(s.dice.length?'disabled':'')+'>🎲 ریختن تاس</button>')+'<button id="bgBear">جمع‌کردن مهره</button><button id="bgPass">پایان نوبت</button><button id="bgNew">شروع مجدد</button><button id="bgStats">آمار بازی</button></div></div>';$('bgRoll')&&($('bgRoll').onclick=bgRoll);$('bgAgain')&&($('bgAgain').onclick=bgNew);$('bgNew').onclick=bgNew;$('bgPass').onclick=()=>{if(bgAllMoves().length){toast('هنوز حرکت قانونی داری؛ باید از آن استفاده کنی.');return}bgSwitch()};$('bgStats').onclick=()=>{let r=bgStats();toast('بازی‌ها: '+r.plays+' • بردها: '+r.wins)};$('bgBear').onclick=()=>{if(s.selected===null)return toast('ابتدا مهره را انتخاب کن');let m=bgLegalFrom(s.selected).find(x=>x.bear);if(m)bgApply(m);else toast('فعلاً امکان جمع‌کردن این مهره وجود ندارد')};naContent.querySelectorAll('[data-bgpoint]').forEach(b=>b.onclick=()=>bgPoint(+b.dataset.bgpoint));let barBtn=naContent.querySelector('[data-bgbar]');if(barBtn)barBtn.onclick=()=>{let idx=s.turn===1?0:1,from=s.turn===1?-1:24;if(s.bar[idx]&&bgLegalFrom(from).length){s.selected=from;bgDraw('مهره روی میله انتخاب شد؛ نقطه ورود را بزن.')}else toast('مهره‌ای روی میله نداری')}}
 function bgPoint(p){let s=naState;if(s.over||s.mode==='ai'&&s.turn===-1)return;if(!s.dice.length)return toast('اول تاس بریز');if(s.selected===null){let barIdx=s.turn===1?0:1,barFrom=s.turn===1?-1:24;if(s.bar[barIdx]){let moves=bgLegalFrom(barFrom);if(moves.length){s.selected=barFrom;bgDraw('مهره روی میله است؛ باید ابتدا وارد شود.');return}return toast('حرکت قانونی نداری')}if(Math.sign(s.board[p])!==s.turn)return toast('یکی از مهره‌های خودت را انتخاب کن');s.selected=p;bgDraw('حالا مقصد قانونی را انتخاب کن.');return}let moves=bgLegalFrom(s.selected),m=moves.find(x=>x.to===p);if(m){bgApply(m);return}if(Math.sign(s.board[p])===s.turn){s.selected=p;bgDraw('مهره دیگری انتخاب شد؛ مقصد را بزن.')}else toast('این حرکت با تاس و قوانین تخته‌نرد مجاز نیست')}
 document.addEventListener('click',function(event){const target=event.target.closest('#playBackgammon');if(!target)return;event.preventDefault();naStop();$('home').style.display='none';naPanel.style.display='block';$('naCoins').textContent=save.coins||0;bgSetup();},{capture:true});
+// Reliable mobile fallback: handle the Backgammon start tap at document capture phase.
+document.addEventListener('click',function(event){
+  const el=event.target&&event.target.closest?event.target.closest('#bgStart'):null;
+  if(!el)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  try{
+    const difficulty=$('bgDiff');
+    if(difficulty&&naState)naState.difficulty=difficulty.value;
+    if(!naState||naGame!=='backgammon')bgSetup();
+    bgNew();
+  }catch(error){
+    console.error('Backgammon start failed:',error);
+    const panel=$('naContent');
+    if(panel)panel.innerHTML='<div class="bg-setup"><h3>خطا در شروع بازی</h3><p>لطفاً صفحه را یک‌بار تازه‌سازی کن و دوباره امتحان کن.</p><button class="na-btn primary" onclick="location.reload()">تازه‌سازی</button></div>';
+  }
+},{capture:true});
 
 function naLaunch(g){naStop();naGame=g;if(g==='xo')naXOSetup();if(g==='words')naWordsSetup();if(g==='snake')naSnakeSetup();if(g==='tetris')naTetrisSetup()}
 function naHead(t,d){$('naHeading').textContent=t;return '<h3 class="na-title">'+t+'</h3><p class="na-sub">'+d+'</p>'}
